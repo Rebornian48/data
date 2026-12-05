@@ -20,20 +20,20 @@
     .gantt-bar.is-active { box-shadow: 0 1px 3px rgba(0,0,0,0.2); }
     .gantt-axis { display: flex; border-top: 1px solid var(--jkt-border); }
     .gantt-axis-label { font-size: .7rem; font-weight: 600; text-align: center; border-left: 1px solid var(--jkt-border); color: var(--jkt-muted); }
-    .team-section { background: #fff; margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden; }
+    .team-section { background: var(--jkt-white); margin-bottom: 20px; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); overflow: hidden; }
     .team-header { padding: 14px 20px; border-bottom: 1px solid var(--jkt-border); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .team-badge { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; font-weight: 800; font-size: 1rem; color: #fff; }
-    .stat-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 9999px; font-size: .75rem; font-weight: 600; background: #F1F5F9; color: var(--jkt-muted); }
+    .stat-chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 9999px; font-size: .75rem; font-weight: 600; background: var(--jkt-bg); color: var(--jkt-muted); }
     .filter-btn {
         padding: 6px 16px; border: 1px solid var(--jkt-border); border-radius: 9999px; font-weight: 600; font-size: .8rem;
         cursor: pointer; font-family: inherit; transition: all .15s;
-        box-shadow: none; background: #fff; color: var(--jkt-text);
+        box-shadow: none; background: var(--jkt-white); color: var(--jkt-text);
     }
     .filter-btn:hover { background: var(--jkt-red-light); color: var(--jkt-red); border-color: var(--jkt-red); }
     .filter-btn.active { background: var(--jkt-red); color: #fff; border-color: var(--jkt-red); }
     .tooltip-box {
         display: none; position: fixed; z-index: 100; padding: 10px 14px;
-        background: #fff; border: 1px solid var(--jkt-border); border-radius: 10px;
+        background: var(--jkt-white); border: 1px solid var(--jkt-border); border-radius: 10px;
         box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         font-size: .8rem; font-weight: 500; max-width: 280px; pointer-events: none;
         color: var(--jkt-text);

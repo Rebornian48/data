@@ -9,17 +9,17 @@
 
 @section('content')
 <style>
-    .origin-card { background: #fff; margin-bottom: 16px; overflow: hidden; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .origin-card { background: var(--jkt-white); margin-bottom: 16px; overflow: hidden; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .origin-header { padding: 14px 20px; border-bottom: 1px solid var(--jkt-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .origin-stat { padding: 4px 14px; border-radius: 9999px; font-weight: 700; font-size: .85rem; background: #fff; color: var(--jkt-text); border: 1px solid var(--jkt-border); }
+    .origin-stat { padding: 4px 14px; border-radius: 9999px; font-weight: 700; font-size: .85rem; background: var(--jkt-white); color: var(--jkt-text); border: 1px solid var(--jkt-border); }
     .drill-btn {
         padding: 6px 16px; border: 1px solid var(--jkt-border); border-radius: 9999px; font-weight: 600; font-size: .8rem;
-        cursor: pointer; font-family: inherit; background: #fff; color: var(--jkt-text);
+        cursor: pointer; font-family: inherit; background: var(--jkt-white); color: var(--jkt-text);
         transition: all .15s;
     }
     .drill-btn:hover { background: var(--jkt-red-light); color: var(--jkt-red); border-color: var(--jkt-red); }
     .drill-btn.active { background: var(--jkt-red); color: #fff; border-color: var(--jkt-red); }
-    .single-row { display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-bottom: 1px solid #F1F5F9; }
+    .single-row { display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-bottom: 1px solid var(--jkt-border); }
     .single-row:last-child { border-bottom: none; }
     .single-bar { height: 20px; border: none; border-radius: 6px; }
 </style>

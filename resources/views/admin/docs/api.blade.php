@@ -24,7 +24,7 @@
     </div>
 </div>
 
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Ringkasan Endpoint</h2>
     <p class="text-sm text-black mb-4">
         Semua endpoint read-only, tanpa autentikasi (public), berespons JSON.
@@ -80,7 +80,7 @@
     </div>
 </div>
 
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Contoh Request</h2>
     <div class="grid gap-4 md:grid-cols-2">
         <div>
@@ -104,20 +104,20 @@ console.log(data.totals);</pre>
     </div>
 </div>
 
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Swagger UI (embedded)</h2>
     <p class="text-sm text-black mb-3">
         Jelajahi interaktif — coba semua endpoint langsung dari sini.
         Kalau lebih nyaman fullscreen, buka <a href="{{ $docsUrl }}" target="_blank" class="underline">{{ $docsUrl }}</a>.
     </p>
-    <div style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);background:#fff;">
+    <div style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);background:var(--jkt-white);">
         <iframe src="{{ $docsUrl }}"
-                style="width:100%;height:750px;border:0;display:block;background:#fff;"
+                style="width:100%;height:750px;border:0;display:block;background:var(--jkt-white);"
                 title="Swagger UI"></iframe>
     </div>
 </div>
 
-<div class="p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Response Format</h2>
     <div class="text-sm text-black space-y-2">
         <p>

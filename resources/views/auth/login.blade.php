@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=3">
+    <script>if(localStorage.getItem('jkt48-dark')==='1')document.documentElement.classList.add('dark');</script>
 </head>
 <body class="neo-body min-h-screen flex items-center justify-center px-4">
     <div class="w-full max-w-md">
@@ -20,7 +21,7 @@
             <p class="text-sm font-medium mt-1" style="color:var(--jkt-muted, #64748B);">Admin Panel Login</p>
         </div>
 
-        <div class="p-8 rounded-2xl" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+        <div class="p-8 rounded-2xl" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);box-shadow:0 4px 20px rgba(0,0,0,0.08);">
             @if ($errors->any())
                 <div class="mb-6 px-4 py-3 text-sm font-bold rounded-lg" style="background:#FEE2E2;color:#991B1B;">
                     {{ $errors->first() }}

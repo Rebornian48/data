@@ -30,7 +30,7 @@
 </div>
 
 {{-- Overview --}}
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-2">Apa yang Bot Lakukan?</h2>
     <ul class="text-sm text-black list-disc list-inside space-y-1">
         <li><strong>Broadcast harian</strong> jam <code>{{ $dailyTime }}</code> WIB — kirim member ulang tahun & kelulusan bulan ini ke semua <code>TELEGRAM_CHAT_IDS</code>.</li>
@@ -39,7 +39,7 @@
 </div>
 
 {{-- Setup --}}
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Cara Setup</h2>
 
     <ol class="text-sm text-black space-y-4 list-decimal list-inside">
@@ -95,7 +95,7 @@ TELEGRAM_WEBHOOK_SECRET=random-string-panjang-tanpa-spasi</pre>
 </div>
 
 {{-- Commands --}}
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Daftar Perintah</h2>
     <div class="overflow-x-auto">
         <table class="w-full text-sm" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
@@ -131,7 +131,7 @@ TELEGRAM_WEBHOOK_SECRET=random-string-panjang-tanpa-spasi</pre>
 </div>
 
 {{-- Troubleshooting --}}
-<div class="p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Troubleshooting</h2>
     <div class="space-y-3 text-sm text-black">
         <div>

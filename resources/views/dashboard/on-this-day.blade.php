@@ -35,7 +35,7 @@
             <div class="flex items-center gap-3 px-5 py-3" style="background:{{ $section['color'] }};border-bottom:1px solid var(--jkt-border);">
                 <span class="text-xl">{{ $section['icon'] }}</span>
                 <span class="font-bold text-lg" style="color:{{ $section['accent'] }};">{{ $section['title'] }}</span>
-                <span class="ml-auto px-3 py-0.5 text-xs font-bold rounded-full" style="background:white;color:{{ $section['accent'] }};">{{ count($section['items']) }}</span>
+                <span class="ml-auto px-3 py-0.5 text-xs font-bold rounded-full" style="background:var(--jkt-white);color:{{ $section['accent'] }};">{{ count($section['items']) }}</span>
             </div>
             <div class="divide-y divide-slate-100">
                 @foreach ($section['items'] as $item)
@@ -73,7 +73,7 @@
                             @if ($item->status === 'Aktif')
                                 <span class="px-2.5 py-1 text-xs font-semibold rounded-full" style="background:var(--jkt-green-light);color:#059669;">Aktif</span>
                             @else
-                                <span class="px-2.5 py-1 text-xs font-semibold rounded-full" style="background:#F1F5F9;color:var(--jkt-muted);">Lulus</span>
+                                <span class="px-2.5 py-1 text-xs font-semibold rounded-full" style="background:var(--jkt-bg);color:var(--jkt-muted);">Lulus</span>
                             @endif
                         </div>
                     @endif

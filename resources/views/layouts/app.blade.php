@@ -11,6 +11,7 @@
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=3">
     @stack('head')
+    <script>if(localStorage.getItem('jkt48-dark')==='1')document.documentElement.classList.add('dark');</script>
 </head>
 <body class="neo-body min-h-screen">
     <style>
@@ -27,7 +28,7 @@
         .nav-dropdown.open .nav-dropdown-btn svg { transform: rotate(180deg); }
         .nav-dropdown-menu {
             display: none; position: absolute; top: calc(100% + 8px); left: -12px;
-            background: #fff; border: 1px solid var(--jkt-border, #E2E8F0);
+            background: var(--jkt-white); border: 1px solid var(--jkt-border, #E2E8F0);
             border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             min-width: 200px; z-index: 60; padding: 6px; overflow: hidden;
         }
@@ -48,7 +49,7 @@
         .mobile-backdrop.open { display: block; }
         .mobile-drawer {
             position: fixed; top: 0; right: 0; bottom: 0; width: 300px;
-            background: #fff; z-index: 100;
+            background: var(--jkt-white); z-index: 100;
             transform: translateX(100%); transition: transform .25s ease;
             overflow-y: auto; border-radius: 16px 0 0 16px;
             box-shadow: -10px 0 30px rgba(0,0,0,0.1);
@@ -60,7 +61,7 @@
         }
         .mobile-drawer-close {
             width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
-            background: #F1F5F9; border: none; border-radius: 50%; cursor: pointer;
+            background: var(--jkt-bg); border: none; border-radius: 50%; cursor: pointer;
             font-size: 18px; font-weight: 600; color: var(--jkt-muted, #64748B);
             transition: all .15s;
         }
@@ -176,6 +177,10 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-3">
+                    <button id="darkToggle" class="no-neo" onclick="toggleDark()" aria-label="Toggle dark mode"
+                            style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--jkt-border);border-radius:10px;cursor:pointer;font-size:18px;transition:all .15s;">
+                        <span id="darkIcon">🌙</span>
+                    </button>
                     <a href="{{ route('admin.home') }}"
                        class="no-neo text-sm px-4 py-2 font-semibold rounded-full transition-all"
                        style="background:var(--jkt-red, #E20514);color:#fff;text-decoration:none;box-shadow:0 1px 3px rgba(226,5,20,0.3);">
@@ -274,12 +279,27 @@
         @yield('content')
     </main>
 
-    <footer class="mt-16" style="border-top: 1px solid var(--jkt-border, #E2E8F0); background:#fff;">
+    <footer class="mt-16" style="border-top: 1px solid var(--jkt-border, #E2E8F0); background:var(--jkt-white);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
             <div style="font-weight:800;font-size:.9rem;color:var(--jkt-text);margin-bottom:4px;">JKT48 Database</div>
             <div style="font-size:.8rem;color:var(--jkt-muted, #64748B);">&copy; {{ date('Y') }} &middot; Data-driven fan project</div>
         </div>
     </footer>
+    <script>
+    function toggleDark() {
+        document.documentElement.classList.toggle('dark');
+        var isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('jkt48-dark', isDark ? '1' : '0');
+        document.getElementById('darkIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+    (function() {
+        if (localStorage.getItem('jkt48-dark') === '1') {
+            document.documentElement.classList.add('dark');
+            var icon = document.getElementById('darkIcon');
+            if (icon) icon.textContent = '☀️';
+        }
+    })();
+    </script>
     @stack('scripts')
 </body>
 </html>

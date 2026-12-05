@@ -9,6 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=3">
+    <script>if(localStorage.getItem('jkt48-dark')==='1')document.documentElement.classList.add('dark');</script>
     <style>
         .sidebar-link.active {
             background: var(--jkt-red-light, #FCE6E8) !important;
@@ -79,7 +80,7 @@
 <body class="neo-body">
     <div class="flex min-h-screen">
         {{-- Sidebar --}}
-        <aside class="w-64 flex flex-col" style="background:#fff;border-right:1px solid var(--jkt-border, #E2E8F0);">
+        <aside class="w-64 flex flex-col" style="background:var(--jkt-white);border-right:1px solid var(--jkt-border, #E2E8F0);">
             <div class="p-5 flex items-center gap-3" style="border-bottom:1px solid var(--jkt-border, #E2E8F0);">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2">
                     <div class="w-10 h-10 flex items-center justify-center text-white font-extrabold rounded-lg" style="background:var(--jkt-red, #E20514);">
@@ -225,8 +226,14 @@
 
         {{-- Main content --}}
         <div class="flex-1 overflow-x-auto">
-            <header class="px-8 py-4" style="background:#fff;border-bottom:1px solid var(--jkt-border, #E2E8F0);">
-                <h1 class="text-2xl font-extrabold" style="color:var(--jkt-text, #020817);">@yield('page_title', 'Beranda')</h1>
+            <header class="px-8 py-4" style="background:var(--jkt-white);border-bottom:1px solid var(--jkt-border, #E2E8F0);">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-2xl font-extrabold" style="color:var(--jkt-text, #020817);">@yield('page_title', 'Beranda')</h1>
+                    <button class="no-neo" onclick="toggleDark()" aria-label="Toggle dark mode"
+                            style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--jkt-border);border-radius:10px;cursor:pointer;font-size:18px;">
+                        <span id="darkIcon">🌙</span>
+                    </button>
+                </div>
                 @hasSection('page_subtitle')
                     <p class="text-sm font-medium mt-1" style="color:var(--jkt-muted, #64748B);">@yield('page_subtitle')</p>
                 @endif
@@ -248,5 +255,19 @@
             </div>
         </div>
     </div>
+    <script>
+    function toggleDark() {
+        document.documentElement.classList.toggle('dark');
+        var isDark = document.documentElement.classList.contains('dark');
+        localStorage.setItem('jkt48-dark', isDark ? '1' : '0');
+        document.getElementById('darkIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+    (function() {
+        if (localStorage.getItem('jkt48-dark') === '1') {
+            var icon = document.getElementById('darkIcon');
+            if (icon) icon.textContent = '☀️';
+        }
+    })();
+    </script>
 </body>
 </html>

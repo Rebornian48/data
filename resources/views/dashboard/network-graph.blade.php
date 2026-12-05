@@ -6,26 +6,26 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
     #graphContainer {
-        border: 1px solid var(--jkt-border); border-radius: 12px; background: #fff;
+        border: 1px solid var(--jkt-border); border-radius: 12px; background: var(--jkt-white);
         position: relative; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
     #graphSvg { width: 100%; display: block; }
     .node-label { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 10px; pointer-events: none; fill: var(--jkt-text, #020817); }
     .graph-tooltip {
         display: none; position: fixed; z-index: 100; padding: 12px 16px;
-        background: #fff; border: 1px solid var(--jkt-border, #E2E8F0); border-radius: 12px;
+        background: var(--jkt-white); border: 1px solid var(--jkt-border, #E2E8F0); border-radius: 12px;
         box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         font-size: .8rem; max-width: 280px; pointer-events: none;
         color: var(--jkt-text, #020817);
     }
     .control-panel {
         display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 20px;
-        border-bottom: 1px solid var(--jkt-border, #E2E8F0); background: #F8FAFC; align-items: center;
+        border-bottom: 1px solid var(--jkt-border, #E2E8F0); background: var(--jkt-bg); align-items: center;
         border-radius: 12px 12px 0 0;
     }
     .control-label { font-size: .75rem; font-weight: 700; color: var(--jkt-muted, #64748B); }
     .control-slider { width: 120px; accent-color: var(--jkt-red, #E20514); }
-    .stat-box { padding: 4px 14px; border-radius: 9999px; font-weight: 700; font-size: .8rem; background: #fff; border: 1px solid var(--jkt-border, #E2E8F0); color: var(--jkt-text, #020817); }
+    .stat-box { padding: 4px 14px; border-radius: 9999px; font-weight: 700; font-size: .8rem; background: var(--jkt-white); border: 1px solid var(--jkt-border, #E2E8F0); color: var(--jkt-text, #020817); }
     .legend-item { display: flex; align-items: center; gap: 4px; font-size: .75rem; font-weight: 600; color: var(--jkt-text, #020817); }
     .legend-circle { width: 12px; height: 12px; border-radius: 50%; border: none; }
 </style>

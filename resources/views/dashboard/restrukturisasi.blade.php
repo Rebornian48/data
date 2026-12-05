@@ -80,7 +80,7 @@
     .carousel-btn {
         position: absolute; top: 50%; transform: translateY(-50%);
         width: 48px; height: 48px; border-radius: 9999px;
-        background: rgba(255,255,255,.9); color: #000; font-weight: 900;
+        background: rgba(255,255,255,.9); color: #020817; font-weight: 900;
         border: none; cursor: pointer; z-index: 3;
         display: flex; align-items: center; justify-content: center;
         font-size: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2);

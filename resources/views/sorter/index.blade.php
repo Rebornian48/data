@@ -5,7 +5,7 @@
 @section('content')
 <style>
     .sorter-tile {
-        display: block; background: #fff; border: 1px solid var(--jkt-border); border-radius: 16px;
+        display: block; background: var(--jkt-white); border: 1px solid var(--jkt-border); border-radius: 16px;
         box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all .2s ease;
         text-decoration: none; color: var(--jkt-text);
     }

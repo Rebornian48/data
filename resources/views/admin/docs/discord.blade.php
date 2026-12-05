@@ -30,7 +30,7 @@
 </div>
 
 {{-- Overview --}}
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-2">Dua Mode Integrasi</h2>
     <div class="grid gap-3 md:grid-cols-2 text-sm text-black">
         <div class="p-3" style="background:#fce7f3;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
@@ -45,7 +45,7 @@
 </div>
 
 {{-- Setup A --}}
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">A. Setup Broadcast (Incoming Webhook)</h2>
     <ol class="text-sm text-black space-y-3 list-decimal list-inside">
         <li>Di server Discord, buka <strong>Channel Settings → Integrations → Webhooks → New Webhook</strong>. Beri nama (mis. <code>JKT48 Bot</code>), copy webhook URL.</li>
@@ -62,7 +62,7 @@ DISCORD_WEBHOOK_URLS=https://discord.com/api/webhooks/xxxx/yyyy</pre>
 </div>
 
 {{-- Setup B --}}
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">B. Setup Slash Command (Interactions)</h2>
     <ol class="text-sm text-black space-y-3 list-decimal list-inside">
         <li>
@@ -108,7 +108,7 @@ DISCORD_BOT_TOKEN=Bot xxxxxxx</pre>
 </div>
 
 {{-- Commands --}}
-<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Daftar Perintah</h2>
     <div class="overflow-x-auto">
         <table class="w-full text-sm" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
@@ -142,7 +142,7 @@ DISCORD_BOT_TOKEN=Bot xxxxxxx</pre>
 </div>
 
 {{-- Troubleshooting --}}
-<div class="p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+<div class="p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Troubleshooting</h2>
     <div class="space-y-3 text-sm text-black">
         <div>
