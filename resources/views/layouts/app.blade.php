@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css'])
-    <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=4">
     @stack('head')
     <script>if(localStorage.getItem('jkt48-dark')==='1')document.documentElement.classList.add('dark');</script>
 </head>
