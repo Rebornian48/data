@@ -280,7 +280,9 @@ class DashboardController extends Controller
             $ageStats['KAIGAI_TRANSFER'] = $kaigaiAgeStat;
         }
 
-        return view('dashboard.statistik', compact('rows', 'totals', 'formationDates', 'ageStats'));
+        $funFacts = $this->buildFunFacts();
+
+        return view('dashboard.statistik', compact('rows', 'totals', 'formationDates', 'ageStats', 'funFacts'));
     }
 
     private function buildMergedAgeStat($gens, array $codes, string $label): ?array
@@ -393,6 +395,116 @@ class DashboardController extends Controller
         }
 
         return $out;
+    }
+
+    private function buildFunFacts(): array
+    {
+        $members = Member::with('generation')->whereNotNull('join_date')->get();
+        $now = now();
+        $facts = [];
+
+        $graduated = $members->where('status', 'Lulus')->whereNotNull('graduation_date');
+        if ($graduated->isNotEmpty()) {
+            $avgDays = $graduated->avg(fn ($m) => $m->join_date->diffInDays($m->graduation_date));
+            $years = floor($avgDays / 365);
+            $months = floor(($avgDays % 365) / 30);
+            $facts[] = [
+                'icon' => '⏳',
+                'label' => 'Rata-rata Lama di JKT48',
+                'value' => "{$years} tahun {$months} bulan",
+                'detail' => 'Dari '.number_format($graduated->count()).' member yang sudah lulus',
+            ];
+        }
+
+        $withAnnounce = $graduated->whereNotNull('graduation_announce_date');
+        if ($withAnnounce->isNotEmpty()) {
+            $avgAnnounceDays = $withAnnounce->avg(fn ($m) => $m->graduation_announce_date->diffInDays($m->graduation_date));
+            $facts[] = [
+                'icon' => '📢',
+                'label' => 'Rata-rata Jarak Pengumuman ke Kelulusan',
+                'value' => number_format($avgAnnounceDays, 0).' hari',
+                'detail' => 'Rata-rata ≈ '.number_format($avgAnnounceDays / 30, 1).' bulan setelah pengumuman',
+            ];
+        }
+
+        $active = $members->where('status', 'Aktif');
+        if ($active->isNotEmpty()) {
+            $longest = $active->sortBy('join_date')->first();
+            $longestDays = $longest->join_date->diffInDays($now);
+            $longestYears = floor($longestDays / 365);
+            $longestMonths = floor(($longestDays % 365) / 30);
+            $facts[] = [
+                'icon' => '👑',
+                'label' => 'Member Aktif Terlama',
+                'value' => $longest->name,
+                'detail' => "Sejak {$longest->join_date->format('d M Y')} ({$longestYears} tahun {$longestMonths} bulan)",
+            ];
+        }
+
+        if ($graduated->isNotEmpty()) {
+            $fastest = $graduated->sortBy(fn ($m) => $m->join_date->diffInDays($m->graduation_date))->first();
+            $fastDays = $fastest->join_date->diffInDays($fastest->graduation_date);
+            $facts[] = [
+                'icon' => '⚡',
+                'label' => 'Tercepat Lulus',
+                'value' => $fastest->name,
+                'detail' => "Hanya {$fastDays} hari (".number_format($fastDays / 30, 1)." bulan) di JKT48",
+            ];
+
+            $slowest = $graduated->sortByDesc(fn ($m) => $m->join_date->diffInDays($m->graduation_date))->first();
+            $slowDays = $slowest->join_date->diffInDays($slowest->graduation_date);
+            $slowYears = floor($slowDays / 365);
+            $slowMonths = floor(($slowDays % 365) / 30);
+            $facts[] = [
+                'icon' => '🏅',
+                'label' => 'Terlama Sebelum Lulus',
+                'value' => $slowest->name,
+                'detail' => "{$slowYears} tahun {$slowMonths} bulan di JKT48",
+            ];
+        }
+
+        $withBirth = $members->whereNotNull('birth_date');
+        if ($withBirth->isNotEmpty()) {
+            $avgJoinAge = $withBirth->avg(fn ($m) => $m->birth_date->diffInYears($m->join_date));
+            $facts[] = [
+                'icon' => '🎯',
+                'label' => 'Rata-rata Usia Bergabung',
+                'value' => number_format($avgJoinAge, 1).' tahun',
+                'detail' => 'Dari '.number_format($withBirth->count()).' member dengan data lahir',
+            ];
+
+            $youngest = $withBirth->sortBy(fn ($m) => $m->birth_date->diffInYears($m->join_date))->first();
+            $youngestAge = $youngest->birth_date->diffInYears($youngest->join_date);
+            $facts[] = [
+                'icon' => '🌱',
+                'label' => 'Termuda Saat Bergabung',
+                'value' => $youngest->name,
+                'detail' => number_format($youngestAge, 1)." tahun (Gen {$youngest->generation->code})",
+            ];
+
+            $oldest = $withBirth->sortByDesc(fn ($m) => $m->birth_date->diffInYears($m->join_date))->first();
+            $oldestAge = $oldest->birth_date->diffInYears($oldest->join_date);
+            $facts[] = [
+                'icon' => '🌳',
+                'label' => 'Tertua Saat Bergabung',
+                'value' => $oldest->name,
+                'detail' => number_format($oldestAge, 1)." tahun (Gen {$oldest->generation->code})",
+            ];
+        }
+
+        if ($active->isNotEmpty()) {
+            $avgActiveDays = $active->avg(fn ($m) => $m->join_date->diffInDays($now));
+            $avgActiveYears = floor($avgActiveDays / 365);
+            $avgActiveMonths = floor(($avgActiveDays % 365) / 30);
+            $facts[] = [
+                'icon' => '📊',
+                'label' => 'Rata-rata Masa Aktif (Member Saat Ini)',
+                'value' => "{$avgActiveYears} tahun {$avgActiveMonths} bulan",
+                'detail' => 'Dari '.number_format($active->count()).' member aktif',
+            ];
+        }
+
+        return $facts;
     }
 
     public function captains()

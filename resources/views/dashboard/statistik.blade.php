@@ -90,6 +90,27 @@
         Catatan: Generasi 10 dikecualikan dari kolom "Sejak New Era" karena dibubarkan Des 2020 lalu dibentuk kembali Des 2021.
     </p>
 
+    {{-- Fun Facts --}}
+    @if (!empty($funFacts))
+    <div class="mb-8">
+        <h2 class="text-2xl font-bold text-slate-900 mb-3">Fun Facts</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            @foreach ($funFacts as $fact)
+            <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+                <div class="flex items-start gap-3">
+                    <span class="text-2xl">{{ $fact['icon'] }}</span>
+                    <div class="min-w-0">
+                        <p class="text-xs font-semibold uppercase text-slate-500 mb-1">{{ $fact['label'] }}</p>
+                        <p class="text-lg font-extrabold" style="color:var(--jkt-red);">{{ $fact['value'] }}</p>
+                        <p class="text-xs text-slate-400 mt-1">{{ $fact['detail'] }}</p>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    </div>
+    @endif
+
     {{-- Age & graduation stats table --}}
     <div class="mb-4">
         <h2 class="text-2xl font-bold text-slate-900 mb-1">Statistik Usia & Kelulusan per Generasi</h2>
