@@ -126,7 +126,7 @@
         <div class="carousel-track">
             @foreach ($slides as $s)
                 <div class="carousel-slide">
-                    <img src="{{ asset('img/restrukturisasi/' . $s['file']) }}" alt="{{ $s['caption'] }}">
+                    <img src="{{ asset('img/restrukturisasi/' . $s['file']) }}" alt="{{ $s['caption'] }}" loading="lazy">
                     <div class="carousel-caption">{{ $s['caption'] }}</div>
                 </div>
             @endforeach
@@ -179,7 +179,7 @@
                         <tr class="hover:bg-slate-50">
                             <td class="px-4 py-2">
                                 @if ($m->photo_url)
-                                    <img src="{{ $m->photo_url }}" alt="{{ $m->name }}" class="member-thumb">
+                                    <img src="{{ $m->photo_url }}" alt="{{ $m->name }}" class="member-thumb" loading="lazy">
                                 @else
                                     <span class="member-thumb-fallback">
                                         {{ strtoupper(mb_substr($m->name, 0, 1)) }}

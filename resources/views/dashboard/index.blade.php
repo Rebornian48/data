@@ -2,6 +2,10 @@
 
 @section('title', 'Beranda - JKT48 Database')
 
+@push('head')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+@endpush
+
 @section('content')
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 

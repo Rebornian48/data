@@ -7,7 +7,7 @@
             </span>
         @endif
         @if ($member->photo_url)
-            <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" class="w-full h-full object-cover">
+            <img src="{{ $member->photo_url }}" alt="{{ $member->name }}" class="w-full h-full object-cover" loading="lazy">
         @else
             <div class="w-20 h-20 gradient-brand rounded-full flex items-center justify-center text-white text-2xl font-bold">
                 {{ strtoupper(substr($member->nickname ?: $member->name, 0, 1)) }}

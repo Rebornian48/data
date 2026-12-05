@@ -2,6 +2,11 @@
 
 @section('title', 'Timeline Diskografi - JKT48 Database')
 
+@push('head')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+@endpush
+
 @section('content')
 <style>
     .filter-btn {
@@ -41,7 +46,7 @@
            style="display:block;text-decoration:none;color:var(--jkt-text);background:#fff;border:1px solid var(--jkt-border);border-radius:12px;padding:12px;transition:all .15s;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
             <div style="position:relative;margin-bottom:8px;">
                 @if ($release['cover'])
-                    <img src="{{ $release['cover'] }}" alt="{{ $release['title'] }}" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;">
+                    <img src="{{ $release['cover'] }}" alt="{{ $release['title'] }}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;">
                 @else
                     <div style="width:100%;aspect-ratio:1;background:var(--jkt-red-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;color:var(--jkt-red);">
                         {{ $release['sequence'] ?? '?' }}

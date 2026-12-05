@@ -50,7 +50,7 @@
                         </div>
                     @else
                         @if ($item->photo_url)
-                            <img src="{{ asset($item->photo_url) }}" alt="{{ $item->name }}" class="w-11 h-11 object-cover shrink-0 rounded-lg">
+                            <img src="{{ asset($item->photo_url) }}" alt="{{ $item->name }}" class="w-11 h-11 object-cover shrink-0 rounded-lg" loading="lazy">
                         @else
                             <div class="w-11 h-11 flex items-center justify-center shrink-0 font-bold text-sm rounded-lg" style="background:var(--jkt-red-light);color:var(--jkt-red);">
                                 {{ mb_substr($item->name, 0, 1) }}

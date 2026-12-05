@@ -2,8 +2,12 @@
 
 @section('title', 'Song Origin Breakdown - JKT48 Database')
 
-@section('content')
+@push('head')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@3"></script>
+@endpush
+
+@section('content')
 <style>
     .origin-card { background: #fff; margin-bottom: 16px; overflow: hidden; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .origin-header { padding: 14px 20px; border-bottom: 1px solid var(--jkt-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }

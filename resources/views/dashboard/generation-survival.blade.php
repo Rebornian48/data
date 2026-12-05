@@ -2,6 +2,10 @@
 
 @section('title', 'Generation Survival - JKT48 Database')
 
+@push('head')
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+@endpush
+
 @section('content')
 <style>
     .funnel-bar { position: relative; height: 36px; border: none; border-radius: 8px; display: flex; align-items: center; padding: 0 10px; font-size: .75rem; font-weight: 600; color: #fff; transition: width .4s ease; }

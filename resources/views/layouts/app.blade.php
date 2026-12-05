@@ -4,11 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'JKT48 Database')</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=2">
+    @vite(['resources/css/app.css'])
+    <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=3">
+    @stack('head')
 </head>
 <body class="neo-body min-h-screen">
     <style>
@@ -278,5 +280,6 @@
             <div style="font-size:.8rem;color:var(--jkt-muted, #64748B);">&copy; {{ date('Y') }} &middot; Data-driven fan project</div>
         </div>
     </footer>
+    @stack('scripts')
 </body>
 </html>
