@@ -6,17 +6,17 @@
 
 @section('content')
 <div class="grid gap-6 md:grid-cols-3 mb-6">
-    <div class="p-5" style="background:#ff6b9d;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+    <div class="p-5" style="background:var(--jkt-red-light, #FCE6E8);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         <div class="text-xs font-bold uppercase mb-1">Base URL</div>
         <div class="font-mono text-sm break-all text-black">{{ $baseUrl }}</div>
     </div>
-    <div class="p-5" style="background:#ffd23f;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+    <div class="p-5" style="background:#FEF3C7;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         <div class="text-xs font-bold uppercase mb-1">Swagger UI</div>
         <a href="{{ $docsUrl }}" target="_blank" rel="noopener" class="font-mono text-sm break-all text-black underline">
             {{ $docsUrl }}
         </a>
     </div>
-    <div class="p-5" style="background:#a3e635;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+    <div class="p-5" style="background:#D1FAE5;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         <div class="text-xs font-bold uppercase mb-1">OpenAPI Spec</div>
         <a href="{{ $specUrl }}" target="_blank" rel="noopener" class="font-mono text-sm break-all text-black underline">
             {{ $specUrl }}
@@ -24,7 +24,7 @@
     </div>
 </div>
 
-<div class="mb-6 p-5" style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Ringkasan Endpoint</h2>
     <p class="text-sm text-black mb-4">
         Semua endpoint read-only, tanpa autentikasi (public), berespons JSON.
@@ -32,12 +32,12 @@
     </p>
 
     <div class="overflow-x-auto">
-        <table class="w-full text-sm" style="border:2px solid #000;">
+        <table class="w-full text-sm" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
             <thead>
                 <tr style="background:#fce7f3;">
-                    <th class="px-3 py-2 text-left" style="border:2px solid #000;">Method</th>
-                    <th class="px-3 py-2 text-left" style="border:2px solid #000;">Path</th>
-                    <th class="px-3 py-2 text-left" style="border:2px solid #000;">Deskripsi</th>
+                    <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Method</th>
+                    <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Path</th>
+                    <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Deskripsi</th>
                 </tr>
             </thead>
             <tbody class="font-mono">
@@ -71,7 +71,7 @@
                 @foreach ($rows as $r)
                     <tr>
                         <td class="px-3 py-2" style="border:2px solid #000;background:#dbeafe;color:#1e3a8a;font-weight:700;">{{ $r[0] }}</td>
-                        <td class="px-3 py-2" style="border:2px solid #000;">{{ $r[1] }}</td>
+                        <td class="px-3 py-2" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $r[1] }}</td>
                         <td class="px-3 py-2" style="border:2px solid #000;font-family:inherit;">{{ $r[2] }}</td>
                     </tr>
                 @endforeach
@@ -80,7 +80,7 @@
     </div>
 </div>
 
-<div class="mb-6 p-5" style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Contoh Request</h2>
     <div class="grid gap-4 md:grid-cols-2">
         <div>
@@ -104,20 +104,20 @@ console.log(data.totals);</pre>
     </div>
 </div>
 
-<div class="mb-6 p-5" style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Swagger UI (embedded)</h2>
     <p class="text-sm text-black mb-3">
         Jelajahi interaktif — coba semua endpoint langsung dari sini.
         Kalau lebih nyaman fullscreen, buka <a href="{{ $docsUrl }}" target="_blank" class="underline">{{ $docsUrl }}</a>.
     </p>
-    <div style="border:3px solid #000;box-shadow:5px 5px 0 #000;background:#fff;">
+    <div style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);background:#fff;">
         <iframe src="{{ $docsUrl }}"
                 style="width:100%;height:750px;border:0;display:block;background:#fff;"
                 title="Swagger UI"></iframe>
     </div>
 </div>
 
-<div class="p-5" style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+<div class="p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Response Format</h2>
     <div class="text-sm text-black space-y-2">
         <p>

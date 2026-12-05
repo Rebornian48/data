@@ -7,22 +7,22 @@
 @section('content')
 {{-- Status --}}
 <div class="grid gap-4 md:grid-cols-4 mb-6">
-    <div class="p-4" style="background:{{ $enabled ? '#a3e635' : '#e5e7eb' }};border:3px solid #000;box-shadow:5px 5px 0 #000;">
+    <div class="p-4" style="background:{{ $enabled ? '#D1FAE5' : '#F1F5F9' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         <div class="text-xs font-bold uppercase mb-1">Status</div>
         <div class="text-lg font-black">{{ $enabled ? 'AKTIF' : 'NONAKTIF' }}</div>
         <div class="text-[10px] font-bold mt-1">TELEGRAM_ENABLED</div>
     </div>
-    <div class="p-4" style="background:{{ $hasBotToken ? '#a3e635' : '#fecaca' }};border:3px solid #000;box-shadow:5px 5px 0 #000;">
+    <div class="p-4" style="background:{{ $hasBotToken ? '#D1FAE5' : '#FEE2E2' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         <div class="text-xs font-bold uppercase mb-1">Bot Token</div>
         <div class="text-lg font-black">{{ $hasBotToken ? 'TERSET' : 'KOSONG' }}</div>
         <div class="text-[10px] font-bold mt-1">TELEGRAM_BOT_TOKEN</div>
     </div>
-    <div class="p-4" style="background:{{ $hasSecret ? '#a3e635' : '#fecaca' }};border:3px solid #000;box-shadow:5px 5px 0 #000;">
+    <div class="p-4" style="background:{{ $hasSecret ? '#D1FAE5' : '#FEE2E2' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         <div class="text-xs font-bold uppercase mb-1">Webhook Secret</div>
         <div class="text-lg font-black">{{ $hasSecret ? 'TERSET' : 'KOSONG' }}</div>
         <div class="text-[10px] font-bold mt-1">TELEGRAM_WEBHOOK_SECRET</div>
     </div>
-    <div class="p-4" style="background:{{ count($chatIds) ? '#a3e635' : '#fef3c7' }};border:3px solid #000;box-shadow:5px 5px 0 #000;">
+    <div class="p-4" style="background:{{ count($chatIds) ? '#D1FAE5' : '#FEF3C7' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
         <div class="text-xs font-bold uppercase mb-1">Chat Broadcast</div>
         <div class="text-lg font-black">{{ count($chatIds) }} chat</div>
         <div class="text-[10px] font-bold mt-1">TELEGRAM_CHAT_IDS</div>
@@ -30,7 +30,7 @@
 </div>
 
 {{-- Overview --}}
-<div class="mb-6 p-5" style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-2">Apa yang Bot Lakukan?</h2>
     <ul class="text-sm text-black list-disc list-inside space-y-1">
         <li><strong>Broadcast harian</strong> jam <code>{{ $dailyTime }}</code> WIB — kirim member ulang tahun & kelulusan bulan ini ke semua <code>TELEGRAM_CHAT_IDS</code>.</li>
@@ -39,7 +39,7 @@
 </div>
 
 {{-- Setup --}}
-<div class="mb-6 p-5" style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Cara Setup</h2>
 
     <ol class="text-sm text-black space-y-4 list-decimal list-inside">
@@ -51,7 +51,7 @@
 
         <li>
             <strong>Isi <code>.env</code>:</strong>
-<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">TELEGRAM_ENABLED=true
+<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">TELEGRAM_ENABLED=true
 TELEGRAM_BOT_TOKEN=123456:ABC-DEF...
 TELEGRAM_CHAT_IDS=-1001234567890,987654321
 TELEGRAM_PARSE_MODE=HTML
@@ -61,21 +61,21 @@ TELEGRAM_WEBHOOK_SECRET=random-string-panjang-tanpa-spasi</pre>
         <li>
             <strong>Ambil <code>chat_id</code>.</strong> Chat/broadcast ke bot dulu (bisa DM
             atau tambahkan bot ke grup), lalu buka di browser:
-<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</pre>
+<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">https://api.telegram.org/bot&lt;TOKEN&gt;/getUpdates</pre>
             Cari nilai <code>chat.id</code> — masukkan ke <code>TELEGRAM_CHAT_IDS</code> (boleh multiple, pisah koma).
         </li>
 
         <li>
             <strong>Daftarkan webhook (untuk slash command).</strong> URL webhook aplikasi ini:
-<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">{{ $webhookUrl }}</pre>
+<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $webhookUrl }}</pre>
             Daftarkan ke Telegram (jalankan sekali dari terminal / browser):
-<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">curl "https://api.telegram.org/bot&lt;TOKEN&gt;/setWebhook?url={{ urlencode($webhookUrl) }}"</pre>
+<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">curl "https://api.telegram.org/bot&lt;TOKEN&gt;/setWebhook?url={{ urlencode($webhookUrl) }}"</pre>
             Verifikasi berhasil: <code>{"ok":true,"result":true,"description":"Webhook was set"}</code>.
         </li>
 
         <li>
             <strong>(Opsional) Daftarkan menu command</strong> supaya muncul autocomplete di Telegram:
-<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">curl -X POST "https://api.telegram.org/bot&lt;TOKEN&gt;/setMyCommands" \
+<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">curl -X POST "https://api.telegram.org/bot&lt;TOKEN&gt;/setMyCommands" \
   -H "Content-Type: application/json" \
   -d '{"commands":[
     {"command":"ultah","description":"Ulang tahun hari ini"},
@@ -88,23 +88,23 @@ TELEGRAM_WEBHOOK_SECRET=random-string-panjang-tanpa-spasi</pre>
 
         <li>
             <strong>Jadwalkan broadcast harian.</strong> Pastikan Laravel scheduler jalan di server:
-<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">* * * * * cd /path/to/app && php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1</pre>
+<pre class="text-xs p-3 mt-2 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">* * * * * cd /path/to/app && php artisan schedule:run &gt;&gt; /dev/null 2&gt;&amp;1</pre>
             Broadcast akan otomatis terkirim tiap hari jam <code>{{ $dailyTime }}</code> (Asia/Jakarta).
         </li>
     </ol>
 </div>
 
 {{-- Commands --}}
-<div class="mb-6 p-5" style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+<div class="mb-6 p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Daftar Perintah</h2>
     <div class="overflow-x-auto">
-        <table class="w-full text-sm" style="border:2px solid #000;">
+        <table class="w-full text-sm" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
             <thead>
                 <tr style="background:#fce7f3;">
-                    <th class="px-3 py-2 text-left" style="border:2px solid #000;">Perintah</th>
-                    <th class="px-3 py-2 text-left" style="border:2px solid #000;">Alias</th>
-                    <th class="px-3 py-2 text-left" style="border:2px solid #000;">Deskripsi</th>
-                    <th class="px-3 py-2 text-left" style="border:2px solid #000;">Contoh</th>
+                    <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Perintah</th>
+                    <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Alias</th>
+                    <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Deskripsi</th>
+                    <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Contoh</th>
                 </tr>
             </thead>
             <tbody>
@@ -119,10 +119,10 @@ TELEGRAM_WEBHOOK_SECRET=random-string-panjang-tanpa-spasi</pre>
                 @endphp
                 @foreach ($commands as $c)
                     <tr>
-                        <td class="px-3 py-2 font-mono font-bold" style="border:2px solid #000;background:#dbeafe;">{{ $c[0] }}</td>
-                        <td class="px-3 py-2 font-mono" style="border:2px solid #000;">{{ $c[1] }}</td>
-                        <td class="px-3 py-2" style="border:2px solid #000;">{{ $c[2] }}</td>
-                        <td class="px-3 py-2 font-mono" style="border:2px solid #000;">{{ $c[3] }}</td>
+                        <td class="px-3 py-2 font-mono font-bold" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;background:#dbeafe;">{{ $c[0] }}</td>
+                        <td class="px-3 py-2 font-mono" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $c[1] }}</td>
+                        <td class="px-3 py-2" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $c[2] }}</td>
+                        <td class="px-3 py-2 font-mono" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $c[3] }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -131,7 +131,7 @@ TELEGRAM_WEBHOOK_SECRET=random-string-panjang-tanpa-spasi</pre>
 </div>
 
 {{-- Troubleshooting --}}
-<div class="p-5" style="background:#fff;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+<div class="p-5" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-3">Troubleshooting</h2>
     <div class="space-y-3 text-sm text-black">
         <div>

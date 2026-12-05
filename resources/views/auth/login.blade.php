@@ -5,22 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - JKT48 Database Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=1">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=3">
 </head>
 <body class="neo-body min-h-screen flex items-center justify-center px-4">
     <div class="w-full max-w-md">
         <div class="text-center mb-8">
-            <div class="w-16 h-16 flex items-center justify-center text-black font-black text-2xl mx-auto mb-4" style="background:#ff6b9d;border:3px solid #000;box-shadow:5px 5px 0 #000;">
+            <div class="w-16 h-16 flex items-center justify-center text-white font-extrabold text-2xl mx-auto mb-4 rounded-2xl" style="background:var(--jkt-red, #E20514);box-shadow:0 4px 12px rgba(226,5,20,0.3);">
                 48
             </div>
-            <h1 class="display text-3xl">JKT48 DATABASE</h1>
-            <p class="text-sm font-bold mt-1">Admin Panel Login</p>
+            <h1 class="text-3xl font-extrabold" style="color:var(--jkt-text, #020817);">JKT48 Database</h1>
+            <p class="text-sm font-medium mt-1" style="color:var(--jkt-muted, #64748B);">Admin Panel Login</p>
         </div>
 
-        <div class="p-8" style="background:#fff;border:3px solid #000;box-shadow:6px 6px 0 #000;">
+        <div class="p-8 rounded-2xl" style="background:#fff;border:1px solid var(--jkt-border, #E2E8F0);box-shadow:0 4px 20px rgba(0,0,0,0.08);">
             @if ($errors->any())
-                <div class="mb-6 px-4 py-3 text-sm font-bold" style="background:#ef4444;border:3px solid #000;color:#000;">
+                <div class="mb-6 px-4 py-3 text-sm font-bold rounded-lg" style="background:#FEE2E2;color:#991B1B;">
                     {{ $errors->first() }}
                 </div>
             @endif
@@ -40,15 +40,15 @@
                 </div>
 
                 <button type="submit"
-                        class="w-full font-bold py-3 text-sm" style="background:#ff6b9d;color:#000;">
-                    LOGIN
+                        class="w-full font-bold py-3 text-sm rounded-xl text-white" style="background:var(--jkt-red, #E20514);">
+                    Login
                 </button>
             </form>
         </div>
 
         <div class="text-center mt-6">
-            <a href="{{ route('dashboard') }}" class="text-sm font-bold hover:underline">
-                &larr; KEMBALI KE BERANDA
+            <a href="{{ route('dashboard') }}" class="text-sm font-semibold hover:underline" style="color:var(--jkt-muted, #64748B);">
+                &larr; Kembali ke beranda
             </a>
         </div>
     </div>
