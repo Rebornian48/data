@@ -42,6 +42,7 @@ Route::get('/captains', [DashboardController::class, 'captains'])->name('captain
 Route::get('/statistik', [DashboardController::class, 'statistik'])->name('statistik.index');
 Route::get('/restrukturisasi', [DashboardController::class, 'restrukturisasi'])->name('restrukturisasi.index');
 Route::get('/kalender', [DashboardController::class, 'calendar'])->name('calendar.index');
+Route::get('/team-timeline', [DashboardController::class, 'teamTimeline'])->name('team-timeline.index');
 
 // ---------- Peta (public map) ----------
 Route::get('/peta',            [PetaController::class, 'show'])->name('peta.default');

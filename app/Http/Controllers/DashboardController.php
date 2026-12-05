@@ -6,8 +6,10 @@ use App\Models\Album;
 use App\Models\Captain;
 use App\Models\Generation;
 use App\Models\Member;
+use App\Models\MemberTeam;
 use App\Models\Setlist;
 use App\Models\Single;
+use App\Models\Team;
 use App\Services\CalendarService;
 use App\Services\DashboardStatsService;
 use Carbon\Carbon;
@@ -409,5 +411,38 @@ class DashboardController extends Controller
         ])->sortBy('start')->values();
 
         return view('dashboard.captains', compact('captains', 'positions', 'timelineData'));
+    }
+
+    public function teamTimeline()
+    {
+        $teams = Team::orderBy('formed_at')->get();
+
+        $memberships = MemberTeam::with(['member.generation', 'team'])
+            ->orderBy('joined_date')
+            ->get();
+
+        $timelineData = $memberships->map(fn ($mt) => [
+            'team' => $mt->team->name,
+            'teamCode' => $mt->team->code,
+            'teamColor' => $mt->team->color,
+            'member' => $mt->member->name,
+            'memberId' => $mt->member->id,
+            'generation' => $mt->member->generation?->code,
+            'start' => $mt->joined_date->format('Y-m-d'),
+            'end' => $mt->left_date ? $mt->left_date->format('Y-m-d') : now()->format('Y-m-d'),
+            'active' => $mt->left_date === null,
+        ])->sortBy('start')->values();
+
+        $teamStats = $teams->map(fn ($t) => [
+            'name' => $t->name,
+            'code' => $t->code,
+            'color' => $t->color,
+            'formed_at' => $t->formed_at?->format('Y-m-d'),
+            'disbanded_at' => $t->disbanded_at?->format('Y-m-d'),
+            'currentCount' => $memberships->where('team_id', $t->id)->whereNull('left_date')->count(),
+            'totalCount' => $memberships->where('team_id', $t->id)->count(),
+        ]);
+
+        return view('dashboard.team-timeline', compact('teams', 'timelineData', 'teamStats'));
     }
 }
