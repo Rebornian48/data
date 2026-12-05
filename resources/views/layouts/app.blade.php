@@ -122,7 +122,7 @@
                         </div>
 
                         <div class="nav-dropdown" data-dropdown>
-                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('captains.*') || request()->routeIs('statistik.*') || request()->routeIs('restrukturisasi.*') || request()->routeIs('calendar.*') || request()->routeIs('team-timeline.*') ? 'is-active' : '' }}"
+                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('captains.*') || request()->routeIs('statistik.*') || request()->routeIs('restrukturisasi.*') || request()->routeIs('calendar.*') || request()->routeIs('on-this-day.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
                                 DATA
                                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
@@ -132,7 +132,22 @@
                                 <a href="{{ route('statistik.index') }}" role="menuitem" class="{{ request()->routeIs('statistik.*') ? 'is-active' : '' }}">STATISTIK</a>
                                 <a href="{{ route('restrukturisasi.index') }}" role="menuitem" class="{{ request()->routeIs('restrukturisasi.*') ? 'is-active' : '' }}">RESTRUKTURISASI</a>
                                 <a href="{{ route('calendar.index') }}" role="menuitem" class="{{ request()->routeIs('calendar.*') ? 'is-active' : '' }}">KALENDER</a>
+                                <a href="{{ route('on-this-day.index') }}" role="menuitem" class="{{ request()->routeIs('on-this-day.*') ? 'is-active' : '' }}">ON THIS DAY</a>
+                            </div>
+                        </div>
+
+                        <div class="nav-dropdown" data-dropdown>
+                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('team-timeline.*') || request()->routeIs('generation-survival.*') || request()->routeIs('song-origin.*') || request()->routeIs('discography-timeline.*') || request()->routeIs('network-graph.*') ? 'is-active' : '' }}"
+                                    aria-expanded="false" aria-haspopup="true">
+                                VISUALISASI
+                                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+                            </button>
+                            <div class="nav-dropdown-menu" role="menu">
                                 <a href="{{ route('team-timeline.index') }}" role="menuitem" class="{{ request()->routeIs('team-timeline.*') ? 'is-active' : '' }}">TEAM TIMELINE</a>
+                                <a href="{{ route('generation-survival.index') }}" role="menuitem" class="{{ request()->routeIs('generation-survival.*') ? 'is-active' : '' }}">GENERATION SURVIVAL</a>
+                                <a href="{{ route('song-origin.index') }}" role="menuitem" class="{{ request()->routeIs('song-origin.*') ? 'is-active' : '' }}">SONG ORIGIN</a>
+                                <a href="{{ route('discography-timeline.index') }}" role="menuitem" class="{{ request()->routeIs('discography-timeline.*') ? 'is-active' : '' }}">TIMELINE DISKOGRAFI</a>
+                                <a href="{{ route('network-graph.index') }}" role="menuitem" class="{{ request()->routeIs('network-graph.*') ? 'is-active' : '' }}">NETWORK GRAPH</a>
                             </div>
                         </div>
 
@@ -182,7 +197,15 @@
             <a href="{{ route('statistik.index') }}" class="mobile-nav-link {{ request()->routeIs('statistik.*') ? 'is-active' : '' }}">STATISTIK</a>
             <a href="{{ route('restrukturisasi.index') }}" class="mobile-nav-link {{ request()->routeIs('restrukturisasi.*') ? 'is-active' : '' }}">RESTRUKTURISASI</a>
             <a href="{{ route('calendar.index') }}" class="mobile-nav-link {{ request()->routeIs('calendar.*') ? 'is-active' : '' }}">KALENDER</a>
+            <a href="{{ route('on-this-day.index') }}" class="mobile-nav-link {{ request()->routeIs('on-this-day.*') ? 'is-active' : '' }}">ON THIS DAY</a>
+        </div>
+        <div class="mobile-nav-section">
+            <span class="mobile-nav-label">Visualisasi</span>
             <a href="{{ route('team-timeline.index') }}" class="mobile-nav-link {{ request()->routeIs('team-timeline.*') ? 'is-active' : '' }}">TEAM TIMELINE</a>
+            <a href="{{ route('generation-survival.index') }}" class="mobile-nav-link {{ request()->routeIs('generation-survival.*') ? 'is-active' : '' }}">GENERATION SURVIVAL</a>
+            <a href="{{ route('song-origin.index') }}" class="mobile-nav-link {{ request()->routeIs('song-origin.*') ? 'is-active' : '' }}">SONG ORIGIN</a>
+            <a href="{{ route('discography-timeline.index') }}" class="mobile-nav-link {{ request()->routeIs('discography-timeline.*') ? 'is-active' : '' }}">TIMELINE DISKOGRAFI</a>
+            <a href="{{ route('network-graph.index') }}" class="mobile-nav-link {{ request()->routeIs('network-graph.*') ? 'is-active' : '' }}">NETWORK GRAPH</a>
         </div>
         <div class="mobile-nav-section">
             <a href="{{ route('peta.default') }}" class="mobile-nav-link {{ request()->routeIs('peta.*') ? 'is-active' : '' }}">PETA</a>

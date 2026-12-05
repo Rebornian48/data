@@ -43,6 +43,11 @@ Route::get('/statistik', [DashboardController::class, 'statistik'])->name('stati
 Route::get('/restrukturisasi', [DashboardController::class, 'restrukturisasi'])->name('restrukturisasi.index');
 Route::get('/kalender', [DashboardController::class, 'calendar'])->name('calendar.index');
 Route::get('/team-timeline', [DashboardController::class, 'teamTimeline'])->name('team-timeline.index');
+Route::get('/on-this-day', [DashboardController::class, 'onThisDay'])->name('on-this-day.index');
+Route::get('/generation-survival', [DashboardController::class, 'generationSurvival'])->name('generation-survival.index');
+Route::get('/song-origin', [DashboardController::class, 'songOrigin'])->name('song-origin.index');
+Route::get('/discography-timeline', [DashboardController::class, 'discographyTimeline'])->name('discography-timeline.index');
+Route::get('/network-graph', [DashboardController::class, 'networkGraph'])->name('network-graph.index');
 
 // ---------- Peta (public map) ----------
 Route::get('/peta',            [PetaController::class, 'show'])->name('peta.default');

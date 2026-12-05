@@ -4,16 +4,19 @@ namespace App\Http\Controllers;
 
 use App\Models\Album;
 use App\Models\Captain;
+use App\Models\CouplingSong;
 use App\Models\Generation;
 use App\Models\Member;
 use App\Models\MemberTeam;
 use App\Models\Setlist;
 use App\Models\Single;
+use App\Models\Song;
 use App\Models\Team;
 use App\Services\CalendarService;
 use App\Services\DashboardStatsService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -444,5 +447,198 @@ class DashboardController extends Controller
         ]);
 
         return view('dashboard.team-timeline', compact('teams', 'timelineData', 'teamStats'));
+    }
+
+    public function onThisDay()
+    {
+        $today = now();
+        $m = $today->month;
+        $d = $today->day;
+
+        $birthdays = Member::with('generation')
+            ->whereMonth('birth_date', $m)->whereDay('birth_date', $d)
+            ->orderBy('name')->get();
+
+        $debuts = Member::with('generation')
+            ->whereMonth('join_date', $m)->whereDay('join_date', $d)
+            ->orderBy('name')->get();
+
+        $graduations = Member::with('generation')
+            ->whereMonth('graduation_date', $m)->whereDay('graduation_date', $d)
+            ->orderBy('name')->get();
+
+        $singleReleases = Single::whereMonth('release_date', $m)->whereDay('release_date', $d)
+            ->orderBy('release_date')->get();
+
+        $albumReleases = Album::whereMonth('release_date', $m)->whereDay('release_date', $d)
+            ->orderBy('release_date')->get();
+
+        return view('dashboard.on-this-day', compact(
+            'today', 'birthdays', 'debuts', 'graduations', 'singleReleases', 'albumReleases'
+        ));
+    }
+
+    public function generationSurvival()
+    {
+        $generations = Generation::withCount([
+            'members',
+            'activeMembers',
+            'graduatedMembers',
+        ])->orderBy('id')->get();
+
+        $members = Member::with('generation')
+            ->whereNotNull('join_date')
+            ->orderBy('join_date')
+            ->get();
+
+        $survivalData = $generations->map(function ($gen) use ($members) {
+            $genMembers = $members->where('generation_id', $gen->id);
+            $total = $genMembers->count();
+            $active = $genMembers->where('status', 'Aktif')->count();
+            $graduated = $genMembers->whereNotNull('graduation_date')->count();
+            $cancelled = $genMembers->whereNotNull('cancelled_date')->count();
+
+            $timeline = [];
+            $genMembers->each(function ($m) use (&$timeline) {
+                if ($m->join_date) {
+                    $timeline[] = ['date' => $m->join_date->format('Y-m-d'), 'type' => 'join'];
+                }
+                if ($m->graduation_date) {
+                    $timeline[] = ['date' => $m->graduation_date->format('Y-m-d'), 'type' => 'leave'];
+                }
+                if ($m->cancelled_date) {
+                    $timeline[] = ['date' => $m->cancelled_date->format('Y-m-d'), 'type' => 'leave'];
+                }
+            });
+            usort($timeline, fn ($a, $b) => strcmp($a['date'], $b['date']));
+
+            return [
+                'code' => $gen->code,
+                'name' => $gen->name ?? 'Generasi '.$gen->code,
+                'total' => $total,
+                'active' => $active,
+                'graduated' => $graduated,
+                'cancelled' => $cancelled,
+                'survivalRate' => $total > 0 ? round(($active / $total) * 100, 1) : 0,
+                'timeline' => $timeline,
+            ];
+        })->filter(fn ($g) => $g['total'] > 0)->values();
+
+        return view('dashboard.generation-survival', compact('survivalData'));
+    }
+
+    public function songOrigin()
+    {
+        $songs = Song::with('single')->get();
+
+        $byOrigin = $songs->groupBy('origin_group')->map(fn ($g, $key) => [
+            'name' => $key ?: 'Tidak diketahui',
+            'count' => $g->count(),
+            'released' => $g->where('released', true)->count(),
+            'singles' => $g->groupBy(fn ($s) => $s->single?->title ?? 'Tanpa Single')->map(fn ($sg) => $sg->count())->sortDesc()->all(),
+        ])->sortByDesc('count')->values();
+
+        $totalSongs = $songs->count();
+
+        return view('dashboard.song-origin', compact('byOrigin', 'totalSongs'));
+    }
+
+    public function discographyTimeline()
+    {
+        $singles = Single::orderBy('release_date')->get()->map(fn ($s) => [
+            'type' => 'single',
+            'title' => $s->title,
+            'subtitle' => $s->title_jp,
+            'date' => $s->release_date?->format('Y-m-d'),
+            'year' => $s->release_date?->year ?? $s->release_year,
+            'sequence' => $s->sequence,
+            'cover' => $s->cover_art_url,
+            'url' => route('singles.show', $s),
+        ]);
+
+        $albums = Album::orderBy('release_date')->get()->map(fn ($a) => [
+            'type' => $a->type,
+            'title' => $a->title,
+            'subtitle' => $a->title_jp,
+            'date' => $a->release_date?->format('Y-m-d'),
+            'year' => $a->release_date?->year,
+            'sequence' => $a->sequence,
+            'cover' => $a->cover_url,
+            'url' => route('albums.show', $a),
+        ]);
+
+        $releases = $singles->concat($albums)
+            ->filter(fn ($r) => $r['date'] !== null)
+            ->sortBy('date')->values();
+
+        return view('dashboard.discography-timeline', compact('releases'));
+    }
+
+    public function networkGraph()
+    {
+        $singleMembers = DB::table('member_singles')
+            ->select('single_id', 'member_id')
+            ->get()
+            ->groupBy('single_id');
+
+        $couplingMembers = DB::table('coupling_song_members')
+            ->join('coupling_songs', 'coupling_songs.id', '=', 'coupling_song_members.coupling_song_id')
+            ->select('coupling_songs.single_id', 'coupling_song_members.member_id')
+            ->get()
+            ->groupBy('single_id');
+
+        $pairCounts = [];
+        $memberAppearances = [];
+
+        $processPairs = function ($grouped) use (&$pairCounts, &$memberAppearances) {
+            foreach ($grouped as $members) {
+                $ids = $members->pluck('member_id')->unique()->values()->all();
+                foreach ($ids as $id) {
+                    $memberAppearances[$id] = ($memberAppearances[$id] ?? 0) + 1;
+                }
+                $count = count($ids);
+                for ($i = 0; $i < $count; $i++) {
+                    for ($j = $i + 1; $j < $count; $j++) {
+                        $a = min($ids[$i], $ids[$j]);
+                        $b = max($ids[$i], $ids[$j]);
+                        $key = $a.'-'.$b;
+                        $pairCounts[$key] = ($pairCounts[$key] ?? 0) + 1;
+                    }
+                }
+            }
+        };
+
+        $processPairs($singleMembers);
+        $processPairs($couplingMembers);
+
+        arsort($pairCounts);
+        $topPairs = array_slice($pairCounts, 0, 200, true);
+
+        $neededIds = [];
+        foreach ($topPairs as $key => $count) {
+            [$a, $b] = explode('-', $key);
+            $neededIds[(int) $a] = true;
+            $neededIds[(int) $b] = true;
+        }
+
+        $members = Member::with('generation')->whereIn('id', array_keys($neededIds))->get()->keyBy('id');
+
+        $nodes = $members->map(fn ($m) => [
+            'id' => $m->id,
+            'name' => $m->name,
+            'generation' => $m->generation?->code,
+            'status' => $m->status,
+            'photo' => $m->photo_url,
+            'appearances' => $memberAppearances[$m->id] ?? 0,
+            'url' => route('members.show', $m),
+        ])->values();
+
+        $links = [];
+        foreach ($topPairs as $key => $count) {
+            [$a, $b] = explode('-', $key);
+            $links[] = ['source' => (int) $a, 'target' => (int) $b, 'value' => $count];
+        }
+
+        return view('dashboard.network-graph', compact('nodes', 'links'));
     }
 }
