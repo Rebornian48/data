@@ -5,60 +5,60 @@
 @section('content')
 <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="mb-8">
-        <h1 class="display text-3xl sm:text-4xl font-black mb-1">On This Day</h1>
-        <p class="text-sm font-bold" style="color:#666;">
-            Event JKT48 yang terjadi pada <span style="background:#ffd23f;padding:2px 8px;border:2px solid #000;">{{ $today->translatedFormat('d F') }}</span> sepanjang sejarah.
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-2" style="color:var(--jkt-text);letter-spacing:-0.025em;">On This Day</h1>
+        <p class="text-sm" style="color:var(--jkt-muted);">
+            Event JKT48 yang terjadi pada <span class="inline-flex items-center px-3 py-0.5 rounded-full text-sm font-semibold" style="background:var(--jkt-red-light);color:var(--jkt-red);">{{ $today->translatedFormat('d F') }}</span> sepanjang sejarah.
         </p>
     </div>
 
     @php
         $sections = [
-            ['icon' => '🎂', 'title' => 'Ulang Tahun', 'color' => '#ff6b9d', 'items' => $birthdays, 'type' => 'birthday'],
-            ['icon' => '🌟', 'title' => 'Debut / Bergabung', 'color' => '#a3e635', 'items' => $debuts, 'type' => 'debut'],
-            ['icon' => '👋', 'title' => 'Kelulusan', 'color' => '#94a3b8', 'items' => $graduations, 'type' => 'graduation'],
-            ['icon' => '💿', 'title' => 'Rilis Single', 'color' => '#ffd23f', 'items' => $singleReleases, 'type' => 'single'],
-            ['icon' => '📀', 'title' => 'Rilis Album', 'color' => '#22d3ee', 'items' => $albumReleases, 'type' => 'album'],
+            ['icon' => '🎂', 'title' => 'Ulang Tahun', 'color' => '#FEF3C7', 'accent' => '#92400E', 'items' => $birthdays, 'type' => 'birthday'],
+            ['icon' => '🌟', 'title' => 'Debut / Bergabung', 'color' => '#D1FAE5', 'accent' => '#065F46', 'items' => $debuts, 'type' => 'debut'],
+            ['icon' => '👋', 'title' => 'Kelulusan', 'color' => '#F1F5F9', 'accent' => '#475569', 'items' => $graduations, 'type' => 'graduation'],
+            ['icon' => '💿', 'title' => 'Rilis Single', 'color' => '#FCE6E8', 'accent' => '#E20514', 'items' => $singleReleases, 'type' => 'single'],
+            ['icon' => '📀', 'title' => 'Rilis Album', 'color' => '#DBEAFE', 'accent' => '#1E40AF', 'items' => $albumReleases, 'type' => 'album'],
         ];
         $hasAny = collect($sections)->sum(fn($s) => count($s['items']));
     @endphp
 
     @if ($hasAny === 0)
-        <div class="p-8 text-center" style="border:3px solid #000;box-shadow:6px 6px 0 #000;background:#fff;">
-            <div class="display text-2xl mb-2">Tidak ada event</div>
-            <p class="text-sm font-bold" style="color:#666;">Tidak ada event JKT48 yang tercatat pada tanggal ini.</p>
+        <div class="p-8 text-center rounded-xl border border-slate-200 shadow-sm bg-white">
+            <div class="text-xl font-extrabold mb-2" style="color:var(--jkt-text);">Tidak ada event</div>
+            <p class="text-sm" style="color:var(--jkt-muted);">Tidak ada event JKT48 yang tercatat pada tanggal ini.</p>
         </div>
     @endif
 
     @foreach ($sections as $section)
         @if (count($section['items']) > 0)
-        <div class="mb-6" style="border:3px solid #000;box-shadow:6px 6px 0 #000;background:#fff;">
-            <div class="flex items-center gap-3 px-4 py-3" style="background:{{ $section['color'] }};border-bottom:3px solid #000;">
-                <span class="text-2xl">{{ $section['icon'] }}</span>
-                <span class="display text-xl">{{ $section['title'] }}</span>
-                <span class="ml-auto px-3 py-1 text-sm font-black" style="background:#fff;border:2px solid #000;">{{ count($section['items']) }}</span>
+        <div class="mb-5 rounded-xl border border-slate-200 shadow-sm bg-white overflow-hidden">
+            <div class="flex items-center gap-3 px-5 py-3" style="background:{{ $section['color'] }};border-bottom:1px solid var(--jkt-border);">
+                <span class="text-xl">{{ $section['icon'] }}</span>
+                <span class="font-bold text-lg" style="color:{{ $section['accent'] }};">{{ $section['title'] }}</span>
+                <span class="ml-auto px-3 py-0.5 text-xs font-bold rounded-full" style="background:white;color:{{ $section['accent'] }};">{{ count($section['items']) }}</span>
             </div>
-            <div class="divide-y" style="border-color:#000;">
+            <div class="divide-y divide-slate-100">
                 @foreach ($section['items'] as $item)
-                <div class="flex items-center gap-4 px-4 py-3" style="border-color:#eee;">
+                <div class="flex items-center gap-4 px-5 py-3">
                     @if ($section['type'] === 'single' || $section['type'] === 'album')
-                        <div class="w-12 h-12 flex items-center justify-center shrink-0 display text-lg" style="background:{{ $section['color'] }};border:2px solid #000;">
+                        <div class="w-11 h-11 flex items-center justify-center shrink-0 font-bold text-sm rounded-lg" style="background:{{ $section['color'] }};color:{{ $section['accent'] }};">
                             {{ $item->sequence ?? '#' }}
                         </div>
                         <div>
-                            <a href="{{ $section['type'] === 'single' ? route('singles.show', $item) : route('albums.show', $item) }}" class="font-black hover:underline">{{ $item->title }}</a>
-                            <div class="text-xs font-bold" style="color:#666;">{{ $item->release_date->format('d M Y') }}</div>
+                            <a href="{{ $section['type'] === 'single' ? route('singles.show', $item) : route('albums.show', $item) }}" class="font-bold hover:underline" style="color:var(--jkt-text);">{{ $item->title }}</a>
+                            <div class="text-xs" style="color:var(--jkt-muted);">{{ $item->release_date->format('d M Y') }}</div>
                         </div>
                     @else
                         @if ($item->photo_url)
-                            <img src="{{ asset($item->photo_url) }}" alt="{{ $item->name }}" class="w-12 h-12 object-cover shrink-0" style="border:2px solid #000;">
+                            <img src="{{ asset($item->photo_url) }}" alt="{{ $item->name }}" class="w-11 h-11 object-cover shrink-0 rounded-lg">
                         @else
-                            <div class="w-12 h-12 flex items-center justify-center shrink-0 display text-lg" style="background:#fef2d0;border:2px solid #000;">
+                            <div class="w-11 h-11 flex items-center justify-center shrink-0 font-bold text-sm rounded-lg" style="background:var(--jkt-red-light);color:var(--jkt-red);">
                                 {{ mb_substr($item->name, 0, 1) }}
                             </div>
                         @endif
-                        <div>
-                            <a href="{{ route('members.show', $item) }}" class="font-black hover:underline">{{ $item->name }}</a>
-                            <div class="text-xs font-bold" style="color:#666;">
+                        <div class="flex-1 min-w-0">
+                            <a href="{{ route('members.show', $item) }}" class="font-bold hover:underline" style="color:var(--jkt-text);">{{ $item->name }}</a>
+                            <div class="text-xs" style="color:var(--jkt-muted);">
                                 Gen {{ $item->generation?->code }}
                                 @if ($section['type'] === 'birthday')
                                     · {{ $item->birth_date->format('Y') }} ({{ $item->birth_date->age }} tahun)
@@ -71,9 +71,9 @@
                         </div>
                         <div class="ml-auto">
                             @if ($item->status === 'Aktif')
-                                <span class="px-2 py-1 text-xs font-black" style="background:#a3e635;border:2px solid #000;">AKTIF</span>
+                                <span class="px-2.5 py-1 text-xs font-semibold rounded-full" style="background:var(--jkt-green-light);color:#059669;">Aktif</span>
                             @else
-                                <span class="px-2 py-1 text-xs font-black" style="background:#eee;border:2px solid #000;">LULUS</span>
+                                <span class="px-2.5 py-1 text-xs font-semibold rounded-full" style="background:#F1F5F9;color:var(--jkt-muted);">Lulus</span>
                             @endif
                         </div>
                     @endif

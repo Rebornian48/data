@@ -6,57 +6,56 @@
 <style>
     .cal-wrap { max-width: 88rem; margin: 0 auto; padding: 2rem 1rem; }
     .cal-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
-    .cal-title { font-family: 'Archivo Black', 'Space Grotesk', sans-serif; font-size: 2.25rem; line-height: 1; color: #831843; text-transform: uppercase; letter-spacing: .02em; margin: 0; }
+    .cal-title { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; font-size: 2rem; line-height: 1.2; color: var(--jkt-text, #020817); font-weight: 800; letter-spacing: -0.025em; margin: 0; }
     .cal-nav { display: flex; align-items: center; gap: .5rem; }
     .cal-btn {
-        background: #fff; border: 3px solid #000; box-shadow: 3px 3px 0 #000;
-        padding: .5rem .9rem; font-weight: 700; font-size: .875rem;
-        text-decoration: none; color: #000;
+        background: #fff; border: 1px solid var(--jkt-border, #E2E8F0); border-radius: 8px;
+        padding: .5rem .9rem; font-weight: 600; font-size: .875rem;
+        text-decoration: none; color: var(--jkt-text, #020817);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: all .15s;
     }
-    .cal-btn:hover { background: #ffd23f; }
+    .cal-btn:hover { background: var(--jkt-red-light, #FCE6E8); color: var(--jkt-red, #E20514); border-color: var(--jkt-red, #E20514); }
     .cal-select {
-        border: 3px solid #000; box-shadow: 3px 3px 0 #000;
-        padding: .5rem .75rem; font-weight: 700; background: #fff;
+        border: 1px solid var(--jkt-border, #E2E8F0); border-radius: 8px;
+        padding: .5rem .75rem; font-weight: 600; background: #fff;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
     }
 
-    .cal-grid { width: 100%; border-collapse: separate; border-spacing: 0; border: 3px solid #000; background: #fff; box-shadow: 6px 6px 0 #000; }
+    .cal-grid { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--jkt-border, #E2E8F0); background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
     .cal-grid th {
-        background: #fce7f3; color: #831843; text-transform: uppercase;
-        font-weight: 800; font-size: .8rem; letter-spacing: .06em;
-        padding: .6rem .5rem; border-bottom: 3px solid #000;
+        background: var(--jkt-red-light, #FCE6E8); color: var(--jkt-red, #E20514); text-transform: uppercase;
+        font-weight: 700; font-size: .75rem; letter-spacing: .06em;
+        padding: .6rem .5rem; border-bottom: 1px solid var(--jkt-border, #E2E8F0);
     }
     .cal-grid th.sun, .cal-grid td.sun { color: #dc2626; }
-    .cal-grid th + th, .cal-grid td + td { border-left: 2px solid #000; }
-    .cal-grid tr + tr td { border-top: 2px solid #000; }
+    .cal-grid th + th, .cal-grid td + td { border-left: 1px solid var(--jkt-border, #E2E8F0); }
+    .cal-grid tr + tr td { border-top: 1px solid var(--jkt-border, #E2E8F0); }
     .cal-grid td {
         vertical-align: top; height: 8.5rem; padding: .35rem .4rem;
         background: #fff;
     }
     .cal-grid td.blank { background: #f8fafc; }
-    .cal-grid td.today { background: #fff7ed; }
-    .day-num { font-weight: 800; font-size: 1rem; margin-bottom: .25rem; }
+    .cal-grid td.today { background: #FFF5F5; }
+    .day-num { font-weight: 700; font-size: 1rem; margin-bottom: .25rem; color: var(--jkt-text, #020817); }
     .day-num.sun { color: #dc2626; }
     .events { display: flex; flex-direction: column; gap: 2px; }
     .ev {
         display: block; font-size: .72rem; line-height: 1.15;
-        padding: 2px 5px; border: 1.5px solid #000; border-radius: 4px;
-        text-decoration: none; color: #000; word-break: break-word;
+        padding: 2px 6px; border: none; border-radius: 6px;
+        text-decoration: none; color: var(--jkt-text, #020817); word-break: break-word;
+        font-weight: 500; transition: opacity .12s;
     }
-    .ev:hover { filter: brightness(.95); }
-    .ev.birthday { background: #fef08a; }
-    .ev.gen { background: #bae6fd; font-weight: 700; }
-    .ev.graduate { background: #fecaca; }
+    .ev:hover { opacity: .8; }
+    .ev.birthday { background: #FEF3C7; color: #92400E; }
+    .ev.gen { background: #DBEAFE; color: #1E40AF; font-weight: 600; }
+    .ev.graduate { background: var(--jkt-red-light, #FCE6E8); color: var(--jkt-red, #E20514); }
 
-    .legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: .8rem; font-weight: 600; }
-    .legend-chip {
-        display: inline-flex; align-items: center; gap: .4rem;
-    }
-    .legend-swatch {
-        width: 14px; height: 14px; border: 1.5px solid #000; border-radius: 3px;
-    }
+    .legend { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; font-size: .8rem; font-weight: 600; color: var(--jkt-muted, #64748B); }
+    .legend-chip { display: inline-flex; align-items: center; gap: .4rem; }
+    .legend-swatch { width: 14px; height: 14px; border: none; border-radius: 6px; }
 
     @media (max-width: 768px) {
-        .cal-title { font-size: 1.6rem; }
+        .cal-title { font-size: 1.5rem; }
         .cal-grid td { height: 6rem; padding: .2rem .25rem; }
         .cal-grid th { font-size: .65rem; padding: .35rem .2rem; }
         .day-num { font-size: .8rem; }
@@ -131,9 +130,9 @@
     </table>
 
     <div class="legend">
-        <span class="legend-chip"><span class="legend-swatch" style="background:#fef08a"></span> Ulang tahun member</span>
-        <span class="legend-chip"><span class="legend-swatch" style="background:#bae6fd"></span> Generasi masuk</span>
-        <span class="legend-chip"><span class="legend-swatch" style="background:#fecaca"></span> Member lulus</span>
+        <span class="legend-chip"><span class="legend-swatch" style="background:#FEF3C7"></span> Ulang tahun member</span>
+        <span class="legend-chip"><span class="legend-swatch" style="background:#DBEAFE"></span> Generasi masuk</span>
+        <span class="legend-chip"><span class="legend-swatch" style="background:#FCE6E8"></span> Member lulus</span>
     </div>
 </div>
 @endsection

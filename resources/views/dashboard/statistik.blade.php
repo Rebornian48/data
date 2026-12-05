@@ -16,23 +16,23 @@
 
     {{-- Summary cards --}}
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div class="bg-white p-4" style="border:3px solid #000;box-shadow:4px 4px 0 #000;">
-            <p class="text-xs font-bold uppercase text-slate-500">Aktif Saat Ini</p>
-            <p class="text-2xl font-black text-red-600">{{ $totals['active'] }} <span class="text-sm text-slate-700">member</span></p>
-            <p class="text-xs text-slate-500">termasuk JKT48V</p>
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Aktif Saat Ini</p>
+            <p class="text-2xl font-extrabold" style="color:var(--jkt-red);">{{ $totals['active'] }} <span class="text-sm text-slate-500 font-medium">member</span></p>
+            <p class="text-xs text-slate-400 mt-1">termasuk JKT48V</p>
         </div>
-        <div class="bg-white p-4" style="border:3px solid #000;box-shadow:4px 4px 0 #000;">
-            <p class="text-xs font-bold uppercase text-slate-500">Total Sepanjang Masa</p>
-            <p class="text-2xl font-black text-red-600">{{ $totals['all'] }} <span class="text-sm text-slate-700">member</span></p>
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Total Sepanjang Masa</p>
+            <p class="text-2xl font-extrabold" style="color:var(--jkt-red);">{{ $totals['all'] }} <span class="text-sm text-slate-500 font-medium">member</span></p>
         </div>
-        <div class="bg-white p-4" style="border:3px solid #000;box-shadow:4px 4px 0 #000;">
-            <p class="text-xs font-bold uppercase text-slate-500">Bertahan Sejak New Era (Mar 2021)</p>
-            <p class="text-2xl font-black text-red-600">{{ $survActiveTotal }} <span class="text-sm text-slate-700">dari {{ $survTotal }}</span></p>
+        <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+            <p class="text-xs font-semibold uppercase text-slate-500 mb-1">Bertahan Sejak New Era (Mar 2021)</p>
+            <p class="text-2xl font-extrabold" style="color:var(--jkt-red);">{{ $survActiveTotal }} <span class="text-sm text-slate-500 font-medium">dari {{ $survTotal }}</span></p>
         </div>
     </div>
 
     {{-- Combined table --}}
-    <div class="bg-white mb-6 overflow-x-auto" style="border:3px solid #000;box-shadow:6px 6px 0 #000;">
+    <div class="bg-white mb-6 overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
         <table class="w-full text-sm">
             <thead>
                 <tr class="bg-slate-900 text-white">
@@ -96,7 +96,7 @@
         <p class="text-xs text-slate-500">Format usia: (usia saat ini untuk aktif, usia saat lulus untuk yang sudah lulus)</p>
     </div>
 
-    <div class="bg-white overflow-x-auto" style="border:3px solid #000;box-shadow:6px 6px 0 #000;">
+    <div class="bg-white overflow-x-auto rounded-xl border border-slate-200 shadow-sm">
         <table class="w-full text-xs">
             <thead>
                 <tr class="bg-slate-900 text-white">

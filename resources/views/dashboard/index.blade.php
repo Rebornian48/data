@@ -186,13 +186,13 @@
             datasets: [{
                 label: 'Member Aktif',
                 data: growthData.map(d => d.total),
-                borderColor: '#E60012',
-                backgroundColor: 'rgba(230, 0, 18, 0.08)',
+                borderColor: '#E20514',
+                backgroundColor: 'rgba(226, 5, 20, 0.08)',
                 fill: true,
-                tension: 0.2,
+                tension: 0.3,
                 pointRadius: 0,
-                pointHoverRadius: 4,
-                pointBackgroundColor: '#E60012',
+                pointHoverRadius: 5,
+                pointBackgroundColor: '#E20514',
                 borderWidth: 2
             }]
         },

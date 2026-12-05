@@ -6,49 +6,52 @@
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <style>
     #graphContainer {
-        border: 3px solid #000; box-shadow: 6px 6px 0 #000; background: #fff;
-        position: relative; overflow: hidden;
+        border: 1px solid var(--jkt-border); border-radius: 12px; background: #fff;
+        position: relative; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
     #graphSvg { width: 100%; display: block; }
-    .node-label { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 10px; pointer-events: none; }
+    .node-label { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 10px; pointer-events: none; fill: var(--jkt-text, #020817); }
     .graph-tooltip {
-        display: none; position: fixed; z-index: 100; padding: 10px 14px;
-        background: #fff; border: 3px solid #000; box-shadow: 4px 4px 0 #000;
-        font-size: .8rem; font-weight: 600; max-width: 280px; pointer-events: none;
+        display: none; position: fixed; z-index: 100; padding: 12px 16px;
+        background: #fff; border: 1px solid var(--jkt-border, #E2E8F0); border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        font-size: .8rem; max-width: 280px; pointer-events: none;
+        color: var(--jkt-text, #020817);
     }
     .control-panel {
-        display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
-        border-bottom: 3px solid #000; background: #fef2d0; align-items: center;
+        display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 20px;
+        border-bottom: 1px solid var(--jkt-border, #E2E8F0); background: #F8FAFC; align-items: center;
+        border-radius: 12px 12px 0 0;
     }
-    .control-label { font-size: .75rem; font-weight: 800; }
-    .control-slider { width: 120px; accent-color: #000; }
-    .stat-box { padding: 4px 12px; border: 2px solid #000; font-weight: 900; font-size: .8rem; background: #fff; }
-    .legend-item { display: flex; align-items: center; gap: 4px; font-size: .75rem; font-weight: 700; }
-    .legend-circle { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #000; }
+    .control-label { font-size: .75rem; font-weight: 700; color: var(--jkt-muted, #64748B); }
+    .control-slider { width: 120px; accent-color: var(--jkt-red, #E20514); }
+    .stat-box { padding: 4px 14px; border-radius: 9999px; font-weight: 700; font-size: .8rem; background: #fff; border: 1px solid var(--jkt-border, #E2E8F0); color: var(--jkt-text, #020817); }
+    .legend-item { display: flex; align-items: center; gap: 4px; font-size: .75rem; font-weight: 600; color: var(--jkt-text, #020817); }
+    .legend-circle { width: 12px; height: 12px; border-radius: 50%; border: none; }
 </style>
 
 <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
     <div class="mb-6">
-        <h1 class="display text-3xl sm:text-4xl font-black mb-1">Network Graph</h1>
-        <p class="text-sm font-bold" style="color:#666;">Siapa tampil bersama siapa paling sering di single dan coupling songs — force-directed graph.</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold mb-2" style="color:var(--jkt-text);letter-spacing:-0.025em;">Network Graph</h1>
+        <p class="text-sm" style="color:var(--jkt-muted);">Siapa tampil bersama siapa paling sering di single dan coupling songs — force-directed graph.</p>
     </div>
 
     <div class="flex flex-wrap gap-4 mb-4">
         <div class="stat-box">{{ count($nodes) }} member</div>
         <div class="stat-box">{{ count($links) }} koneksi</div>
         <div class="flex flex-wrap gap-3 ml-auto">
-            <div class="legend-item"><div class="legend-circle" style="background:#a3e635;"></div> Aktif</div>
-            <div class="legend-item"><div class="legend-circle" style="background:#94a3b8;"></div> Lulus</div>
+            <div class="legend-item"><div class="legend-circle" style="background:#10B981;"></div> Aktif</div>
+            <div class="legend-item"><div class="legend-circle" style="background:#94A3B8;"></div> Lulus</div>
         </div>
     </div>
 
     <div id="graphContainer">
         <div class="control-panel">
             <span class="control-label">Min koneksi:</span>
-            <input type="range" id="minLinks" class="control-slider" min="1" max="20" value="3">
+            <input type="range" id="minLinks" class="control-slider no-neo" min="1" max="20" value="3">
             <span id="minLinksVal" class="stat-box">3</span>
             <span class="control-label ml-4">Link opacity:</span>
-            <input type="range" id="linkOpacity" class="control-slider" min="5" max="100" value="30">
+            <input type="range" id="linkOpacity" class="control-slider no-neo" min="5" max="100" value="30">
         </div>
         <svg id="graphSvg" viewBox="0 0 1200 700"></svg>
     </div>
@@ -91,15 +94,15 @@ function buildGraph(minVal) {
 
     const linkSel = g.append('g').selectAll('line')
         .data(links).join('line')
-        .attr('stroke', '#000')
+        .attr('stroke', '#CBD5E1')
         .attr('stroke-width', d => Math.max(1, (d.value / maxVal) * 5))
         .attr('stroke-opacity', parseFloat(document.getElementById('linkOpacity').value) / 100);
 
     const nodeSel = g.append('g').selectAll('circle')
         .data(nodes, d => d.id).join('circle')
         .attr('r', d => 5 + (d.appearances / maxApp) * 15)
-        .attr('fill', d => d.status === 'Aktif' ? '#a3e635' : '#94a3b8')
-        .attr('stroke', '#000')
+        .attr('fill', d => d.status === 'Aktif' ? '#10B981' : '#94A3B8')
+        .attr('stroke', '#fff')
         .attr('stroke-width', 2)
         .style('cursor', 'pointer')
         .call(d3.drag()
@@ -116,8 +119,8 @@ function buildGraph(minVal) {
             return (other?.name || '?') + ' (' + l.value + 'x)';
         });
         tooltip.innerHTML = '<strong>' + d.name + '</strong>' +
-            (d.generation ? ' <span style="color:#666;">Gen ' + d.generation + '</span>' : '') +
-            '<br>Tampil di ' + d.appearances + ' single/coupling' +
+            (d.generation ? ' <span style="color:var(--jkt-muted);">Gen ' + d.generation + '</span>' : '') +
+            '<br><span style="color:var(--jkt-muted);">Tampil di ' + d.appearances + ' single/coupling</span>' +
             '<br><br><strong>Top koneksi:</strong><br>' + topConns.join('<br>');
         tooltip.style.display = 'block';
     }).on('mousemove', function(e) {

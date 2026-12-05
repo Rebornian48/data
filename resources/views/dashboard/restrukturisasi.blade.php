@@ -54,8 +54,8 @@
         .restruk-subtitle { font-size: 1.05rem; }
     }
     .carousel {
-        position: relative; overflow: hidden; border: 3px solid #000;
-        border-radius: 1rem; background: #000; box-shadow: 6px 6px 0 #000;
+        position: relative; overflow: hidden; border: 1px solid var(--jkt-border, #E2E8F0);
+        border-radius: 16px; background: #000; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
         margin-bottom: 2.5rem;
     }
     .carousel-track {
@@ -72,8 +72,7 @@
         padding: 1.25rem 1.5rem;
         background: linear-gradient(to top, rgba(0,0,0,.85), rgba(0,0,0,0));
         color: #fff;
-        font-family: 'Archivo Black', 'Space Grotesk', sans-serif;
-        font-size: 2.5rem; letter-spacing: .04em; text-transform: uppercase;
+        font-weight: 800; font-size: 2.5rem; letter-spacing: -0.02em;
     }
     @media (max-width: 640px) {
         .carousel-caption { font-size: 1.35rem; padding: .75rem 1rem; }
@@ -82,11 +81,12 @@
         position: absolute; top: 50%; transform: translateY(-50%);
         width: 48px; height: 48px; border-radius: 9999px;
         background: rgba(255,255,255,.9); color: #000; font-weight: 900;
-        border: 3px solid #000; cursor: pointer; z-index: 3;
+        border: none; cursor: pointer; z-index: 3;
         display: flex; align-items: center; justify-content: center;
-        font-size: 1.5rem;
+        font-size: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        transition: all .15s;
     }
-    .carousel-btn:hover { background: #ff6b9d; color: #fff; }
+    .carousel-btn:hover { background: var(--jkt-red, #E20514); color: #fff; }
     .carousel-btn.prev { left: 1rem; }
     .carousel-btn.next { right: 1rem; }
     .carousel-dots {
@@ -95,9 +95,10 @@
     }
     .carousel-dot {
         width: 12px; height: 12px; border-radius: 9999px;
-        background: rgba(255,255,255,.5); border: 2px solid #000; cursor: pointer;
+        background: rgba(255,255,255,.5); border: none; cursor: pointer;
+        transition: all .15s;
     }
-    .carousel-dot.active { background: #ff6b9d; }
+    .carousel-dot.active { background: var(--jkt-red, #E20514); }
 </style>
 
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -106,7 +107,7 @@
         <img src="{{ asset('img/restrukturisasi/sakura.png') }}" alt="Sakura" class="restruk-sakura"
              onerror="this.style.display='none'">
         <div>
-            <h1 class="restruk-title">RESTRUKTURISASI</h1>
+            <h1 class="restruk-title">Restrukturisasi</h1>
             <p class="restruk-subtitle">Upacara Kelulusan Khusus JKT48 &middot; 11&ndash;14 Maret 2021</p>
         </div>
     </div>

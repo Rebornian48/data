@@ -1,150 +1,208 @@
 /* ====================================================================
-   Neobrutalism global surface for JKT48 Database
-   Applied on top of Tailwind CDN — light-only, cream ground, chunky.
+   JKT48 Database — Modern Design System
+   Inspired by jkt48.com + fjkt48.netlify.app
    ==================================================================== */
 
 :root {
-    --neo-ground: #fef2d0;
-    --neo-ink: #000;
-    --neo-yellow: #ffd23f;
-    --neo-pink: #ff6b9d;
-    --neo-lime: #a3e635;
-    --neo-red: #ef4444;
-    --neo-cyan: #22d3ee;
-    --neo-white: #ffffff;
+    --jkt-red: #E20514;
+    --jkt-red-dark: #B8040F;
+    --jkt-red-light: #FCE6E8;
+    --jkt-pink: #FCE6E8;
+    --jkt-white: #FFFFFF;
+    --jkt-bg: #F8FAFC;
+    --jkt-text: #020817;
+    --jkt-muted: #64748B;
+    --jkt-border: #E2E8F0;
+    --jkt-green: #10B981;
+    --jkt-green-light: #D1FAE5;
+    --jkt-yellow: #F59E0B;
+    --jkt-yellow-light: #FEF3C7;
+    --jkt-slate: #94A3B8;
+    --jkt-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+    --jkt-shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+    --jkt-shadow-lg: 0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.05);
+    --jkt-radius: 12px;
+    --jkt-radius-sm: 8px;
+    --jkt-radius-lg: 16px;
 }
 
-/* Force light color scheme regardless of dark-mode class */
 html.dark, .dark { color-scheme: light; }
 
 body {
-    background: var(--neo-ground) !important;
-    color: var(--neo-ink) !important;
-    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    background: var(--jkt-bg) !important;
+    color: var(--jkt-text) !important;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, .display {
-    font-family: 'Archivo Black', 'Space Grotesk', sans-serif !important;
-    letter-spacing: -0.02em;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.025em;
 }
-h1, h2 { text-transform: uppercase; }
 
-/* --- neutralize dark backgrounds and shadows on structural cards --- */
 .bg-white, .bg-slate-50, .bg-slate-100, .bg-slate-200,
 [class*="dark:bg-slate-"], [class*="dark:bg-slate-700"], [class*="dark:bg-slate-800"], [class*="dark:bg-slate-900"] {
-    background-color: var(--neo-white) !important;
+    background-color: var(--jkt-white) !important;
 }
 
-/* Body wrapper stays cream */
-body.neo-body { background: var(--neo-ground) !important; }
+body.neo-body { background: var(--jkt-bg) !important; }
 
-/* --- flatten rounding (except avatar circles) --- */
-.rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl {
-    border-radius: 0 !important;
-}
+/* --- rounded corners --- */
+.rounded { border-radius: var(--jkt-radius-sm) !important; }
+.rounded-sm { border-radius: 6px !important; }
+.rounded-md { border-radius: var(--jkt-radius-sm) !important; }
+.rounded-lg { border-radius: var(--jkt-radius) !important; }
+.rounded-xl { border-radius: var(--jkt-radius-lg) !important; }
+.rounded-2xl { border-radius: 20px !important; }
+.rounded-3xl { border-radius: 24px !important; }
 .rounded-full { border-radius: 9999px !important; }
 
-/* --- borders: 3px black wherever tailwind put a border --- */
+/* --- borders: subtle --- */
 [class*="border-slate-"], [class*="dark:border-slate-"],
 .border, .border-t, .border-b, .border-l, .border-r {
-    border-color: var(--neo-ink) !important;
+    border-color: var(--jkt-border) !important;
 }
-.border { border-width: 3px !important; }
-.border-t { border-top-width: 3px !important; }
-.border-b { border-bottom-width: 3px !important; }
-.border-l { border-left-width: 3px !important; }
-.border-r { border-right-width: 3px !important; }
+.border { border-width: 1px !important; }
+.border-t { border-top-width: 1px !important; }
+.border-b { border-bottom-width: 1px !important; }
+.border-l { border-left-width: 1px !important; }
+.border-r { border-right-width: 1px !important; }
 
-/* --- shadows: hard offset, no blur --- */
-.shadow-sm, .shadow, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl {
-    box-shadow: 4px 4px 0 var(--neo-ink) !important;
+/* --- shadows: soft --- */
+.shadow-sm { box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important; }
+.shadow { box-shadow: var(--jkt-shadow) !important; }
+.shadow-md { box-shadow: var(--jkt-shadow-md) !important; }
+.shadow-lg, .shadow-xl, .shadow-2xl { box-shadow: var(--jkt-shadow-lg) !important; }
+.hover\:shadow-lg:hover { box-shadow: var(--jkt-shadow-lg) !important; }
+
+/* --- text colors --- */
+[class*="text-slate-700"], [class*="text-slate-800"], [class*="text-slate-900"],
+[class*="dark:text-white"] {
+    color: var(--jkt-text) !important;
 }
-.hover\:shadow-lg:hover { box-shadow: 6px 6px 0 var(--neo-ink) !important; }
-
-/* --- text colors: force black --- */
-[class*="text-slate-"], [class*="dark:text-slate-"], [class*="dark:text-white"] {
-    color: var(--neo-ink) !important;
+[class*="text-slate-400"], [class*="text-slate-500"], [class*="text-slate-600"],
+[class*="dark:text-slate-300"], [class*="dark:text-slate-400"] {
+    color: var(--jkt-muted) !important;
 }
 
-/* --- brand accents mapped to pink --- */
+/* --- brand: JKT48 red --- */
 .bg-brand, .gradient-brand {
-    background: var(--neo-pink) !important;
+    background: var(--jkt-red) !important;
     background-image: none !important;
-    color: var(--neo-ink) !important;
+    color: var(--jkt-white) !important;
 }
-.text-brand { color: var(--neo-ink) !important; text-decoration: underline; text-underline-offset: 3px; }
-.border-brand { border-color: var(--neo-ink) !important; }
-.hover\:bg-brand-dark:hover { background-color: #d1477a !important; }
+.text-brand { color: var(--jkt-red) !important; }
+.border-brand { border-color: var(--jkt-red) !important; }
+.hover\:bg-brand-dark:hover { background-color: var(--jkt-red-dark) !important; }
 
-/* --- status color chips: keep hue, force black text + neo borders --- */
-[class*="bg-green-"] { background-color: var(--neo-lime) !important; color: var(--neo-ink) !important; }
-[class*="bg-red-"] { background-color: var(--neo-red) !important; color: var(--neo-ink) !important; }
-[class*="bg-yellow-"] { background-color: var(--neo-yellow) !important; color: var(--neo-ink) !important; }
-[class*="text-green-"], [class*="text-red-"], [class*="text-yellow-"] { color: var(--neo-ink) !important; }
+/* --- status colors: soft bg with matching text --- */
+[class*="bg-green-"] { background-color: var(--jkt-green-light) !important; color: #065F46 !important; }
+[class*="bg-red-"] { background-color: var(--jkt-red-light) !important; color: #991B1B !important; }
+[class*="bg-yellow-"] { background-color: var(--jkt-yellow-light) !important; color: #92400E !important; }
+[class*="text-green-"] { color: #059669 !important; }
+[class*="text-red-"] { color: var(--jkt-red) !important; }
+[class*="text-yellow-"] { color: #D97706 !important; }
 
 /* --- form controls --- */
 input[type="text"], input[type="password"], input[type="email"], input[type="date"],
 input[type="number"], input[type="search"], input[type="url"], input[type="tel"],
 select, textarea {
-    border: 3px solid var(--neo-ink) !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    background: var(--neo-white) !important;
-    color: var(--neo-ink) !important;
-    font-weight: 600;
+    border: 1px solid var(--jkt-border) !important;
+    border-radius: var(--jkt-radius-sm) !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
+    background: var(--jkt-white) !important;
+    color: var(--jkt-text) !important;
+    font-weight: 500;
+    padding: 8px 12px;
+    transition: border-color .15s ease, box-shadow .15s ease;
 }
 input:focus, select:focus, textarea:focus {
-    outline: 3px dashed var(--neo-cyan) !important;
-    outline-offset: 3px !important;
-    box-shadow: 4px 4px 0 var(--neo-ink) !important;
+    outline: none !important;
+    border-color: var(--jkt-red) !important;
+    box-shadow: 0 0 0 3px rgba(226, 5, 20, 0.1) !important;
 }
 
-/* --- buttons: universal neo treatment --- */
+/* --- buttons: pill, modern --- */
 button:not(.no-neo), .btn, a.btn,
 a[class*="bg-brand"], a[class*="bg-slate-900"], a[class*="bg-slate-800"] {
-    border: 3px solid var(--neo-ink) !important;
-    border-radius: 0 !important;
-    box-shadow: 4px 4px 0 var(--neo-ink) !important;
-    font-weight: 700 !important;
-    transition: transform .08s ease, box-shadow .08s ease;
-    color: var(--neo-ink) !important;
+    border: none !important;
+    border-radius: 9999px !important;
+    box-shadow: var(--jkt-shadow) !important;
+    font-weight: 600 !important;
+    transition: all .2s ease;
 }
 button:not(.no-neo):hover, .btn:hover, a.btn:hover,
 a[class*="bg-brand"]:hover, a[class*="bg-slate-900"]:hover {
-    transform: translate(-1px,-1px);
-    box-shadow: 5px 5px 0 var(--neo-ink) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--jkt-shadow-md) !important;
 }
 button:not(.no-neo):active, .btn:active, a.btn:active,
 a[class*="bg-brand"]:active, a[class*="bg-slate-900"]:active {
-    transform: translate(4px,4px);
-    box-shadow: 0 0 0 var(--neo-ink) !important;
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05) !important;
 }
-button:disabled { opacity: .45; cursor: not-allowed; transform: none !important; box-shadow: 4px 4px 0 var(--neo-ink) !important; }
+button:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
 
-/* Icon-only nav/toggle buttons — smaller shadow, still bordered */
 button.icon-btn {
-    box-shadow: 2px 2px 0 var(--neo-ink) !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    color: var(--jkt-muted) !important;
+    border: none !important;
+}
+button.icon-btn:hover {
+    color: var(--jkt-red) !important;
+    background: var(--jkt-red-light) !important;
 }
 
-/* Focus ring — visible & distinct from decorative borders */
 :focus-visible {
-    outline: 3px dashed var(--neo-cyan) !important;
-    outline-offset: 4px !important;
+    outline: 2px solid var(--jkt-red) !important;
+    outline-offset: 2px !important;
 }
 
 /* Pagination */
 nav[aria-label="Pagination"] span, nav[aria-label="Pagination"] a {
-    border: 3px solid var(--neo-ink) !important;
-    border-radius: 0 !important;
-    background: var(--neo-white) !important;
-    color: var(--neo-ink) !important;
-    font-weight: 700;
+    border: 1px solid var(--jkt-border) !important;
+    border-radius: var(--jkt-radius-sm) !important;
+    background: var(--jkt-white) !important;
+    color: var(--jkt-text) !important;
+    font-weight: 600;
+    transition: all .15s ease;
+}
+nav[aria-label="Pagination"] a:hover {
+    background: var(--jkt-red-light) !important;
+    border-color: var(--jkt-red) !important;
+    color: var(--jkt-red) !important;
 }
 
-/* Reduced-motion */
 @media (prefers-reduced-motion: reduce) {
     button, .btn, a.btn, a[class*="bg-brand"], a[class*="bg-slate-900"] {
         transition: none !important;
         transform: none !important;
     }
 }
+
+/* --- Utility classes --- */
+.jkt-card {
+    background: var(--jkt-white);
+    border-radius: var(--jkt-radius);
+    box-shadow: var(--jkt-shadow);
+    border: 1px solid var(--jkt-border);
+    overflow: hidden;
+}
+.jkt-card-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--jkt-border);
+    font-weight: 700;
+}
+.jkt-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: .75rem;
+    font-weight: 600;
+}
+.jkt-badge-red { background: var(--jkt-red-light); color: var(--jkt-red); }
+.jkt-badge-green { background: var(--jkt-green-light); color: #059669; }
+.jkt-badge-muted { background: #F1F5F9; color: var(--jkt-muted); }

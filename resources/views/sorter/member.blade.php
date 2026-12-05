@@ -3,65 +3,67 @@
 @section('title', $sorterTitle . ' - JKT48 Database')
 
 @section('content')
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
     .neo {
-        --ground: #fef2d0; --ink: #000;
-        --yellow: #ffd23f; --pink: #ff6b9d; --lime: #a3e635; --cyan: #22d3ee; --red: #ef4444;
-        font-family: 'Space Grotesk', 'Inter', sans-serif;
-        background: var(--ground); color: var(--ink);
+        color: var(--jkt-text, #020817);
         min-height: calc(100vh - 4rem);
     }
-    .neo h1, .neo h2, .neo .display { font-family: 'Archivo Black', 'Space Grotesk', sans-serif; letter-spacing: -0.02em; text-transform: uppercase; }
-    .neo-card { border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
-    .neo-chip { border: 3px solid var(--ink); background: #fff; font-weight: 700; }
+    .neo h1, .neo h2, .neo .display { font-weight: 800; letter-spacing: -0.025em; }
+    .neo-card { border: 1px solid var(--jkt-border); border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08); background: #fff; }
+    .neo-chip { border: 1px solid var(--jkt-border); border-radius: 10px; background: #fff; font-weight: 600; transition: all .15s; }
+    .neo-chip:hover { border-color: var(--jkt-red); background: var(--jkt-red-light); }
     .neo-btn {
-        border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink);
-        font-weight: 700; color: #000; background: #fff;
-        transition: transform .08s ease, box-shadow .08s ease;
+        border: none; border-radius: 9999px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        font-weight: 700; color: var(--jkt-text); background: #fff; border: 1px solid var(--jkt-border);
+        transition: all .15s ease;
         display: inline-flex; align-items: center; justify-content: center;
     }
-    .neo-btn:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--ink); }
-    .neo-btn:active, .neo-btn.is-pressed { transform: translate(4px,4px); box-shadow: 0 0 0 var(--ink); }
-    .neo-btn:focus-visible { outline: 3px dashed var(--cyan); outline-offset: 4px; }
-    .neo-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: 4px 4px 0 var(--ink); }
-    .neo-btn:disabled:hover { transform: none; box-shadow: 4px 4px 0 var(--ink); }
+    .neo-btn:hover { background: var(--jkt-red-light); color: var(--jkt-red); border-color: var(--jkt-red); }
+    .neo-btn:active, .neo-btn.is-pressed { transform: scale(0.97); }
+    .neo-btn:focus-visible { outline: 2px solid var(--jkt-red); outline-offset: 2px; }
+    .neo-btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+    .neo-btn:disabled:hover { transform: none; background: #fff; color: var(--jkt-text); border-color: var(--jkt-border); }
 
-    .neo-btn-yellow { background: var(--yellow); }
-    .neo-btn-pink { background: var(--pink); }
-    .neo-btn-lime { background: var(--lime); }
-    .neo-btn-red { background: var(--red); color: #000; }
-    .neo-btn-black { background: #000; color: #fff; }
+    .neo-btn-yellow { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+    .neo-btn-yellow:hover { background: #FDE68A; }
+    .neo-btn-pink { background: var(--jkt-red); color: #fff; border-color: var(--jkt-red); }
+    .neo-btn-pink:hover { background: var(--jkt-red-dark, #B8040F); color: #fff; border-color: var(--jkt-red-dark); }
+    .neo-btn-lime { background: #D1FAE5; color: #065F46; border-color: #A7F3D0; }
+    .neo-btn-lime:hover { background: #A7F3D0; }
+    .neo-btn-red { background: #FEE2E2; color: #991B1B; border-color: #FECACA; }
+    .neo-btn-red:hover { background: #FECACA; }
+    .neo-btn-black { background: var(--jkt-text); color: #fff; border-color: var(--jkt-text); }
 
     .neo-tile {
-        border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
-        background: #fff; transition: transform .08s ease, box-shadow .08s ease;
+        border: 1px solid var(--jkt-border); border-radius: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        background: #fff; transition: all .15s ease;
         cursor: pointer;
     }
-    .neo-tile:hover { transform: translate(-1px,-1px); box-shadow: 7px 7px 0 var(--ink); }
-    .neo-tile:active, .neo-tile.is-pressed { transform: translate(6px,6px); box-shadow: 0 0 0 var(--ink); }
-    .neo-tile:focus-visible { outline: 3px dashed var(--cyan); outline-offset: 4px; }
+    .neo-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); border-color: var(--jkt-red); }
+    .neo-tile:active, .neo-tile.is-pressed { transform: scale(0.98); }
+    .neo-tile:focus-visible { outline: 2px solid var(--jkt-red); outline-offset: 2px; }
 
-    .neo-avatar { border: 3px solid var(--ink); background: var(--yellow); }
-    .neo-input { border: 3px solid var(--ink); background: #fff; font-weight: 600; color: #000; padding: .6rem .8rem; }
-    .neo-input:focus-visible { outline: 3px dashed var(--cyan); outline-offset: 3px; }
+    .neo-avatar { border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.12); background: var(--jkt-red-light); }
+    .neo-input { border: 1px solid var(--jkt-border); border-radius: 10px; background: #fff; font-weight: 600; color: var(--jkt-text); padding: .6rem .8rem; transition: all .15s; }
+    .neo-input:focus-visible { outline: none; border-color: var(--jkt-red); box-shadow: 0 0 0 3px rgba(226,5,20,0.15); }
 
-    .neo-check { appearance: none; width: 22px; height: 22px; border: 3px solid var(--ink); background: #fff; display: inline-grid; place-content: center; cursor: pointer; flex-shrink: 0; }
-    .neo-check:checked { background: var(--pink); }
-    .neo-check:checked::before { content: ''; width: 10px; height: 10px; background: #000; }
-    .neo-check:focus-visible { outline: 3px dashed var(--cyan); outline-offset: 3px; }
+    .neo-check { appearance: none; width: 22px; height: 22px; border: 2px solid var(--jkt-border); border-radius: 6px; background: #fff; display: inline-grid; place-content: center; cursor: pointer; flex-shrink: 0; transition: all .15s; }
+    .neo-check:checked { background: var(--jkt-red); border-color: var(--jkt-red); }
+    .neo-check:checked::before { content: ''; width: 10px; height: 10px; background: #fff; border-radius: 2px; }
+    .neo-check:focus-visible { outline: 2px solid var(--jkt-red); outline-offset: 2px; }
 
-    .neo-progress-outer { border: 3px solid var(--ink); background: #fff; height: 22px; padding: 3px; }
-    .neo-progress-inner { background: var(--lime); height: 100%; transition: width .2s ease; }
+    .neo-progress-outer { border: 1px solid var(--jkt-border); border-radius: 9999px; background: #F1F5F9; height: 22px; padding: 3px; overflow: hidden; }
+    .neo-progress-inner { background: var(--jkt-red); border-radius: 9999px; height: 100%; transition: width .2s ease; }
 
-    .neo-kbd { border: 3px solid var(--ink); background: #fff; padding: 2px 8px; font-weight: 700; font-family: 'Space Grotesk', monospace; font-size: 11px; box-shadow: 2px 2px 0 var(--ink); }
+    .neo-kbd { border: 1px solid var(--jkt-border); border-radius: 6px; background: #F8FAFC; padding: 2px 8px; font-weight: 700; font-size: 11px; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
 
-    .neo-rank-toggle { border: 3px solid var(--ink); font-weight: 700; background: #fff; padding: .4rem .8rem; }
-    .neo-rank-toggle.is-active { background: var(--pink); color: #000; }
-    .neo-rank-toggle:focus-visible { outline: 3px dashed var(--cyan); outline-offset: 3px; }
+    .neo-rank-toggle { border: 1px solid var(--jkt-border); font-weight: 700; background: #fff; padding: .4rem .8rem; border-radius: 8px; transition: all .15s; }
+    .neo-rank-toggle.is-active { background: var(--jkt-red); color: #fff; border-color: var(--jkt-red); }
+    .neo-rank-toggle:hover:not(.is-active) { background: var(--jkt-red-light); color: var(--jkt-red); border-color: var(--jkt-red); }
+    .neo-rank-toggle:focus-visible { outline: 2px solid var(--jkt-red); outline-offset: 2px; }
 
-    .neo-badge-aktif { background: var(--lime); border: 3px solid var(--ink); font-weight: 700; padding: 2px 8px; color: #000; }
-    .neo-badge-lulus { background: #fff; border: 3px solid var(--ink); font-weight: 700; padding: 2px 8px; color: #000; }
+    .neo-badge-aktif { background: #D1FAE5; border: none; border-radius: 9999px; font-weight: 700; padding: 2px 10px; color: #065F46; }
+    .neo-badge-lulus { background: #F1F5F9; border: none; border-radius: 9999px; font-weight: 700; padding: 2px 10px; color: #64748B; }
 
     @media (prefers-reduced-motion: reduce) {
         .neo-tile, .neo-tile:hover, .neo-tile:active, .neo-tile.is-pressed,
@@ -69,8 +71,6 @@
         .neo-progress-inner {
             transition: none; transform: none;
         }
-        .neo-tile { box-shadow: 6px 6px 0 var(--ink); }
-        .neo-btn { box-shadow: 4px 4px 0 var(--ink); }
     }
 </style>
 
@@ -123,7 +123,7 @@
             </div>
         </div>
 
-        <div class="flex items-center justify-between border-t-[3px] border-black pt-4">
+        <div class="flex items-center justify-between border-t border-slate-200 pt-4">
             <div class="font-bold">
                 <span id="filter-count" class="display text-2xl">0</span> MEMBER TERPILIH
                 <span id="filter-hint" class="text-xs font-medium ml-2">(minimal 2)</span>
