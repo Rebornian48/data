@@ -21,9 +21,9 @@
     --jkt-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
     --jkt-shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
     --jkt-shadow-lg: 0 10px 15px rgba(0,0,0,0.08), 0 4px 6px rgba(0,0,0,0.05);
-    --jkt-radius: 12px;
-    --jkt-radius-sm: 8px;
-    --jkt-radius-lg: 16px;
+    --jkt-radius: 4px;
+    --jkt-radius-sm: 4px;
+    --jkt-radius-lg: 4px;
 }
 
 /* --- Dark mode --- */
@@ -98,8 +98,8 @@ body.neo-body { background: var(--jkt-bg) !important; }
 .rounded-md { border-radius: var(--jkt-radius-sm) !important; }
 .rounded-lg { border-radius: var(--jkt-radius) !important; }
 .rounded-xl { border-radius: var(--jkt-radius-lg) !important; }
-.rounded-2xl { border-radius: 20px !important; }
-.rounded-3xl { border-radius: 24px !important; }
+.rounded-2xl { border-radius: 4px !important; }
+.rounded-3xl { border-radius: 4px !important; }
 .rounded-full { border-radius: 9999px !important; }
 
 /* --- borders: subtle --- */
@@ -257,10 +257,20 @@ nav[aria-label="Pagination"] a:hover {
 .jkt-badge-muted { background: #F1F5F9; color: var(--jkt-muted); }
 html.dark .jkt-badge-muted { background: #334155; }
 
-/* --- Image frames: JKT48 red border --- */
-main img, .carousel-slide img, .member-thumb {
-    border: 3px solid #E83743;
-    border-radius: 4px;
+/* --- Card styling: square shape, red border, black photo separator --- */
+main .border.rounded-xl,
+main .border.rounded-2xl,
+main a.border.rounded-xl,
+main a.border.rounded-2xl,
+main [class*="border-slate"].rounded-xl,
+main [class*="border-slate"].rounded-2xl {
+    border: 2px solid #E83743 !important;
+    border-radius: 4px !important;
 }
-/* Exclude chart canvas and decorative elements */
-main canvas, main svg { border: none; }
+main .aspect-square + * {
+    border-top: 2px solid #000;
+}
+main img, .carousel-slide img, .member-thumb {
+    border: none;
+    border-radius: 0;
+}
