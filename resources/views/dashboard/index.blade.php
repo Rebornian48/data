@@ -181,6 +181,7 @@
 </div>
 
 <script>
+if (typeof Chart === 'undefined') { console.error('Chart.js not loaded'); } else {
     const growthData = {!! json_encode($memberGrowth) !!};
     const growthCtx = document.getElementById('growthChart');
     new Chart(growthCtx, {
@@ -275,5 +276,6 @@
             plugins: { legend: { position: 'bottom' } }
         }
     });
+}
 </script>
 @endsection

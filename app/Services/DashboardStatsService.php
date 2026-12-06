@@ -24,8 +24,16 @@ class DashboardStatsService
     {
         return Generation::withCount([
             'members',
-            'members as active_count' => fn ($q) => $q->where('status', 'Aktif'),
-            'members as graduated_count' => fn ($q) => $q->where('status', 'Lulus'),
+            'members as active_count' => fn ($q) => $q->where('status', 'Aktif')
+                ->where(function ($q2) {
+                    $q2->whereNull('graduation_date')->orWhere('graduation_date', '>', now());
+                }),
+            'members as graduated_count' => fn ($q) => $q->where(function ($q2) {
+                $q2->where('status', 'Lulus')
+                    ->orWhere(function ($q3) {
+                        $q3->whereNotNull('graduation_date')->where('graduation_date', '<=', now());
+                    });
+            }),
         ])
             ->orderByRaw("CASE WHEN code REGEXP '^[0-9]+$' THEN CAST(code AS UNSIGNED) ELSE 999 END")
             ->get();
@@ -117,9 +125,12 @@ class DashboardStatsService
         $rows = Member::whereNotNull('join_date')
             ->select('status', 'join_date', 'graduation_date', 'cancelled_date')->get();
         $events = [];
+        $now = now();
         foreach ($rows as $m) {
             $events[] = ['date' => $m->join_date->toDateString(), 'type' => 'join'];
-            if ($m->status === 'Aktif') {
+            $isEffectivelyActive = $m->status === 'Aktif'
+                && (! $m->graduation_date || $m->graduation_date->gt($now));
+            if ($isEffectivelyActive) {
                 continue;
             }
             $leave = $m->graduation_date;

@@ -162,6 +162,9 @@ class DashboardController extends Controller
         $gens = Generation::orderBy('id')->get()->keyBy('code');
 
         $activeByGen = Member::where('status', 'Aktif')
+            ->where(function ($q) {
+                $q->whereNull('graduation_date')->orWhere('graduation_date', '>', now());
+            })
             ->selectRaw('generation_id, count(*) as c')
             ->groupBy('generation_id')->pluck('c', 'generation_id');
 
@@ -176,6 +179,9 @@ class DashboardController extends Controller
             ->groupBy('generation_id')->pluck('c', 'generation_id');
 
         $survivorsStillActiveByGen = Member::where('status', 'Aktif')
+            ->where(function ($q) {
+                $q->whereNull('graduation_date')->orWhere('graduation_date', '>', now());
+            })
             ->whereDate('join_date', '<=', $newEraDate)
             ->selectRaw('generation_id, count(*) as c')
             ->groupBy('generation_id')->pluck('c', 'generation_id');
@@ -315,7 +321,8 @@ class DashboardController extends Controller
         $oldest = $members->sortByDesc(fn ($m) => $m->birth_date->timestamp * -1)->first();
         $youngest = $members->sortByDesc(fn ($m) => $m->birth_date->timestamp)->first();
 
-        $active = $members->where('status', 'Aktif');
+        $now = now();
+        $active = $members->filter(fn ($m) => $m->status === 'Aktif' && (! $m->graduation_date || $m->graduation_date->gt($now)));
         $oldestActive = $active->isEmpty() ? null : $active->sortBy(fn ($m) => $m->birth_date->timestamp)->first();
         $youngestActive = $active->isEmpty() ? null : $active->sortByDesc(fn ($m) => $m->birth_date->timestamp)->first();
 
@@ -370,7 +377,8 @@ class DashboardController extends Controller
             $oldest = $genMembers->isEmpty() ? null : $genMembers->sortByDesc(fn ($m) => $m->birth_date->timestamp * -1)->first();
             $youngest = $genMembers->isEmpty() ? null : $genMembers->sortByDesc(fn ($m) => $m->birth_date->timestamp)->first();
 
-            $active = $genMembers->where('status', 'Aktif');
+            $nowRef = now();
+            $active = $genMembers->filter(fn ($m) => $m->status === 'Aktif' && (! $m->graduation_date || $m->graduation_date->gt($nowRef)));
             $oldestActive = $active->isEmpty() ? null : $active->sortBy(fn ($m) => $m->birth_date->timestamp)->first();
             $youngestActive = $active->isEmpty() ? null : $active->sortByDesc(fn ($m) => $m->birth_date->timestamp)->first();
 
@@ -403,7 +411,9 @@ class DashboardController extends Controller
         $now = now();
         $facts = [];
 
-        $graduated = $members->where('status', 'Lulus')->whereNotNull('graduation_date');
+        $graduated = $members->filter(fn ($m) =>
+            $m->status === 'Lulus' || ($m->graduation_date && $m->graduation_date->lte($now))
+        )->whereNotNull('graduation_date');
         if ($graduated->isNotEmpty()) {
             $avgDays = $graduated->avg(fn ($m) => $m->join_date->diffInDays($m->graduation_date));
             $years = floor($avgDays / 365);
@@ -427,7 +437,9 @@ class DashboardController extends Controller
             ];
         }
 
-        $active = $members->where('status', 'Aktif');
+        $active = $members->filter(fn ($m) =>
+            $m->status === 'Aktif' && (! $m->graduation_date || $m->graduation_date->gt($now))
+        );
         if ($active->isNotEmpty()) {
             $longest = $active->sortBy('join_date')->first();
             $longestDays = $longest->join_date->diffInDays($now);
@@ -606,7 +618,8 @@ class DashboardController extends Controller
         $survivalData = $generations->map(function ($gen) use ($members) {
             $genMembers = $members->where('generation_id', $gen->id);
             $total = $genMembers->count();
-            $active = $genMembers->where('status', 'Aktif')->count();
+            $nowSurv = now();
+            $active = $genMembers->filter(fn ($m) => $m->status === 'Aktif' && (! $m->graduation_date || $m->graduation_date->gt($nowSurv)))->count();
             $graduated = $genMembers->whereNotNull('graduation_date')->count();
             $cancelled = $genMembers->whereNotNull('cancelled_date')->count();
 

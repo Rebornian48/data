@@ -100,12 +100,22 @@ class Member extends Model
 
     public function scopeActive($query)
     {
-        return $query->where('status', 'Aktif');
+        return $query->where('status', 'Aktif')
+            ->where(function ($q) {
+                $q->whereNull('graduation_date')
+                  ->orWhere('graduation_date', '>', now());
+            });
     }
 
     public function scopeGraduated($query)
     {
-        return $query->where('status', 'Lulus');
+        return $query->where(function ($q) {
+            $q->where('status', 'Lulus')
+              ->orWhere(function ($q2) {
+                  $q2->whereNotNull('graduation_date')
+                     ->where('graduation_date', '<=', now());
+              });
+        });
     }
 
     public function scopeByGeneration($query, $generationId)
