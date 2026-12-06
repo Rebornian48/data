@@ -407,7 +407,12 @@ class DashboardController extends Controller
 
     private function buildFunFacts(): array
     {
-        $members = Member::with('generation')->whereNotNull('join_date')->get();
+        $excludedCodes = ['V1', 'V2', 'Kaigai 1', 'Kaigai 2', 'Transfer'];
+        $excludedGenIds = \App\Models\Generation::whereIn('code', $excludedCodes)->pluck('id');
+        $members = Member::with('generation')
+            ->whereNotNull('join_date')
+            ->whereNotIn('generation_id', $excludedGenIds)
+            ->get();
         $now = now();
         $facts = [];
 
@@ -548,6 +553,11 @@ class DashboardController extends Controller
             ->orderBy('joined_date')
             ->get();
 
+        $nowTl = now();
+        $isEffectivelyActive = fn ($mt) => $mt->left_date === null
+            && $mt->member->status === 'Aktif'
+            && (! $mt->member->graduation_date || $mt->member->graduation_date->gt($nowTl));
+
         $timelineData = $memberships->map(fn ($mt) => [
             'team' => $mt->team->name,
             'teamCode' => $mt->team->code,
@@ -556,8 +566,8 @@ class DashboardController extends Controller
             'memberId' => $mt->member->id,
             'generation' => $mt->member->generation?->code,
             'start' => $mt->joined_date->format('Y-m-d'),
-            'end' => $mt->left_date ? $mt->left_date->format('Y-m-d') : now()->format('Y-m-d'),
-            'active' => $mt->left_date === null,
+            'end' => $mt->left_date ? $mt->left_date->format('Y-m-d') : ($mt->member->graduation_date && $mt->member->graduation_date->lte($nowTl) ? $mt->member->graduation_date->format('Y-m-d') : $nowTl->format('Y-m-d')),
+            'active' => $isEffectivelyActive($mt),
         ])->sortBy('start')->values();
 
         $teamStats = $teams->map(fn ($t) => [
@@ -566,7 +576,7 @@ class DashboardController extends Controller
             'color' => $t->color,
             'formed_at' => $t->formed_at?->format('Y-m-d'),
             'disbanded_at' => $t->disbanded_at?->format('Y-m-d'),
-            'currentCount' => $memberships->where('team_id', $t->id)->whereNull('left_date')->count(),
+            'currentCount' => $memberships->where('team_id', $t->id)->filter($isEffectivelyActive)->count(),
             'totalCount' => $memberships->where('team_id', $t->id)->count(),
         ]);
 
