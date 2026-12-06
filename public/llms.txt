@@ -1,0 +1,58 @@
+# JKT48 Database
+
+> Comprehensive data-driven fan database for JKT48 — the Jakarta-based idol group — covering all members since 2011, discography, team history, and statistics.
+
+## Site Info
+
+- URL: https://jkt48.rebornian48.my.id
+- Language: Indonesian (Bahasa Indonesia)
+- Type: Fan database / reference site
+- API: https://jkt48.rebornian48.my.id/api/docs
+
+## Key Pages
+
+- [Homepage](https://jkt48.rebornian48.my.id/): Dashboard with stats, charts, and rankings
+- [Members](https://jkt48.rebornian48.my.id/members): All JKT48 members across all generations
+- [Singles](https://jkt48.rebornian48.my.id/singles): Complete single discography
+- [Albums](https://jkt48.rebornian48.my.id/albums): Album discography
+- [Setlists](https://jkt48.rebornian48.my.id/setlists): Theater setlists
+- [Captains](https://jkt48.rebornian48.my.id/captains): Team captain history
+- [Statistics](https://jkt48.rebornian48.my.id/statistik): Member statistics and analytics
+- [Restructuring](https://jkt48.rebornian48.my.id/restrukturisasi): Team restructuring history
+- [Calendar](https://jkt48.rebornian48.my.id/kalender): Event calendar
+- [On This Day](https://jkt48.rebornian48.my.id/on-this-day): Historical events on today's date
+- [Team Timeline](https://jkt48.rebornian48.my.id/team-timeline): Visual team composition over time
+- [Generation Survival](https://jkt48.rebornian48.my.id/generation-survival): Generation retention analysis
+- [Song Origin](https://jkt48.rebornian48.my.id/song-origin): Song origin tracking
+- [Discography Timeline](https://jkt48.rebornian48.my.id/discography-timeline): Visual release timeline
+- [Network Graph](https://jkt48.rebornian48.my.id/network-graph): Member relationship network
+- [Map](https://jkt48.rebornian48.my.id/peta): Interactive map of locations
+- [Sorter](https://jkt48.rebornian48.my.id/sorter): Member/song preference sorter
+- [About](https://jkt48.rebornian48.my.id/about): About this project
+
+## REST API
+
+Base URL: `https://jkt48.rebornian48.my.id/api/v1`
+
+Endpoints:
+- GET /members — List all members (filterable)
+- GET /members/{id} — Member detail
+- GET /singles — List all singles
+- GET /singles/{id} — Single detail
+- GET /generations — List all generations
+- GET /teams — List all teams
+- GET /captains — Captain history
+- GET /statistics — Aggregate statistics
+- GET /songs — All songs
+- GET /albums — All albums
+- GET /setlists — All setlists
+- GET /coupling-songs — Coupling songs
+- GET /sub-units — Sub-units
+- GET /mv-locations — Music video filming locations
+
+All responses are JSON. No authentication required.
+
+## Optional
+
+- [API Documentation (Swagger)](https://jkt48.rebornian48.my.id/api/docs)
+- [Sitemap](https://jkt48.rebornian48.my.id/sitemap.xml)

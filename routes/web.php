@@ -17,6 +17,7 @@ use App\Http\Controllers\Admin\TeamController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PetaController;
+use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SorterController;
 use App\Http\Controllers\Webhooks\DiscordWebhookController;
 use App\Http\Controllers\Webhooks\TelegramWebhookController;
@@ -27,6 +28,10 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 */
+
+// ---------- SEO / Agent-readiness ----------
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/about', [SeoController::class, 'about'])->name('about');
 
 // ---------- Public / Dashboard ----------
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');

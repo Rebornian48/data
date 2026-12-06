@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'JKT48 Database')</title>
+    <meta name="description" content="@yield('meta_description', 'Katalog lengkap seluruh member JKT48 sejak 2011 — data karier, single, album, setlist, statistik, dan sejarah kapten.')">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
     <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,6 +13,50 @@
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=5">
     @stack('head')
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": "https://jkt48.rebornian48.my.id/#website",
+                "url": "https://jkt48.rebornian48.my.id",
+                "name": "JKT48 Database",
+                "description": "Comprehensive fan database for JKT48 — all members, discography, team history, and statistics since 2011.",
+                "inLanguage": "id",
+                "publisher": {
+                    "@id": "https://jkt48.rebornian48.my.id/#organization"
+                }
+            },
+            {
+                "@type": "Organization",
+                "@id": "https://jkt48.rebornian48.my.id/#organization",
+                "name": "JKT48 Database",
+                "url": "https://jkt48.rebornian48.my.id",
+                "description": "Data-driven fan project cataloging all JKT48 members and discography since 2011.",
+                "email": "jkt48newfans@gmail.com",
+                "sameAs": [
+                    "https://github.com/Rebornian48"
+                ],
+                "contactPoint": {
+                    "@type": "ContactPoint",
+                    "email": "jkt48newfans@gmail.com",
+                    "contactType": "customer support"
+                }
+            },
+            {
+                "@type": "WebAPI",
+                "@id": "https://jkt48.rebornian48.my.id/#api",
+                "name": "JKT48 Database API",
+                "url": "https://jkt48.rebornian48.my.id/api/v1",
+                "documentation": "https://jkt48.rebornian48.my.id/api/docs",
+                "provider": {
+                    "@id": "https://jkt48.rebornian48.my.id/#organization"
+                }
+            }
+        ]
+    }
+    </script>
     <script>if(localStorage.getItem('jkt48-dark')==='1')document.documentElement.classList.add('dark');</script>
 </head>
 <body class="neo-body min-h-screen">
@@ -282,7 +328,13 @@
     <footer class="mt-16" style="border-top: 1px solid var(--jkt-border, #E2E8F0); background:var(--jkt-white);">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
             <div style="font-weight:800;font-size:.9rem;color:var(--jkt-text);margin-bottom:4px;">JKT48 Database</div>
-            <div style="font-size:.8rem;color:var(--jkt-muted, #64748B);">&copy; {{ date('Y') }} &middot; Data-driven fan project</div>
+            <div style="font-size:.8rem;color:var(--jkt-muted, #64748B);margin-bottom:8px;">&copy; {{ date('Y') }} &middot; Data-driven fan project</div>
+            <div style="font-size:.8rem;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
+                <a href="{{ route('about') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="hover:underline">About</a>
+                <a href="{{ url('/about#contact') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="hover:underline">Contact</a>
+                <a href="mailto:jkt48newfans@gmail.com" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="hover:underline">Email</a>
+                <a href="{{ url('/api/docs') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="hover:underline">API</a>
+            </div>
         </div>
     </footer>
     <script>
@@ -298,6 +350,47 @@
             var icon = document.getElementById('darkIcon');
             if (icon) icon.textContent = '☀️';
         }
+    })();
+    </script>
+    <script>
+    (function() {
+        if (typeof navigator === 'undefined' || !navigator.modelContext) return;
+        var mc = navigator.modelContext;
+        if (typeof mc.registerTool !== 'function') return;
+
+        mc.registerTool({
+            name: 'search_members',
+            description: 'Search JKT48 members by name. Returns JSON array of matching members.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    query: { type: 'string', description: 'Member name to search for' }
+                },
+                required: ['query']
+            },
+            execute: function(input) {
+                return fetch('/api/v1/members?search=' + encodeURIComponent(input.query))
+                    .then(function(r) { return r.json(); });
+            }
+        });
+
+        mc.registerTool({
+            name: 'get_statistics',
+            description: 'Get aggregate JKT48 statistics: total members, active count, generations, singles.',
+            inputSchema: { type: 'object', properties: {} },
+            execute: function() {
+                return fetch('/api/v1/statistics').then(function(r) { return r.json(); });
+            }
+        });
+
+        mc.registerTool({
+            name: 'list_singles',
+            description: 'List all JKT48 singles with release dates.',
+            inputSchema: { type: 'object', properties: {} },
+            execute: function() {
+                return fetch('/api/v1/singles').then(function(r) { return r.json(); });
+            }
+        });
     })();
     </script>
     @stack('scripts')

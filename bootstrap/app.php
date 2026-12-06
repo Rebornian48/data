@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AgentHeaders;
 use App\Http\Middleware\EnsureAdminIsLoggedIn;
 use App\Http\Middleware\ForceJsonResponse;
 use Illuminate\Foundation\Application;
@@ -16,6 +17,9 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
             'admin.auth' => EnsureAdminIsLoggedIn::class,
+        ]);
+        $middleware->web(append: [
+            AgentHeaders::class,
         ]);
         $middleware->api(prepend: [
             ForceJsonResponse::class,

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jkt48.rebornian48.my.id/sitemap.xml
+
+# Content Signals (draft standard)
+Content-Signal: search=yes, ai-train=no, ai-summarize=yes, ai-query=yes

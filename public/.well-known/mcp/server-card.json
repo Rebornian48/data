@@ -1,0 +1,52 @@
+{
+  "name": "JKT48 Database",
+  "version": "1.0.0",
+  "description": "Comprehensive database of JKT48 members, discography, team history, and statistics since 2011.",
+  "url": "https://jkt48.rebornian48.my.id",
+  "endpoint": "https://jkt48.rebornian48.my.id/api/v1",
+  "capabilities": {
+    "tools": true,
+    "resources": true
+  },
+  "tools": [
+    {
+      "name": "search_members",
+      "description": "Search JKT48 members by name, generation, or status",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": { "type": "string", "description": "Member name or keyword" },
+          "generation": { "type": "integer", "description": "Generation number" },
+          "status": { "type": "string", "enum": ["active", "graduated"], "description": "Member status filter" }
+        }
+      }
+    },
+    {
+      "name": "get_member",
+      "description": "Get detailed information about a specific JKT48 member",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "description": "Member ID" }
+        },
+        "required": ["id"]
+      }
+    },
+    {
+      "name": "list_singles",
+      "description": "List all JKT48 singles with release dates and senbatsu members",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_statistics",
+      "description": "Get aggregate statistics about JKT48 members, generations, and discography",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}
