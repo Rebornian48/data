@@ -13,6 +13,7 @@
     @vite(['resources/css/app.css'])
     <link rel="stylesheet" href="{{ asset('css/neo.css') }}?v=5">
     @stack('head')
+    @verbatim
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -57,6 +58,7 @@
         ]
     }
     </script>
+    @endverbatim
     <script>if(localStorage.getItem('jkt48-dark')==='1')document.documentElement.classList.add('dark');</script>
 </head>
 <body class="neo-body min-h-screen">
