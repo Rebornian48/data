@@ -612,6 +612,132 @@ class DashboardController extends Controller
         ));
     }
 
+    public function birthdayCountdown(Request $request)
+    {
+        $now = now()->startOfDay();
+
+        $members = Member::with('generation')
+            ->active()
+            ->whereNotNull('birth_date')
+            ->orderBy('name')
+            ->get();
+
+        $list = $members->map(function (Member $m) use ($now) {
+            $bd = $m->birth_date;
+
+            // Next occurrence of month/day on/after today (handle Feb 29 -> Feb 28 in non-leap years).
+            $month = (int) $bd->month;
+            $day = (int) $bd->day;
+            $next = Carbon::create($now->year, $month, min($day, Carbon::create($now->year, $month, 1)->daysInMonth))->startOfDay();
+            if ($next->lt($now)) {
+                $ny = $now->year + 1;
+                $next = Carbon::create($ny, $month, min($day, Carbon::create($ny, $month, 1)->daysInMonth))->startOfDay();
+            }
+
+            $daysUntil = (int) $now->diffInDays($next, false);
+            $turningAge = $next->year - $bd->year;
+
+            return [
+                'id'              => $m->id,
+                'name'            => $m->name,
+                'nickname'        => $m->nickname,
+                'photo_url'       => $m->photo_url,
+                'generation_name' => $m->generation?->name,
+                'generation_code' => $m->generation?->code,
+                'birth_date'      => $bd->toDateString(),
+                'birth_day_label' => $bd->translatedFormat('d F'),
+                'next_birthday'   => $next->toDateString(),
+                'days_until'      => $daysUntil,
+                'turning_age'     => $turningAge,
+                'url'             => route('members.show', $m->id),
+            ];
+        })
+            ->sortBy([['days_until', 'asc'], ['name', 'asc']])
+            ->values();
+
+        $todayBirthdays = $list->where('days_until', 0)->values();
+        $upcoming = $list->where('days_until', '>', 0)->values();
+
+        return view('dashboard.birthday-countdown', [
+            'todayBirthdays' => $todayBirthdays,
+            'upcoming'       => $upcoming,
+            'all'            => $list,
+            'serverDate'     => $now->toDateString(),
+        ]);
+    }
+
+    public function gacha()
+    {
+        $members = Member::active()
+            ->with('generation')
+            ->withCount(['singles as senbatsu_count', 'centerSingles as center_count'])
+            ->orderBy('name')
+            ->get();
+
+        $pool = $members->map(function (Member $m) {
+            $sen = (int) $m->senbatsu_count;
+            $cen = (int) $m->center_count;
+
+            if ($cen >= 1 || $sen >= 10) {
+                $rarity = 'SSR';
+            } elseif ($sen >= 3) {
+                $rarity = 'SR';
+            } else {
+                $rarity = 'R';
+            }
+
+            return [
+                'id'              => $m->id,
+                'name'            => $m->name,
+                'nickname'        => $m->nickname,
+                'photo_url'       => $m->photo_url,
+                'generation_name' => $m->generation?->name,
+                'generation_code' => $m->generation?->code,
+                'senbatsu'        => $sen,
+                'center'          => $cen,
+                'rarity'          => $rarity,
+                'url'             => route('members.show', $m->id),
+            ];
+        })->values();
+
+        $counts = [
+            'SSR' => $pool->where('rarity', 'SSR')->count(),
+            'SR'  => $pool->where('rarity', 'SR')->count(),
+            'R'   => $pool->where('rarity', 'R')->count(),
+        ];
+
+        return view('dashboard.gacha', [
+            'pool'   => $pool,
+            'counts' => $counts,
+        ]);
+    }
+
+    public function tradelist()
+    {
+        $members = Member::with('generation')
+            ->orderBy('name')
+            ->get();
+
+        $list = $members->map(fn (Member $m) => [
+            'id'              => $m->id,
+            'name'            => $m->name,
+            'nickname'        => $m->nickname,
+            'photo_url'       => $m->photo_url,
+            'generation_name' => $m->generation?->name,
+            'generation_code' => $m->generation?->code,
+            'status'          => $m->status,
+            'url'             => route('members.show', $m->id),
+        ])->values();
+
+        $generations = $members->map(fn (Member $m) => $m->generation?->name)
+            ->filter()->unique()->values();
+
+        return view('dashboard.tradelist', [
+            'members'     => $list,
+            'generations' => $generations,
+        ]);
+    }
+
     public function generationSurvival()
     {
         $generations = Generation::withCount([

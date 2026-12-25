@@ -49,6 +49,9 @@ Route::get('/restrukturisasi', [DashboardController::class, 'restrukturisasi'])-
 Route::get('/kalender', [DashboardController::class, 'calendar'])->name('calendar.index');
 Route::get('/team-timeline', [DashboardController::class, 'teamTimeline'])->name('team-timeline.index');
 Route::get('/on-this-day', [DashboardController::class, 'onThisDay'])->name('on-this-day.index');
+Route::get('/birthday-countdown', [DashboardController::class, 'birthdayCountdown'])->name('birthday-countdown.index');
+Route::get('/gacha', [DashboardController::class, 'gacha'])->name('gacha.index');
+Route::get('/tradelist', [DashboardController::class, 'tradelist'])->name('tradelist.index');
 Route::get('/generation-survival', [DashboardController::class, 'generationSurvival'])->name('generation-survival.index');
 Route::get('/song-origin', [DashboardController::class, 'songOrigin'])->name('song-origin.index');
 Route::get('/discography-timeline', [DashboardController::class, 'discographyTimeline'])->name('discography-timeline.index');
