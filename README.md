@@ -3,7 +3,9 @@
 [![Codacy Badge](https://app.codacy.com/project/badge/Grade/77054fe29cb445838dcf24018b94f6f7)](https://app.codacy.com/gh/Rebornian48/data/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 [![CodeFactor](https://www.codefactor.io/repository/github/rebornian48/data/badge)](https://www.codefactor.io/repository/github/rebornian48/data)
 
-Aplikasi web berbasis Laravel untuk mengelola database JKT48 — member, generasi, single (senbatsu), team, riwayat kapten, peta member, dan **diskografi lengkap** (songs, albums, setlists, coupling songs, sub-units, MV locations) — dengan dashboard publik, panel admin, sorter interaktif, REST API terbuka, dan bot notifikasi (Telegram + Discord).
+Aplikasi web berbasis Laravel untuk mengelola database JKT48 — member, generasi, single (senbatsu), team, riwayat kapten, peta member, dan **diskografi lengkap** (songs, albums, setlists, coupling songs, sub-units, MV locations) — dengan dashboard publik, **halaman visualisasi interaktif**, **fan tools** (gacha, tradelist, birthday countdown), panel admin, sorter interaktif, REST API terbuka, dan bot notifikasi (Telegram + Discord). Situs juga **agent-ready** (sitemap, robots, JSON-LD, `llms.txt`, MCP server card, WebMCP tools).
+
+Tampilan memakai **modern JKT48 design system** (palet merah `#E20514` + putih, *Plus Jakarta Sans*) dengan **dark mode**.
 
 Live: <https://jkt48.rebornian48.my.id>
 API docs: <https://jkt48.rebornian48.my.id/api/docs>
@@ -68,6 +70,24 @@ API docs: <https://jkt48.rebornian48.my.id/api/docs>
 - Kalender event bulanan: ulang tahun semua member (aktif + lulus), tanggal announce & tanggal lulus.
 - Setiap event nampilkan usia member saat kejadian.
 
+### On This Day (`/on-this-day`)
+
+- Kejadian pada tanggal hari ini sepanjang sejarah: ulang tahun member, debut (join), kelulusan, serta rilis single & album.
+
+### Visualisasi (`VISUALISASI` dropdown)
+
+- **Team Timeline** (`/team-timeline`) — timeline visual komposisi tiap team dari waktu ke waktu (per membership `joined_date`/`left_date`, warna team, jumlah member sekarang vs total).
+- **Generation Survival** (`/generation-survival`) — retensi per generasi: total / aktif / lulus / cancelled + survival rate.
+- **Song Origin** (`/song-origin`) — distribusi lagu per asal grup (Original / JKT48 / AKB48 / dsb.) + breakdown per single.
+- **Discography Timeline** (`/discography-timeline`) — timeline kronologis rilis single + album.
+- **Network Graph** (`/network-graph`) — graf relasi member berdasarkan co-appearance di single & coupling songs (bobot edge = jumlah tampil bareng).
+
+### Fan Tools (`TOOLS` dropdown)
+
+- **Gacha Simulator** (`/gacha`) — tarik member dari pool dengan rarity SSR/SR/R yang dihitung otomatis dari jumlah senbatsu & center (center atau ≥10 senbatsu = SSR, ≥3 senbatsu = SR, sisanya R).
+- **Tradelist** (`/tradelist`) — bikin daftar want/trade photo, pilih member (dikelompokkan per generasi).
+- **Birthday Countdown** (`/birthday-countdown`) — hitung mundur ke ulang tahun berikutnya tiap member aktif, kartu "berulang tahun hari ini", + daftar upcoming beserta usia yang akan dicapai.
+
 ### Peta JKT48 (`/peta`, `/peta/{slug}`)
 
 - Peta interaktif berbasis Leaflet: sebaran birthplace member, titik/polygon/polyline custom, catatan per titik.
@@ -77,7 +97,7 @@ API docs: <https://jkt48.rebornian48.my.id/api/docs>
 
 ### Sorter interaktif (`/sorter`)
 
-- **Neobrutalism UI** — border hitam tebal, hard shadow, palet cream/kuning/pink/lime, tipografi display *Archivo Black*.
+- Memakai design system global (merah/putih, *Plus Jakarta Sans*, dark-mode aware) dari `public/css/neo.css`.
 - **Member sorter** (`/sorter/member`) — merge sort interaktif berbasis perbandingan berpasangan.
   - Filter status (Aktif/Lulus) + generasi.
   - Pilih Kiri / Kanan / Seri; keyboard shortcut ← → ↓ U.
@@ -116,6 +136,18 @@ Read-only JSON API, JSON:API-ish envelope (`data` + `meta` pagination). No auth 
 | `GET /api/v1/mv-locations` · `/mv-locations/{id}` | Lokasi syuting MV (filter `category`, `year`, `has_coords`) |
 
 **Swagger UI**: <https://jkt48.rebornian48.my.id/api/docs> — spec OpenAPI di `/api/docs/openapi.json`.
+
+### Agent-readiness / SEO
+
+Disiapkan supaya mudah dibaca mesin pencari maupun agent/LLM (`App\Http\Controllers\SeoController` + file statis):
+
+- `GET /sitemap.xml` — sitemap dinamis (halaman statis + semua member, single, album, setlist).
+- `GET /about` — halaman About + kontak publik.
+- `public/robots.txt` — allow all + pointer `Sitemap:` + header `Content-Signal` (search / ai-train / ai-summarize / ai-query).
+- `public/llms.txt` — ringkasan situs, daftar halaman, dan daftar endpoint API.
+- **JSON-LD** `@graph` (WebSite + Organization + WebAPI) di `<head>` layout (`layouts/app.blade.php`, dibungkus `@verbatim`).
+- **MCP server card** di `public/.well-known/mcp/server-card.json`.
+- **WebMCP tools** — `navigator.modelContext.registerTool` (`search_members`, `get_statistics`, `list_singles`) untuk browser yang mendukung.
 
 ### Bot notifikasi (Telegram + Discord)
 
@@ -173,8 +205,9 @@ php artisan notifications:daily --date=2026-09-15
 ## Tech Stack
 
 - **Backend**: Laravel 13 (PHP 8.3+)
-- **Frontend**: Blade + Tailwind CSS (CDN) + Chart.js + Leaflet (peta)
-- **Style**: Neobrutalism global (`public/css/neo.css`) — cream ground, chunky borders, hard offset shadows, *Archivo Black* headings.
+- **Frontend**: Blade + Tailwind CSS (build **Vite**) + Chart.js (npm) + Leaflet (peta)
+- **Style**: Modern JKT48 design system global (`public/css/neo.css`) — palet merah `#E20514` + putih, *Plus Jakarta Sans*, soft shadow, radius kecil, **dark mode** (class `html.dark`).
+- **Build asset**: Vite — entry `resources/css/app.css` + `resources/js/app.js`; output `public/build/` **di-commit** ke repo (deploy tanpa Node).
 - **DB**: MySQL / MariaDB
 - **API docs**: Swagger UI (spec OpenAPI 3.0 di `App\Http\Controllers\Api\DocsController`).
 - **Deployment**: Hostinger shared hosting via Git auto-deploy
@@ -187,7 +220,8 @@ php artisan notifications:daily --date=2026-09-15
 jkt48_data/
 ├── app/
 │   ├── Http/Controllers/
-│   │   ├── DashboardController.php     # halaman publik
+│   │   ├── DashboardController.php     # halaman publik + visualisasi + fan tools
+│   │   ├── SeoController.php           # sitemap.xml + /about
 │   │   ├── LoginController.php
 │   │   ├── PetaController.php          # peta publik
 │   │   ├── SorterController.php        # sorter (extensible per type)
@@ -207,25 +241,36 @@ jkt48_data/
 │   ├── data/diskografi/*.json          # sumber data diskografi (parsed dari Excel)
 │   └── seeders/                        # generasi, member, single, team,
 │                                       # captain, admin user, map, diskografi
-├── resources/views/
-│   ├── layouts/       app.blade.php   admin.blade.php
-│   ├── dashboard/     index members member singles captains
-│   │                  statistik restrukturisasi calendar
-│   ├── admin/         CRUD + docs + password
-│   ├── auth/          login
-│   ├── peta/          peta interaktif
-│   └── sorter/        index / member / song
+├── resources/
+│   ├── css/app.css                     # Tailwind entry (build Vite) + brand utils
+│   ├── js/app.js  js/bootstrap.js      # JS entry (build Vite)
+│   └── views/
+│       ├── layouts/   app.blade.php   admin.blade.php
+│       ├── dashboard/ index members member singles captains statistik
+│       │              restrukturisasi calendar on-this-day team-timeline
+│       │              generation-survival song-origin discography-timeline
+│       │              network-graph gacha tradelist birthday-countdown about
+│       ├── admin/     CRUD + docs + password
+│       ├── auth/      login
+│       ├── peta/      peta interaktif
+│       └── sorter/    index / member / song
 ├── public/
-│   ├── css/neo.css                     # global Neobrutalism overrides
+│   ├── build/                          # output Vite (di-commit; manifest + assets)
+│   ├── css/neo.css                     # design-system global (modern) + dark mode
 │   ├── js/sorter-core.js               # merge sort core + render/undo/copy/screenshot
 │   ├── js/sorter-member.js             # filter wiring member (status + generasi)
 │   ├── js/sorter-song.js               # filter wiring song (rilis + asal grup + search)
 │   ├── img/                            # foto member (257 file)
+│   ├── robots.txt  llms.txt            # agent-readiness
+│   ├── .well-known/mcp/server-card.json
 │   └── .htaccess                       # Laravel front-controller
 ├── routes/
 │   ├── web.php                         # halaman + admin + webhooks
 │   └── api.php                         # REST API v1 + Swagger
 ├── composer.json  composer.lock
+├── package.json  package-lock.json     # Vite + Tailwind + Chart.js
+├── vite.config.js  tailwind.config.js  postcss.config.js
+├── deploy.sh                           # skrip setup/deploy shared hosting (SSH)
 ├── schema.sql                          # raw SQL (setup manual)
 ├── DEPLOY.md                           # panduan deploy Hostinger
 ├── INSTALL.md                          # setup lokal
@@ -248,6 +293,8 @@ cp .env.example .env
 php artisan key:generate
 # edit .env: DB_DATABASE, DB_USERNAME, DB_PASSWORD
 php artisan migrate --seed
+# asset Vite sudah di-commit di public/build; rebuild hanya kalau ubah CSS/JS:
+#   npm install && npm run build
 php artisan serve
 ```
 

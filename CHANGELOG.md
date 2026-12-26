@@ -5,7 +5,71 @@ Tanggal dalam format `YYYY-MM-DD`.
 
 ---
 
-## [Unreleased]
+## 2026-12-26
+
+### Added
+
+- **Fan tools baru** + dropdown **Tools** di navbar:
+  - **Birthday Countdown** (`/birthday-countdown`) — hitung mundur ke ulang tahun berikutnya tiap member aktif, kartu "berulang tahun hari ini", dan daftar upcoming diurutkan dari yang terdekat (termasuk usia yang akan dicapai). Carbon handle Feb 29 → Feb 28 di tahun non-kabisat.
+  - **Gacha Simulator** (`/gacha`) — tarik member dari pool dengan rarity SSR/SR/R yang dihitung otomatis dari jumlah senbatsu & center (center atau ≥10 senbatsu = SSR, ≥3 senbatsu = SR, sisanya R).
+  - **Tradelist** (`/tradelist`) — alat bikin daftar want/trade photo, pilih member (dikelompokkan per generasi).
+
+### Fixed
+
+- **Error 500 di semua halaman** — blok JSON-LD di layout kini dibungkus `@verbatim` supaya Blade tidak menafsirkan `@context` sebagai directive.
+
+---
+
+## 2026-12-06
+
+### Added
+
+- **Agent-readiness / SEO** (`App\Http\Controllers\SeoController` + file statis):
+  - `GET /sitemap.xml` — sitemap dinamis (halaman statis + semua member, single, album, setlist).
+  - `GET /about` — halaman About + kontak publik (link di footer).
+  - `public/robots.txt` — allow all + pointer `Sitemap:` + header `Content-Signal` (search/ai-train/ai-summarize/ai-query).
+  - `public/llms.txt` — ringkasan situs, daftar halaman, dan daftar endpoint API untuk konsumsi LLM.
+  - **JSON-LD** `@graph` (WebSite + Organization + WebAPI) di `<head>` layout.
+  - **MCP server card** di `public/.well-known/mcp/server-card.json` (tools: `search_members`, `get_member`, `list_singles`, dll.).
+  - **WebMCP tools** — registrasi `navigator.modelContext.registerTool` (`search_members`, `get_statistics`, `list_singles`) di layout untuk browser yang mendukung.
+- **Dark mode** — toggle 🌙/☀️ di navbar, disimpan di `localStorage` (`jkt48-dark`), diterapkan lewat class `html.dark` di `neo.css` (palet gelap penuh); honor sebelum paint supaya tidak flash.
+- **Fun facts** di halaman Statistik (`/statistik`) — fakta ringkas auto-compute.
+- **`deploy.sh`** — skrip setup shared hosting via SSH: fix permission `storage`/`bootstrap/cache`, tulis ulang `index.php`, copy `.htaccess` ke root, `git pull origin main`, clear semua cache, cek `.env` & `pdo_mysql`.
+
+### Changed
+
+- **Performa**: Tailwind CDN diganti **build Vite**. Entry `resources/css/app.css` + `resources/js/app.js`, konfigurasi `tailwind.config.js` + `vite.config.js` + `postcss.config.js`, Chart.js lewat npm. Output di-build ke `public/build/` dan **di-commit ke repo** supaya deploy Hostinger jalan tanpa Node.
+- Kartu member/kartu grid jadi kotak dengan border merah + separator foto hitam ("red image frames"); cache-buster `neo.css` dinaikkan ke `v5`.
+
+### Fixed
+
+- Auto-compute statistik member dibetulkan; warna & tanggal (`formed_at`/`disbanded_at`) team dikoreksi.
+- Hitungan "active count" di Team Timeline dibetulkan; member virtual & kaigai di-exclude dari sebagian fun facts.
+
+---
+
+## 2026-12-05
+
+### Added
+
+- **Team Composition Timeline** (`/team-timeline`) — timeline visual komposisi tiap team dari waktu ke waktu (per membership `joined_date`/`left_date`, warna team, jumlah member sekarang vs total).
+- **5 halaman visualisasi baru** + dropdown **VISUALISASI** di navbar:
+  - **Generation Survival** (`/generation-survival`) — retensi per generasi (total/aktif/lulus/cancelled + survival rate).
+  - **Song Origin** (`/song-origin`) — distribusi lagu per asal grup (Original/JKT48/AKB48/dsb.) + breakdown per single.
+  - **Discography Timeline** (`/discography-timeline`) — timeline kronologis rilis single + album.
+  - **Network Graph** (`/network-graph`) — graf relasi member berdasarkan co-appearance di single & coupling songs (bobot = jumlah tampil bareng).
+- **On This Day** (`/on-this-day`) — kejadian pada tanggal hari ini sepanjang sejarah: ulang tahun, debut (join), kelulusan, rilis single & album.
+- **Navbar di-overhaul** jadi dropdown berkelompok (Diskografi, Data, Visualisasi, Tools) + mobile drawer + hamburger (responsive < 1024px).
+
+### Changed
+
+- **Full redesign** — Neobrutalism diganti **modern JKT48 design system**: palet merah `#E20514` + putih, tipografi *Plus Jakarta Sans*, kartu rounded, soft shadow, aksen merah; diterapkan ke semua halaman publik.
+- **Panel admin + halaman login** di-redesign mengikuti design system baru.
+- `public/css/neo.css` sekarang berisi design-system modern (CSS variables `--jkt-*`) + dark mode — bukan lagi style neobrutalism (nama file dipertahankan untuk kompatibilitas).
+
+---
+
+## 2026-09-04
 
 ### Added
 

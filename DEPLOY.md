@@ -7,7 +7,20 @@ Metode: Git auto-deploy dari `main` → `~/domains/jkt48.rebornian48.my.id/publi
 
 ## Persiapan Lokal
 
-### 1. Pastikan repo push ke GitHub
+### 1. Build asset Vite (kalau ada perubahan CSS/JS)
+
+Hostinger shared hosting **tidak menjalankan Node**, jadi hasil build Vite harus di-commit ke repo. Setelah mengubah `resources/css/app.css`, `resources/js/*`, atau `tailwind.config.js`:
+
+```bash
+npm install
+npm run build        # output ke public/build/
+git add public/build
+git commit -m "Build assets"
+```
+
+Kalau tidak ada perubahan asset, lewati langkah ini — `public/build/` yang lama tetap terpakai.
+
+### 2. Pastikan repo push ke GitHub
 
 Repo utama: <https://github.com/Rebornian48/data>.
 
@@ -240,7 +253,7 @@ php artisan tinker
 
 ### Assets / CSS tidak load
 
-Frontend pakai Tailwind CDN — cek `public/css/neo.css` masih ada. `chmod -R 755 public` bila permission salah.
+Frontend pakai **build Vite**. Pastikan `public/build/manifest.json` + folder `public/build/assets/` ikut ter-commit & ter-deploy (Hostinger tidak build sendiri — tidak ada Node). Styling global ada di `public/css/neo.css`. `chmod -R 755 public` bila permission salah. Kalau asset berubah tapi tidak kelihatan, rebuild lokal (`npm run build`) lalu commit ulang `public/build/`.
 
 ### Route not found (404 di semua path)
 
@@ -272,6 +285,17 @@ tail -f storage/logs/laravel.log
 ---
 
 ## Update Aplikasi
+
+### Via `deploy.sh` (SSH)
+
+Repo menyertakan `deploy.sh` untuk mempercepat setup/update via SSH. Jalankan dari root `public_html`:
+
+```bash
+cd ~/domains/jkt48.rebornian48.my.id/public_html
+bash deploy.sh
+```
+
+Skrip ini: fix permission `storage` & `bootstrap/cache`, tulis ulang `index.php`, copy `public/.htaccess` ke root, `git pull origin main`, lalu clear semua cache (`config`/`view`/`route`/`cache`) dan cek `.env` + ekstensi `pdo_mysql`. Tidak menjalankan `composer install` / `migrate` — jalankan manual bila ada dependency atau migration baru.
 
 ### Via Git Auto-Deploy
 
@@ -324,10 +348,21 @@ mysqldump -u u1234567_admin -p u1234567_jkt48 > backup_$(date +%Y%m%d).sql
 | `/albums`, `/albums/{id}` | Album + EP dgn tracklist |
 | `/setlists`, `/setlists/{id}` | Setlist reguler + special |
 | `/captains` | Captains |
-| `/statistik`, `/restrukturisasi` | Ringkasan statistik |
+| `/statistik`, `/restrukturisasi` | Ringkasan statistik (+ fun facts) |
 | `/kalender` | Kalender event (ultah, announce, lulus) |
+| `/on-this-day` | Kejadian pada tanggal hari ini |
+| `/team-timeline` | Visualisasi komposisi team dari waktu ke waktu |
+| `/generation-survival` | Visualisasi retensi per generasi |
+| `/song-origin` | Visualisasi distribusi lagu per asal grup |
+| `/discography-timeline` | Timeline rilis single + album |
+| `/network-graph` | Graf relasi member (co-appearance) |
+| `/gacha` | Gacha simulator (fan tool) |
+| `/tradelist` | Tradelist (fan tool) |
+| `/birthday-countdown` | Hitung mundur ulang tahun member |
 | `/peta`, `/peta/{slug}` | Peta interaktif |
 | `/sorter`, `/sorter/{type}` | Sorter merge sort (types: `member`, `song`) |
+| `/about` | Halaman About + kontak |
+| `/sitemap.xml`, `/robots.txt`, `/llms.txt` | Agent-readiness / SEO |
 | `/api/docs` | Swagger UI |
 | `/api/v1/*` | REST API v1 |
 | `/webhooks/telegram/{secret}` | Telegram inbound (POST) |
