@@ -4,7 +4,7 @@
 
 - **PHP 8.3+** (composer minimum `^8.3`) — <https://www.php.net/>
 - **Composer 2** — <https://getcomposer.org/>
-- **Node.js 18+** (opsional — hanya kalau mau ubah Tailwind/JS build) — <https://nodejs.org/>
+- **Node.js 18+** (opsional — asset Vite sudah di-commit di `public/build/`; hanya perlu kalau mau rebuild CSS/JS) — <https://nodejs.org/>
 - **MySQL 8 / MariaDB 10.5+** — <https://www.mysql.com/>
 - **Git** — <https://git-scm.com/>
 
@@ -47,7 +47,17 @@ php artisan key:generate
 php artisan migrate --seed
 ```
 
-Frontend pakai Tailwind CDN + Chart.js CDN — **tidak perlu `npm install` / `npm run build`** kecuali mau ubah asset build pipeline.
+Frontend memakai **build Vite** (Tailwind CSS + Chart.js). Hasil build sudah **di-commit** di `public/build/`, jadi **tidak perlu `npm install` / `npm run build`** untuk menjalankan aplikasi.
+
+Kalau mau mengubah CSS/JS:
+
+```bash
+npm install
+npm run dev     # hot reload saat development (butuh `php artisan serve` jalan juga)
+npm run build   # build produksi → public/build/ (commit hasilnya sebelum deploy)
+```
+
+Entry asset: `resources/css/app.css` + `resources/js/app.js` (lihat `vite.config.js`). Styling global (design system + dark mode) ada di `public/css/neo.css`.
 
 ---
 
@@ -120,10 +130,14 @@ Buka:
 
 - Dashboard: <http://localhost:8000>
 - Members / Singles / Albums / Setlists: `/members`, `/singles`, `/albums`, `/setlists`
-- Sorter: `/sorter/member`, `/sorter/song`
+- Data: `/captains`, `/statistik`, `/restrukturisasi`, `/kalender`, `/on-this-day`
+- Visualisasi: `/team-timeline`, `/generation-survival`, `/song-origin`, `/discography-timeline`, `/network-graph`
+- Fan tools: `/gacha`, `/tradelist`, `/birthday-countdown`
+- Peta & Sorter: `/peta`, `/sorter/member`, `/sorter/song`
 - Admin: <http://localhost:8000/admin> — login `admin` / `data_jkt48`
 - API docs (Swagger): <http://localhost:8000/api/docs>
 - REST API v1: <http://localhost:8000/api/v1/members> — atau `/songs`, `/albums`, `/setlists`, `/coupling-songs`, `/sub-units`, `/mv-locations`
+- Agent-readiness: `/sitemap.xml`, `/about`, `/robots.txt`, `/llms.txt`
 
 > **JKT48 Data API** disusun oleh **Rebornian48**.
 
@@ -274,6 +288,7 @@ Pastikan `GOOGLE_SHEETS_API_KEY` valid & Sheet ID public / accessible ke API key
 ## Resources
 
 - [Laravel 13 Docs](https://laravel.com/docs/13.x)
+- [Vite](https://vitejs.dev/) + [Laravel Vite Plugin](https://laravel.com/docs/13.x/vite)
 - [Tailwind CSS](https://tailwindcss.com/docs)
 - [Chart.js](https://www.chartjs.org/docs/)
 - [Leaflet (peta)](https://leafletjs.com/reference.html)
