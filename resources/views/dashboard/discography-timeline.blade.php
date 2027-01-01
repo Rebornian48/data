@@ -12,7 +12,7 @@
     .filter-btn {
         padding: 6px 16px; border: 1px solid var(--jkt-border); border-radius: 9999px; font-weight: 600; font-size: .8rem;
         cursor: pointer; font-family: inherit; background: var(--jkt-white); color: var(--jkt-text);
-        transition: all .15s;
+        transition: background .15s, color .15s, border-color .15s;
     }
     .filter-btn:hover { background: var(--jkt-red-light); color: var(--jkt-red); border-color: var(--jkt-red); }
     .filter-btn.active { background: var(--jkt-red); color: #fff; border-color: var(--jkt-red); }
@@ -43,7 +43,7 @@
     <div id="releaseGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         @foreach ($releases as $release)
         <a href="{{ $release['url'] }}" class="release-card group" data-type="{{ $release['type'] }}"
-           style="display:block;text-decoration:none;color:var(--jkt-text);background:var(--jkt-white);border:1px solid var(--jkt-border);border-radius:12px;padding:12px;transition:all .15s;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+           style="display:block;text-decoration:none;color:var(--jkt-text);background:var(--jkt-white);border:1px solid var(--jkt-border);border-radius:12px;padding:12px;transition:box-shadow .15s, transform .15s;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
             <div style="position:relative;margin-bottom:8px;">
                 @if ($release['cover'])
                     <img src="{{ $release['cover'] }}" alt="{{ $release['title'] }}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;">
@@ -53,7 +53,7 @@
                     </div>
                 @endif
                 @php $typeColors = ['single' => ['#FCE6E8','#E20514'], 'album' => ['#DBEAFE','#1E40AF'], 'ep' => ['#D1FAE5','#065F46']]; @endphp
-                <span style="position:absolute;top:-4px;right:-4px;padding:2px 10px;font-size:.65rem;font-weight:700;border-radius:9999px;text-transform:uppercase;background:{{ $typeColors[$release['type']][0] ?? '#F1F5F9' }};color:{{ $typeColors[$release['type']][1] ?? '#64748B' }};">
+                <span style="position:absolute;top:-4px;right:-4px;padding:2px 10px;font-size:.72rem;font-weight:700;border-radius:9999px;text-transform:uppercase;background:{{ $typeColors[$release['type']][0] ?? '#F1F5F9' }};color:{{ $typeColors[$release['type']][1] ?? '#64748B' }};">
                     {{ $release['type'] }}
                 </span>
             </div>

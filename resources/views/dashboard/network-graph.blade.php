@@ -7,13 +7,13 @@
 <style>
     #graphContainer {
         border: 1px solid var(--jkt-border); border-radius: 12px; background: var(--jkt-white);
-        position: relative; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        position: relative; overflow: hidden;
     }
     #graphSvg { width: 100%; display: block; }
-    .node-label { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 10px; pointer-events: none; fill: var(--jkt-text, #020817); }
+    .node-label { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 11px; pointer-events: none; fill: var(--jkt-text, #020817); }
     .graph-tooltip {
         display: none; position: fixed; z-index: 100; padding: 12px 16px;
-        background: var(--jkt-white); border: 1px solid var(--jkt-border, #E2E8F0); border-radius: 12px;
+        background: var(--jkt-white); border-radius: 12px;
         box-shadow: 0 10px 25px rgba(0,0,0,0.12);
         font-size: .8rem; max-width: 280px; pointer-events: none;
         color: var(--jkt-text, #020817);

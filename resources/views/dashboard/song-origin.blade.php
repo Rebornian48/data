@@ -15,7 +15,7 @@
     .drill-btn {
         padding: 6px 16px; border: 1px solid var(--jkt-border); border-radius: 9999px; font-weight: 600; font-size: .8rem;
         cursor: pointer; font-family: inherit; background: var(--jkt-white); color: var(--jkt-text);
-        transition: all .15s;
+        transition: background .15s, color .15s, border-color .15s;
     }
     .drill-btn:hover { background: var(--jkt-red-light); color: var(--jkt-red); border-color: var(--jkt-red); }
     .drill-btn.active { background: var(--jkt-red); color: #fff; border-color: var(--jkt-red); }
