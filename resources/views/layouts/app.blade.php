@@ -84,6 +84,7 @@
             border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             min-width: 200px; z-index: 60; padding: 6px; overflow: hidden;
         }
+        html.dark .nav-dropdown-menu { border: 1px solid var(--jkt-border); }
         .nav-dropdown.open .nav-dropdown-menu { display: block; }
         .nav-dropdown-menu a {
             display: block; padding: 10px 14px; font-size: .875rem; font-weight: 600;
