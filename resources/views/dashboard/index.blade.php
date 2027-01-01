@@ -10,16 +10,13 @@
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
 
     {{-- Hero --}}
-    <div class="gradient-brand rounded-2xl p-8 md:p-12 text-white mb-8 relative overflow-hidden">
-        <div class="relative z-10">
-            <h1 class="text-4xl md:text-5xl font-black mb-3">JKT48 Database</h1>
-            <p class="text-white/90 text-lg max-w-2xl">
-                Katalog lengkap seluruh member JKT48 sejak 2011, termasuk data karier, single, dan sejarah kapten.
-            </p>
-        </div>
-        <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-white/10 rounded-full"></div>
-        <div class="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full"></div>
-    </div>
+    <header class="mb-10 max-w-3xl">
+        <span aria-hidden="true" style="display:block;width:44px;height:4px;background:var(--jkt-red);border-radius:2px;margin-bottom:1.25rem;"></span>
+        <h1 class="font-black tracking-tight" style="font-size:clamp(2.25rem,5.5vw,3.75rem);line-height:1.05;color:var(--jkt-text);margin:0;">JKT48 Database</h1>
+        <p class="mt-4 text-base md:text-lg" style="color:var(--jkt-muted);max-width:42rem;">
+            Katalog lengkap seluruh member JKT48 sejak 2011: data karier, single, album, setlist, statistik, dan sejarah kapten.
+        </p>
+    </header>
 
     {{-- Stats Grid --}}
     <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
