@@ -184,6 +184,15 @@
                 </a>
 
                 <div class="px-4 mx-2 mt-4 mb-2 text-xs font-bold uppercase tracking-wider" style="color:var(--jkt-muted, #64748B);">
+                    Komunitas
+                </div>
+                <a href="{{ route('admin.applications.index') }}"
+                   class="sidebar-link flex items-center gap-3 px-4 py-3 text-sm font-semibold rounded-lg mx-2 {{ request()->routeIs('admin.applications.*') ? 'active' : '' }}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM13 5a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1h-5a1 1 0 01-1-1V5zM4 14a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1v-5zM13 14a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1h-5a1 1 0 01-1-1v-5z"/></svg>
+                    Aplikasi
+                </a>
+
+                <div class="px-4 mx-2 mt-4 mb-2 text-xs font-bold uppercase tracking-wider" style="color:var(--jkt-muted, #64748B);">
                     Dokumentasi
                 </div>
                 <a href="{{ route('admin.docs.api') }}"
