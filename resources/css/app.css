@@ -3,31 +3,31 @@
 @tailwind utilities;
 
 .gradient-brand {
-    background: linear-gradient(135deg, #E60012 0%, #FF1744 100%);
+    background: #E20514;
 }
 
 .text-brand {
-    color: #E60012;
+    color: #E20514;
 }
 
 .bg-brand {
-    background-color: #E60012;
+    background-color: #E20514;
 }
 
 .border-brand {
-    border-color: #E60012;
+    border-color: #E20514;
 }
 
 .hover\:text-brand:hover {
-    color: #E60012;
+    color: #E20514;
 }
 
 .hover\:bg-brand:hover {
-    background-color: #E60012;
+    background-color: #E20514;
 }
 
 .hover\:border-brand:hover {
-    border-color: #E60012;
+    border-color: #E20514;
 }
 
 /* Custom scrollbar */
