@@ -7,25 +7,25 @@
 @section('content')
 {{-- Status --}}
 <div class="grid gap-4 md:grid-cols-4 mb-6">
-    <div class="p-4" style="background:{{ $enabled ? '#D1FAE5' : '#F1F5F9' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Status</div>
-        <div class="text-lg font-black">{{ $enabled ? 'AKTIF' : 'NONAKTIF' }}</div>
-        <div class="text-[10px] font-bold mt-1">DISCORD_ENABLED</div>
+    <div class="p-4" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Status</div>
+        <div class="text-lg font-black" style="color:{{ $enabled ? '#059669' : 'var(--jkt-muted)' }};">{{ $enabled ? 'Aktif' : 'Nonaktif' }}</div>
+        <div class="text-[10px] font-bold mt-1" style="color:var(--jkt-muted);">DISCORD_ENABLED</div>
     </div>
-    <div class="p-4" style="background:{{ $webhookCount ? '#D1FAE5' : '#FEF3C7' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Webhook Broadcast</div>
-        <div class="text-lg font-black">{{ $webhookCount }} channel</div>
-        <div class="text-[10px] font-bold mt-1">DISCORD_WEBHOOK_URLS</div>
+    <div class="p-4" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Webhook Broadcast</div>
+        <div class="text-lg font-black" style="color:{{ $webhookCount ? '#059669' : '#D97706' }};">{{ $webhookCount }} channel</div>
+        <div class="text-[10px] font-bold mt-1" style="color:var(--jkt-muted);">DISCORD_WEBHOOK_URLS</div>
     </div>
-    <div class="p-4" style="background:{{ $hasApplicationId ? '#D1FAE5' : '#FEE2E2' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Application ID</div>
-        <div class="text-lg font-black">{{ $hasApplicationId ? 'TERSET' : 'KOSONG' }}</div>
-        <div class="text-[10px] font-bold mt-1">DISCORD_APPLICATION_ID</div>
+    <div class="p-4" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Application ID</div>
+        <div class="text-lg font-black" style="color:{{ $hasApplicationId ? '#059669' : 'var(--jkt-red)' }};">{{ $hasApplicationId ? 'Terset' : 'Kosong' }}</div>
+        <div class="text-[10px] font-bold mt-1" style="color:var(--jkt-muted);">DISCORD_APPLICATION_ID</div>
     </div>
-    <div class="p-4" style="background:{{ $hasPublicKey ? '#D1FAE5' : '#FEE2E2' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Public Key</div>
-        <div class="text-lg font-black">{{ $hasPublicKey ? 'TERSET' : 'KOSONG' }}</div>
-        <div class="text-[10px] font-bold mt-1">DISCORD_PUBLIC_KEY</div>
+    <div class="p-4" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Public Key</div>
+        <div class="text-lg font-black" style="color:{{ $hasPublicKey ? '#059669' : 'var(--jkt-red)' }};">{{ $hasPublicKey ? 'Terset' : 'Kosong' }}</div>
+        <div class="text-[10px] font-bold mt-1" style="color:var(--jkt-muted);">DISCORD_PUBLIC_KEY</div>
     </div>
 </div>
 
@@ -33,11 +33,11 @@
 <div class="mb-6 p-5" style="background:var(--jkt-white);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
     <h2 class="display text-black text-xl mb-2">Dua Mode Integrasi</h2>
     <div class="grid gap-3 md:grid-cols-2 text-sm text-black">
-        <div class="p-3" style="background:#fce7f3;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
+        <div class="p-3" style="background:var(--jkt-bg, #F8FAFC);border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
             <div class="font-bold mb-1">1. Incoming Webhook (paling gampang)</div>
             <div>Untuk <em>broadcast harian saja</em> (kirim pesan ke channel). Cukup satu URL webhook per channel. Tidak butuh Application ID / Public Key / Bot Token.</div>
         </div>
-        <div class="p-3" style="background:#fef3c7;border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
+        <div class="p-3" style="background:var(--jkt-bg, #F8FAFC);border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
             <div class="font-bold mb-1">2. Slash Command (opsional)</div>
             <div>Supaya user bisa <code>/ultah</code>, <code>/lulus</code>, dst. langsung dari Discord. Butuh app di Discord Developer Portal (Application ID + Public Key + Bot Token) &amp; endpoint interactions publik.</div>
         </div>
@@ -113,7 +113,7 @@ DISCORD_BOT_TOKEN=Bot xxxxxxx</pre>
     <div class="overflow-x-auto">
         <table class="w-full text-sm" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
             <thead>
-                <tr style="background:#fce7f3;">
+                <tr style="background:var(--jkt-bg, #F8FAFC);">
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Perintah</th>
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Opsi</th>
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Deskripsi</th>
@@ -131,7 +131,7 @@ DISCORD_BOT_TOKEN=Bot xxxxxxx</pre>
                 @endphp
                 @foreach ($commands as $c)
                     <tr>
-                        <td class="px-3 py-2 font-mono font-bold" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;background:#dbeafe;">{{ $c[0] }}</td>
+                        <td class="px-3 py-2 font-mono font-bold" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;color:var(--jkt-red);">{{ $c[0] }}</td>
                         <td class="px-3 py-2 font-mono" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $c[1] }}</td>
                         <td class="px-3 py-2" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $c[2] }}</td>
                     </tr>

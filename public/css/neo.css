@@ -153,6 +153,17 @@ html.dark [class*="bg-yellow-"] { color: #FDE68A !important; }
 html.dark [class*="text-green-"] { color: #34D399 !important; }
 html.dark [class*="text-yellow-"] { color: #FBBF24 !important; }
 
+/* brand buttons win over the status-color catch-all above, even when they
+   also carry a stray hover:bg-red-* utility class */
+[class*="bg-brand"] {
+    background: var(--jkt-red) !important;
+    background-image: none !important;
+    color: #fff !important;
+}
+
+/* text-black should follow the theme text color (stays readable in dark) */
+.text-black { color: var(--jkt-text) !important; }
+
 /* --- form controls --- */
 input[type="text"], input[type="password"], input[type="email"], input[type="date"],
 input[type="number"], input[type="search"], input[type="url"], input[type="tel"],

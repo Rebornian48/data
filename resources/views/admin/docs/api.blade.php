@@ -6,19 +6,19 @@
 
 @section('content')
 <div class="grid gap-6 md:grid-cols-3 mb-6">
-    <div class="p-5" style="background:var(--jkt-red-light, #FCE6E8);border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Base URL</div>
-        <div class="font-mono text-sm break-all text-black">{{ $baseUrl }}</div>
+    <div class="p-5" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Base URL</div>
+        <div class="font-mono text-sm break-all" style="color:var(--jkt-text);">{{ $baseUrl }}</div>
     </div>
-    <div class="p-5" style="background:#FEF3C7;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Swagger UI</div>
-        <a href="{{ $docsUrl }}" target="_blank" rel="noopener" class="font-mono text-sm break-all text-black underline">
+    <div class="p-5" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Swagger UI</div>
+        <a href="{{ $docsUrl }}" target="_blank" rel="noopener" class="font-mono text-sm break-all underline" style="color:var(--jkt-red);">
             {{ $docsUrl }}
         </a>
     </div>
-    <div class="p-5" style="background:#D1FAE5;border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">OpenAPI Spec</div>
-        <a href="{{ $specUrl }}" target="_blank" rel="noopener" class="font-mono text-sm break-all text-black underline">
+    <div class="p-5" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">OpenAPI Spec</div>
+        <a href="{{ $specUrl }}" target="_blank" rel="noopener" class="font-mono text-sm break-all underline" style="color:var(--jkt-red);">
             {{ $specUrl }}
         </a>
     </div>
@@ -34,7 +34,7 @@
     <div class="overflow-x-auto">
         <table class="w-full text-sm" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
             <thead>
-                <tr style="background:#fce7f3;">
+                <tr style="background:var(--jkt-bg, #F8FAFC);">
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Method</th>
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Path</th>
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Deskripsi</th>
@@ -70,9 +70,9 @@
                 @endphp
                 @foreach ($rows as $r)
                     <tr>
-                        <td class="px-3 py-2" style="border:2px solid #000;background:#dbeafe;color:#1e3a8a;font-weight:700;">{{ $r[0] }}</td>
-                        <td class="px-3 py-2" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $r[1] }}</td>
-                        <td class="px-3 py-2" style="border:2px solid #000;font-family:inherit;">{{ $r[2] }}</td>
+                        <td class="px-3 py-2" style="border:1px solid var(--jkt-border, #E2E8F0);font-weight:700;color:#2563EB;">{{ $r[0] }}</td>
+                        <td class="px-3 py-2" style="border:1px solid var(--jkt-border, #E2E8F0);color:var(--jkt-text);">{{ $r[1] }}</td>
+                        <td class="px-3 py-2" style="border:1px solid var(--jkt-border, #E2E8F0);font-family:inherit;color:var(--jkt-text);">{{ $r[2] }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -85,21 +85,21 @@
     <div class="grid gap-4 md:grid-cols-2">
         <div>
             <div class="text-xs font-bold uppercase mb-1">cURL</div>
-            <pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">curl "{{ $baseUrl }}/v1/members?status=Aktif&per_page=10"</pre>
+            <pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);">curl "{{ $baseUrl }}/v1/members?status=Aktif&per_page=10"</pre>
         </div>
         <div>
             <div class="text-xs font-bold uppercase mb-1">JavaScript (fetch)</div>
-<pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">const res = await fetch('{{ $baseUrl }}/v1/statistics');
+<pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);">const res = await fetch('{{ $baseUrl }}/v1/statistics');
 const { data } = await res.json();
 console.log(data.totals);</pre>
         </div>
         <div>
             <div class="text-xs font-bold uppercase mb-1">Lagu original JKT48</div>
-            <pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">curl "{{ $baseUrl }}/v1/songs?origin_group=Original&per_page=50"</pre>
+            <pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);">curl "{{ $baseUrl }}/v1/songs?origin_group=Original&per_page=50"</pre>
         </div>
         <div>
             <div class="text-xs font-bold uppercase mb-1">Coupling per single</div>
-            <pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">curl "{{ $baseUrl }}/v1/coupling-songs?single_id=5"</pre>
+            <pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);">curl "{{ $baseUrl }}/v1/coupling-songs?single_id=5"</pre>
         </div>
     </div>
 </div>
@@ -123,7 +123,7 @@ console.log(data.totals);</pre>
         <p>
             <strong>Endpoint list</strong> → paginated envelope:
         </p>
-<pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:2px solid #000;">{
+<pre class="text-xs p-3 overflow-x-auto" style="background:#0f172a;color:#e2e8f0;border:1px solid var(--jkt-border, #E2E8F0);">{
   "data": [ {...}, {...} ],
   "links": { "first": "...", "last": "...", "prev": null, "next": "..." },
   "meta":  { "current_page": 1, "per_page": 25, "last_page": 8, "total": 200 }

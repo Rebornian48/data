@@ -7,25 +7,25 @@
 @section('content')
 {{-- Status --}}
 <div class="grid gap-4 md:grid-cols-4 mb-6">
-    <div class="p-4" style="background:{{ $enabled ? '#D1FAE5' : '#F1F5F9' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Status</div>
-        <div class="text-lg font-black">{{ $enabled ? 'AKTIF' : 'NONAKTIF' }}</div>
-        <div class="text-[10px] font-bold mt-1">TELEGRAM_ENABLED</div>
+    <div class="p-4" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Status</div>
+        <div class="text-lg font-black" style="color:{{ $enabled ? '#059669' : 'var(--jkt-muted)' }};">{{ $enabled ? 'Aktif' : 'Nonaktif' }}</div>
+        <div class="text-[10px] font-bold mt-1" style="color:var(--jkt-muted);">TELEGRAM_ENABLED</div>
     </div>
-    <div class="p-4" style="background:{{ $hasBotToken ? '#D1FAE5' : '#FEE2E2' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Bot Token</div>
-        <div class="text-lg font-black">{{ $hasBotToken ? 'TERSET' : 'KOSONG' }}</div>
-        <div class="text-[10px] font-bold mt-1">TELEGRAM_BOT_TOKEN</div>
+    <div class="p-4" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Bot Token</div>
+        <div class="text-lg font-black" style="color:{{ $hasBotToken ? '#059669' : 'var(--jkt-red)' }};">{{ $hasBotToken ? 'Terset' : 'Kosong' }}</div>
+        <div class="text-[10px] font-bold mt-1" style="color:var(--jkt-muted);">TELEGRAM_BOT_TOKEN</div>
     </div>
-    <div class="p-4" style="background:{{ $hasSecret ? '#D1FAE5' : '#FEE2E2' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Webhook Secret</div>
-        <div class="text-lg font-black">{{ $hasSecret ? 'TERSET' : 'KOSONG' }}</div>
-        <div class="text-[10px] font-bold mt-1">TELEGRAM_WEBHOOK_SECRET</div>
+    <div class="p-4" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Webhook Secret</div>
+        <div class="text-lg font-black" style="color:{{ $hasSecret ? '#059669' : 'var(--jkt-red)' }};">{{ $hasSecret ? 'Terset' : 'Kosong' }}</div>
+        <div class="text-[10px] font-bold mt-1" style="color:var(--jkt-muted);">TELEGRAM_WEBHOOK_SECRET</div>
     </div>
-    <div class="p-4" style="background:{{ count($chatIds) ? '#D1FAE5' : '#FEF3C7' }};border:1px solid var(--jkt-border, #E2E8F0);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
-        <div class="text-xs font-bold uppercase mb-1">Chat Broadcast</div>
-        <div class="text-lg font-black">{{ count($chatIds) }} chat</div>
-        <div class="text-[10px] font-bold mt-1">TELEGRAM_CHAT_IDS</div>
+    <div class="p-4" style="background:var(--jkt-white);border-radius:12px;box-shadow:var(--jkt-shadow);">
+        <div class="text-xs font-bold uppercase mb-1" style="color:var(--jkt-muted);letter-spacing:.04em;">Chat Broadcast</div>
+        <div class="text-lg font-black" style="color:{{ count($chatIds) ? '#059669' : '#D97706' }};">{{ count($chatIds) }} chat</div>
+        <div class="text-[10px] font-bold mt-1" style="color:var(--jkt-muted);">TELEGRAM_CHAT_IDS</div>
     </div>
 </div>
 
@@ -100,7 +100,7 @@ TELEGRAM_WEBHOOK_SECRET=random-string-panjang-tanpa-spasi</pre>
     <div class="overflow-x-auto">
         <table class="w-full text-sm" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">
             <thead>
-                <tr style="background:#fce7f3;">
+                <tr style="background:var(--jkt-bg, #F8FAFC);">
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Perintah</th>
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Alias</th>
                     <th class="px-3 py-2 text-left" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">Deskripsi</th>
@@ -119,7 +119,7 @@ TELEGRAM_WEBHOOK_SECRET=random-string-panjang-tanpa-spasi</pre>
                 @endphp
                 @foreach ($commands as $c)
                     <tr>
-                        <td class="px-3 py-2 font-mono font-bold" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;background:#dbeafe;">{{ $c[0] }}</td>
+                        <td class="px-3 py-2 font-mono font-bold" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;color:var(--jkt-red);">{{ $c[0] }}</td>
                         <td class="px-3 py-2 font-mono" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $c[1] }}</td>
                         <td class="px-3 py-2" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $c[2] }}</td>
                         <td class="px-3 py-2 font-mono" style="border:1px solid var(--jkt-border, #E2E8F0);border-radius:8px;">{{ $c[3] }}</td>
