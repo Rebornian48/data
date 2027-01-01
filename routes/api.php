@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AlbumController;
+use App\Http\Controllers\Api\ApplicationController;
 use App\Http\Controllers\Api\CaptainController;
 use App\Http\Controllers\Api\CouplingSongController;
 use App\Http\Controllers\Api\DocsController;
@@ -77,4 +78,8 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
     Route::get('/mv-locations', [MvLocationController::class, 'index'])->name('mv-locations.index');
     Route::get('/mv-locations/{mvLocation}', [MvLocationController::class, 'show'])
         ->whereNumber('mvLocation')->name('mv-locations.show');
+
+    Route::get('/apps', [ApplicationController::class, 'index'])->name('apps.index');
+    Route::get('/apps/{application}', [ApplicationController::class, 'show'])
+        ->whereNumber('application')->name('apps.show');
 });

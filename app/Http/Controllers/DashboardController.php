@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Album;
+use App\Models\Application;
 use App\Models\Captain;
 use App\Models\CouplingSong;
 use App\Models\Generation;
@@ -118,6 +119,20 @@ class DashboardController extends Controller
         $setlist->load(['songs' => fn ($q) => $q->with('single')->orderBy('setlist_songs.position')]);
 
         return view('dashboard.setlist', compact('setlist'));
+    }
+
+    public function apps()
+    {
+        $apps = Application::orderBy('category')
+            ->orderBy('position')
+            ->orderBy('name')
+            ->get()
+            ->groupBy('type');
+
+        return view('dashboard.apps', [
+            'apps' => $apps,
+            'types' => Application::TYPES,
+        ]);
     }
 
     public function restrukturisasi()

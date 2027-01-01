@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AlbumController as AdminAlbumController;
+use App\Http\Controllers\Admin\ApplicationController as AdminApplicationController;
 use App\Http\Controllers\Admin\CaptainController;
 use App\Http\Controllers\Admin\CouplingSongController as AdminCouplingSongController;
 use App\Http\Controllers\Admin\DocsController as AdminDocsController;
@@ -59,6 +60,7 @@ Route::get('/generation-survival', [DashboardController::class, 'generationSurvi
 Route::get('/song-origin', [DashboardController::class, 'songOrigin'])->name('song-origin.index');
 Route::get('/discography-timeline', [DashboardController::class, 'discographyTimeline'])->name('discography-timeline.index');
 Route::get('/network-graph', [DashboardController::class, 'networkGraph'])->name('network-graph.index');
+Route::get('/aplikasi', [DashboardController::class, 'apps'])->name('apps.index');
 
 // ---------- Peta (public map) ----------
 Route::get('/peta',            [PetaController::class, 'show'])->name('peta.default');
@@ -102,6 +104,7 @@ Route::prefix('admin')->name('admin.')->middleware(['admin.auth'])->group(functi
     Route::resource('mv-locations', AdminMvLocationController::class)
         ->parameters(['mv-locations' => 'mvLocation'])
         ->except(['show']);
+    Route::resource('applications', AdminApplicationController::class)->except(['show']);
 
     Route::prefix('docs')->name('docs.')->group(function () {
         Route::get('/api',      [AdminDocsController::class, 'api'])->name('api');

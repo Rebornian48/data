@@ -18,6 +18,7 @@ class DatabaseSeeder extends Seeder
             CaptainSeeder::class,
             MemberSingleSeeder::class,
             DiskografiSeeder::class,
+            ApplicationSeeder::class,
             AdminUserSeeder::class,
         ]);
 

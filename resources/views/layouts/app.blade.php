@@ -220,7 +220,7 @@
                         </div>
 
                         <div class="nav-dropdown" data-dropdown>
-                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('sorter.*') || request()->routeIs('gacha.*') || request()->routeIs('tradelist.*') ? 'is-active' : '' }}"
+                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('sorter.*') || request()->routeIs('gacha.*') || request()->routeIs('tradelist.*') || request()->routeIs('apps.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
                                 <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h4M11 5h2M3 11h2M9 11h4"/><circle cx="9" cy="5" r="1.6"/><circle cx="7" cy="11" r="1.6"/></svg>
                                 Tools
@@ -230,6 +230,7 @@
                                 <a href="{{ route('sorter.index') }}" role="menuitem" class="{{ request()->routeIs('sorter.*') ? 'is-active' : '' }}">Sorter</a>
                                 <a href="{{ route('gacha.index') }}" role="menuitem" class="{{ request()->routeIs('gacha.*') ? 'is-active' : '' }}">Gacha Simulator</a>
                                 <a href="{{ route('tradelist.index') }}" role="menuitem" class="{{ request()->routeIs('tradelist.*') ? 'is-active' : '' }}">Tradelist</a>
+                                <a href="{{ route('apps.index') }}" role="menuitem" class="{{ request()->routeIs('apps.*') ? 'is-active' : '' }}">Aplikasi</a>
                             </div>
                         </div>
                     </div>
@@ -292,6 +293,7 @@
             <a href="{{ route('sorter.index') }}" class="mobile-nav-link {{ request()->routeIs('sorter.*') ? 'is-active' : '' }}">Sorter</a>
             <a href="{{ route('gacha.index') }}" class="mobile-nav-link {{ request()->routeIs('gacha.*') ? 'is-active' : '' }}">Gacha Simulator</a>
             <a href="{{ route('tradelist.index') }}" class="mobile-nav-link {{ request()->routeIs('tradelist.*') ? 'is-active' : '' }}">Tradelist</a>
+            <a href="{{ route('apps.index') }}" class="mobile-nav-link {{ request()->routeIs('apps.*') ? 'is-active' : '' }}">Aplikasi</a>
         </div>
         <div class="mobile-nav-section">
             <a href="{{ route('admin.home') }}" class="mobile-nav-link" style="color:var(--jkt-red);">Admin</a>

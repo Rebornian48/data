@@ -31,6 +31,7 @@ class SeoController extends Controller
         $urls->push(['loc' => url('/network-graph'), 'priority' => '0.6', 'changefreq' => 'monthly']);
         $urls->push(['loc' => url('/peta'), 'priority' => '0.6', 'changefreq' => 'monthly']);
         $urls->push(['loc' => url('/sorter'), 'priority' => '0.5', 'changefreq' => 'monthly']);
+        $urls->push(['loc' => url('/aplikasi'), 'priority' => '0.6', 'changefreq' => 'monthly']);
         $urls->push(['loc' => url('/about'), 'priority' => '0.5', 'changefreq' => 'yearly']);
         $urls->push(['loc' => url('/changelog'), 'priority' => '0.4', 'changefreq' => 'monthly']);
         $urls->push(['loc' => url('/privacy'), 'priority' => '0.3', 'changefreq' => 'yearly']);
