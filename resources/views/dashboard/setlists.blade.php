@@ -44,9 +44,11 @@
     @endforeach
 
     @if ($setlists->flatten()->isEmpty())
-        <div class="bg-white dark:bg-slate-800 rounded-xl p-12 text-center border border-slate-200 dark:border-slate-700">
-            <div class="text-slate-400 text-lg">Belum ada setlist yang tercatat.</div>
-        </div>
+        @include('dashboard.partials.empty-state', [
+            'title' => 'Belum ada setlist',
+            'subtitle' => 'Daftar setlist JKT48 akan muncul di sini setelah datanya ditambahkan.',
+            'icon' => '<path d="M4 6h16M4 12h16M4 18h10"/>',
+        ])
     @endif
 </div>
 @endsection

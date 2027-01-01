@@ -71,8 +71,12 @@
                 </div>
             </a>
         @empty
-            <div class="col-span-full bg-white dark:bg-slate-800 rounded-xl p-12 text-center border border-slate-200 dark:border-slate-700">
-                <div class="text-slate-400 text-lg">Tidak ada member yang cocok dengan filter.</div>
+            <div class="col-span-full">
+                @include('dashboard.partials.empty-state', [
+                    'title' => 'Tak ada member yang cocok',
+                    'subtitle' => 'Coba ubah kata kunci atau atur ulang filter generasi dan status.',
+                    'action' => '<a href="'.route('members.index').'" class="inline-block text-sm font-semibold px-4 py-2 rounded-lg" style="background:var(--jkt-red-light);color:var(--jkt-red);">Atur ulang filter</a>',
+                ])
             </div>
         @endforelse
     </div>

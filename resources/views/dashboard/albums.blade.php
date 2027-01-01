@@ -54,9 +54,11 @@
     @endforeach
 
     @if ($albums->isEmpty())
-        <div class="bg-white dark:bg-slate-800 rounded-xl p-12 text-center border border-slate-200 dark:border-slate-700">
-            <div class="text-slate-400 text-lg">Belum ada album yang tercatat.</div>
-        </div>
+        @include('dashboard.partials.empty-state', [
+            'title' => 'Belum ada album',
+            'subtitle' => 'Daftar album JKT48 akan muncul di sini setelah datanya ditambahkan.',
+            'icon' => '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="3.5"/>',
+        ])
     @endif
 </div>
 @endsection

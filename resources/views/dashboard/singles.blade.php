@@ -35,8 +35,12 @@
                 </div>
             </a>
         @empty
-            <div class="col-span-full bg-white dark:bg-slate-800 rounded-xl p-12 text-center border border-slate-200 dark:border-slate-700">
-                <div class="text-slate-400 text-lg">Belum ada single yang tercatat.</div>
+            <div class="col-span-full">
+                @include('dashboard.partials.empty-state', [
+                    'title' => 'Belum ada single',
+                    'subtitle' => 'Daftar single JKT48 akan muncul di sini setelah datanya ditambahkan.',
+                    'icon' => '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>',
+                ])
             </div>
         @endforelse
     </div>
