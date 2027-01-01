@@ -72,8 +72,12 @@
         }
         .nav-dropdown-btn:hover { color: var(--jkt-red, #E20514); }
         .nav-dropdown-btn.is-active { color: var(--jkt-red, #E20514); }
-        .nav-dropdown-btn svg { width: 12px; height: 12px; transition: transform .15s; }
-        .nav-dropdown.open .nav-dropdown-btn svg { transform: rotate(180deg); }
+        .nav-dropdown-btn svg.nav-chevron { width: 12px; height: 12px; transition: transform .15s; }
+        .nav-dropdown.open .nav-dropdown-btn svg.nav-chevron { transform: rotate(180deg); }
+        .nav-ico { width: 15px; height: 15px; flex-shrink: 0; }
+        .nav-link { display: inline-flex; align-items: center; gap: 6px; }
+        .nav-dropdown-menu a { display: flex; align-items: center; gap: 8px; }
+        .nav-dropdown-menu a svg { width: 15px; height: 15px; flex-shrink: 0; opacity: .7; }
         .nav-dropdown-menu {
             display: none; position: absolute; top: calc(100% + 8px); left: -12px;
             background: var(--jkt-white);
@@ -159,15 +163,17 @@
                     {{-- Desktop nav --}}
                     <div class="hidden lg:flex items-center gap-1">
                         <a href="{{ route('dashboard') }}"
-                           class="no-neo text-sm font-semibold px-3 py-2 rounded-lg transition-colors {{ request()->routeIs('dashboard') ? 'text-red-600' : 'text-slate-500 hover:text-red-600' }}"
+                           class="no-neo nav-link text-sm font-semibold px-3 py-2 rounded-lg transition-colors {{ request()->routeIs('dashboard') ? 'text-red-600' : 'text-slate-500 hover:text-red-600' }}"
                            style="text-decoration:none;{{ request()->routeIs('dashboard') ? 'color:var(--jkt-red);background:var(--jkt-red-light);' : '' }}">
+                            <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8L8 3l5.5 5M4 7v6h8V7"/></svg>
                             Beranda
                         </a>
                         <div class="nav-dropdown" data-dropdown>
                             <button class="nav-dropdown-btn no-neo {{ request()->routeIs('singles.*') || request()->routeIs('albums.*') || request()->routeIs('setlists.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
+                                <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="1.5"/></svg>
                                 Diskografi
-                                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+                                <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
                             </button>
                             <div class="nav-dropdown-menu" role="menu">
                                 <a href="{{ route('singles.index') }}" role="menuitem" class="{{ request()->routeIs('singles.*') ? 'is-active' : '' }}">Single</a>
@@ -179,8 +185,9 @@
                         <div class="nav-dropdown" data-dropdown>
                             <button class="nav-dropdown-btn no-neo {{ request()->routeIs('members.*') || request()->routeIs('captains.*') || request()->routeIs('statistik.*') || request()->routeIs('restrukturisasi.*') || request()->routeIs('calendar.*') || request()->routeIs('on-this-day.*') || request()->routeIs('birthday-countdown.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
+                                <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5l5.5 2.5L8 7.5 2.5 5 8 2.5zM2.5 8L8 10.5 13.5 8M2.5 11L8 13.5 13.5 11"/></svg>
                                 Data
-                                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+                                <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
                             </button>
                             <div class="nav-dropdown-menu" role="menu">
                                 <a href="{{ route('members.index') }}" role="menuitem" class="{{ request()->routeIs('members.*') ? 'is-active' : '' }}">Member</a>
@@ -196,8 +203,9 @@
                         <div class="nav-dropdown" data-dropdown>
                             <button class="nav-dropdown-btn no-neo {{ request()->routeIs('peta.*') || request()->routeIs('team-timeline.*') || request()->routeIs('generation-survival.*') || request()->routeIs('song-origin.*') || request()->routeIs('discography-timeline.*') || request()->routeIs('network-graph.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
+                                <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 13V9M6 13V4M9.5 13V7M13 13V5"/></svg>
                                 Visualisasi
-                                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+                                <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
                             </button>
                             <div class="nav-dropdown-menu" role="menu">
                                 <a href="{{ route('team-timeline.index') }}" role="menuitem" class="{{ request()->routeIs('team-timeline.*') ? 'is-active' : '' }}">Team Timeline</a>
@@ -212,8 +220,9 @@
                         <div class="nav-dropdown" data-dropdown>
                             <button class="nav-dropdown-btn no-neo {{ request()->routeIs('sorter.*') || request()->routeIs('gacha.*') || request()->routeIs('tradelist.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
+                                <svg class="nav-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h4M11 5h2M3 11h2M9 11h4"/><circle cx="9" cy="5" r="1.6"/><circle cx="7" cy="11" r="1.6"/></svg>
                                 Tools
-                                <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
+                                <svg class="nav-chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
                             </button>
                             <div class="nav-dropdown-menu" role="menu">
                                 <a href="{{ route('sorter.index') }}" role="menuitem" class="{{ request()->routeIs('sorter.*') ? 'is-active' : '' }}">Sorter</a>
