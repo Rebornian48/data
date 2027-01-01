@@ -25,9 +25,6 @@ class ApplicationSeeder extends Seeder
             ['Web App', 'JKT48 Member Rank Battle', 'kudapanrumput', 'https://kudapan-rumput.github.io/', 'Last updated 5 Juli 2021.'],
             ['Web App', 'JKT48 Ship Rank Battle', 'kudapanrumput', 'https://kudapan-rumput.github.io/ship/', 'Last updated 25 Maret 2021.'],
             ['Web App', 'Wotla', 'Widdy JP', 'https://wotla.widdyjp.dev/', null],
-            ['Web App', 'Guess Blurred JKT48 Member', 'Agmar', 'https://jkt48-blurred-agm4r.vercel.app/', null],
-            ['Web App', 'JKT48 Pause Game', 'Agmar', 'https://jkt48-blurred.vercel.app/pause-game', null],
-            ['Web App', 'JKT48 Blind Ranking Oshi', 'Agmar', 'https://jkt48-blurred-agm4r.vercel.app/blind-ranking-oshi', null],
 
             // ---------- Portal ----------
             ['Portal', 'Sasae Collective (Koleksi Majalah)', 'Sasae Collective', 'https://sasaecollective.github.io/', null],
@@ -38,6 +35,9 @@ class ApplicationSeeder extends Seeder
             ['Game', 'Azizi Keren', 'Hasubi Eruha', 'https://hasubieruha.github.io/azizikeren/', null],
             ['Game', 'Chika Watermelon', 'yssctmr', 'https://yssctmr.github.io/watermelon/', null],
             ['Game', 'Krispi Blast', 'yssctmr', 'https://krispiblast-yssctmr.vercel.app/', null],
+            ['Game', 'Guess Blurred JKT48 Member', 'Agmar', 'https://jkt48-blurred-agm4r.vercel.app/', null],
+            ['Game', 'JKT48 Pause Game', 'Agmar', 'https://jkt48-blurred.vercel.app/pause-game', null],
+            ['Game', 'JKT48 Blind Ranking Oshi', 'Agmar', 'https://jkt48-blurred-agm4r.vercel.app/blind-ranking-oshi', null],
 
             // ---------- Bot Telegram ----------
             ['Bot Telegram', 'JKT48 Live', null, 'https://t.me/JKT48Live', null],
