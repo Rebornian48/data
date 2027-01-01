@@ -32,6 +32,9 @@ class SeoController extends Controller
         $urls->push(['loc' => url('/peta'), 'priority' => '0.6', 'changefreq' => 'monthly']);
         $urls->push(['loc' => url('/sorter'), 'priority' => '0.5', 'changefreq' => 'monthly']);
         $urls->push(['loc' => url('/about'), 'priority' => '0.5', 'changefreq' => 'yearly']);
+        $urls->push(['loc' => url('/changelog'), 'priority' => '0.4', 'changefreq' => 'monthly']);
+        $urls->push(['loc' => url('/privacy'), 'priority' => '0.3', 'changefreq' => 'yearly']);
+        $urls->push(['loc' => url('/license'), 'priority' => '0.3', 'changefreq' => 'yearly']);
 
         Member::select('id')->orderBy('id')->chunk(200, function ($members) use ($urls) {
             foreach ($members as $member) {
@@ -76,6 +79,21 @@ class SeoController extends Controller
     public function about()
     {
         return view('dashboard.about');
+    }
+
+    public function changelog()
+    {
+        return view('dashboard.changelog');
+    }
+
+    public function privacy()
+    {
+        return view('dashboard.privacy');
+    }
+
+    public function license()
+    {
+        return view('dashboard.license');
     }
 
 }

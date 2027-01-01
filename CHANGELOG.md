@@ -5,6 +5,22 @@ Tanggal dalam format `YYYY-MM-DD`.
 
 ---
 
+## 2027-01-01
+
+### Changed
+
+- **Desain ulang editorial** di seluruh situs — tema "editorial minimal": bayangan lembut, kartu membulat (radius 12px), border dikurangi, merah sebagai aksen kecil, dan kontras tipografi lebih tegas. Mencakup beranda, kartu daftar, halaman detail, filter, empty-state, halaman visualisasi (band header warna → header polos; palet kategori chart dipertahankan), halaman About, dokumentasi API, dashboard & form admin, dokumentasi bot (Telegram/Discord), dan halaman login.
+- Tombol brand (`.bg-brand`) kini konsisten solid merah di semua form admin; `.text-black` mengikuti warna teks tema agar terbaca di dark mode.
+
+### Added
+
+- **Footer editorial** baru (brand + tautan + disclaimer proyek penggemar).
+- **Aksesibilitas** — tautan skip-to-content, dukungan `prefers-reduced-motion`, dan ring fokus keyboard.
+- **Halaman Changelog** (`/changelog`), **Kebijakan Privasi** (`/privacy`), dan **Lisensi** (`/license`) — ditautkan di footer dan ditambahkan ke sitemap.
+- Berkas `LICENSE` (MIT) di root repositori.
+
+---
+
 ## 2026-12-26
 
 ### Added

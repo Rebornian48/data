@@ -356,6 +356,9 @@
                     <a href="{{ url('/about#contact') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">Contact</a>
                     <a href="mailto:jkt48newfans@gmail.com" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">Email</a>
                     <a href="{{ url('/api/docs') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">API</a>
+                    <a href="{{ route('changelog') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">Changelog</a>
+                    <a href="{{ route('privacy') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">Privasi</a>
+                    <a href="{{ route('license') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">Lisensi</a>
                 </nav>
             </div>
             <div style="border-top:1px solid var(--jkt-border, #E2E8F0);margin-top:24px;padding-top:16px;font-size:.78rem;color:var(--jkt-muted, #64748B);">

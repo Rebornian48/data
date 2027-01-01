@@ -32,6 +32,9 @@ use Illuminate\Support\Facades\Route;
 // ---------- SEO / Agent-readiness ----------
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/about', [SeoController::class, 'about'])->name('about');
+Route::get('/changelog', [SeoController::class, 'changelog'])->name('changelog');
+Route::get('/privacy', [SeoController::class, 'privacy'])->name('privacy');
+Route::get('/license', [SeoController::class, 'license'])->name('license');
 
 // ---------- Public / Dashboard ----------
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
