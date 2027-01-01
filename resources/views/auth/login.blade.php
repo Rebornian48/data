@@ -31,13 +31,13 @@
             <form method="POST" action="{{ route('login.post') }}">
                 @csrf
                 <div class="mb-5">
-                    <label for="username" class="block text-sm font-bold mb-2">USERNAME</label>
+                    <label for="username" class="block text-sm font-semibold mb-2" style="color:var(--jkt-muted, #64748B);">Username</label>
                     <input type="text" name="username" id="username" value="{{ old('username') }}" required autofocus
                            class="w-full text-sm">
                 </div>
 
                 <div class="mb-6">
-                    <label for="password" class="block text-sm font-bold mb-2">PASSWORD</label>
+                    <label for="password" class="block text-sm font-semibold mb-2" style="color:var(--jkt-muted, #64748B);">Password</label>
                     <input type="password" name="password" id="password" required
                            class="w-full text-sm">
                 </div>
