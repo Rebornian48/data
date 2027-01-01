@@ -10,32 +10,43 @@
         <p class="text-slate-500 dark:text-slate-400">Semua member JKT48 dari generasi ke generasi.</p>
     </div>
 
-    <form method="GET" class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 mb-6">
+    <form method="GET" class="bg-white dark:bg-slate-800 rounded-xl p-5 border border-slate-200 dark:border-slate-700 mb-6">
         <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-            <div class="md:col-span-2">
+            <div class="md:col-span-2 relative">
+                <svg class="pointer-events-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                     style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--jkt-muted);">
+                    <circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/>
+                </svg>
                 <input type="text" name="q" value="{{ request('q') }}"
                        placeholder="Cari nama, panggilan, atau kota kelahiran..."
-                       class="w-full px-4 py-2 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                       class="w-full text-sm rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+                       style="padding:10px 14px 10px 40px;background:var(--jkt-bg);border:1px solid var(--jkt-border);color:var(--jkt-text);">
             </div>
-            <select name="generation" class="px-4 py-2 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+            <select name="generation"
+                    class="w-full text-sm rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+                    style="padding:10px 14px;background:var(--jkt-bg);border:1px solid var(--jkt-border);color:var(--jkt-text);">
                 <option value="">Semua Generasi</option>
                 @foreach ($generations as $gen)
                     <option value="{{ $gen->id }}" @selected(request('generation') == $gen->id)>{{ $gen->name }}</option>
                 @endforeach
             </select>
-            <select name="status" class="px-4 py-2 border border-slate-300 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-100 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500">
+            <select name="status"
+                    class="w-full text-sm rounded-lg focus:ring-2 focus:ring-red-500 focus:outline-none"
+                    style="padding:10px 14px;background:var(--jkt-bg);border:1px solid var(--jkt-border);color:var(--jkt-text);">
                 <option value="">Semua Status</option>
                 <option value="Aktif" @selected(request('status') == 'Aktif')>Aktif</option>
                 <option value="Lulus" @selected(request('status') == 'Lulus')>Lulus</option>
             </select>
         </div>
-        <div class="mt-3 flex gap-2">
-            <button type="submit" class="bg-brand text-white px-6 py-2 rounded-lg hover:bg-red-700 text-sm font-medium">
-                Filter
+        <div class="mt-4 flex items-center gap-1">
+            <button type="submit" class="px-6 py-2.5 rounded-lg text-sm font-semibold transition-colors" style="background:var(--jkt-red);color:#fff;">
+                Terapkan filter
             </button>
-            <a href="{{ route('members.index') }}" class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white px-4 py-2 text-sm">
-                Reset
-            </a>
+            @if (request('q') || request('generation') || request('status'))
+                <a href="{{ route('members.index') }}" class="px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors" style="color:var(--jkt-muted);">
+                    Reset
+                </a>
+            @endif
         </div>
     </form>
 
