@@ -12,7 +12,7 @@
     .funnel-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
     .funnel-label { min-width: 100px; font-weight: 700; font-size: .85rem; text-align: right; color: var(--jkt-text); }
     .funnel-track { flex: 1; position: relative; }
-    .survival-card { background: var(--jkt-white); margin-bottom: 16px; overflow: hidden; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .survival-card { background: var(--jkt-white); margin-bottom: 16px; overflow: hidden; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: var(--jkt-shadow); }
     .survival-header { padding: 14px 20px; border-bottom: 1px solid var(--jkt-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .rate-badge { padding: 4px 14px; border-radius: 9999px; font-weight: 700; font-size: .85rem; }
     .legend-dot { display: inline-block; width: 12px; height: 12px; border: none; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
@@ -31,8 +31,8 @@
     </div>
 
     <div class="survival-card">
-        <div class="survival-header" style="background:var(--jkt-red-light);">
-            <span class="text-lg font-bold" style="color:var(--jkt-red);">Semua Generasi</span>
+        <div class="survival-header">
+            <span class="text-lg font-bold" style="color:var(--jkt-text);">Semua Generasi</span>
         </div>
         <div class="p-4" style="min-height:300px;">
             <canvas id="survivalChart"></canvas>
@@ -41,12 +41,12 @@
 
     @foreach ($survivalData as $gen)
     <div class="survival-card">
-        <div class="survival-header" style="background:{{ $gen['survivalRate'] >= 50 ? '#D1FAE5' : ($gen['survivalRate'] >= 25 ? '#FEF3C7' : '#FCE6E8') }};">
+        <div class="survival-header">
             <div>
                 <span class="text-lg font-bold" style="color:var(--jkt-text);">{{ $gen['name'] }}</span>
                 <span class="text-sm font-medium ml-2" style="color:var(--jkt-muted);">({{ $gen['total'] }} member)</span>
             </div>
-            <span class="rate-badge" style="background:var(--jkt-white);color:{{ $gen['survivalRate'] >= 50 ? '#059669' : ($gen['survivalRate'] >= 25 ? '#D97706' : '#E20514') }};">{{ $gen['survivalRate'] }}% bertahan</span>
+            <span class="rate-badge" style="background:{{ $gen['survivalRate'] >= 50 ? '#D1FAE5' : ($gen['survivalRate'] >= 25 ? '#FEF3C7' : '#FCE6E8') }};color:{{ $gen['survivalRate'] >= 50 ? '#059669' : ($gen['survivalRate'] >= 25 ? '#D97706' : '#E20514') }};">{{ $gen['survivalRate'] }}% bertahan</span>
         </div>
         <div class="p-4">
             @php
@@ -58,7 +58,7 @@
             <div class="funnel-row">
                 <div class="funnel-label">Bergabung</div>
                 <div class="funnel-track">
-                    <div class="funnel-bar" style="width:100%;background:#F59E0B;">{{ $gen['total'] }}</div>
+                    <div class="funnel-bar" style="width:100%;background:#64748B;">{{ $gen['total'] }}</div>
                 </div>
             </div>
             <div class="funnel-row">

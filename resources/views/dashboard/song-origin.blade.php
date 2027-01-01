@@ -9,7 +9,7 @@
 
 @section('content')
 <style>
-    .origin-card { background: var(--jkt-white); margin-bottom: 16px; overflow: hidden; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .origin-card { background: var(--jkt-white); margin-bottom: 16px; overflow: hidden; border-radius: 12px; border: 1px solid var(--jkt-border); box-shadow: var(--jkt-shadow); }
     .origin-header { padding: 14px 20px; border-bottom: 1px solid var(--jkt-border); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .origin-stat { padding: 4px 14px; border-radius: 9999px; font-weight: 700; font-size: .85rem; background: var(--jkt-white); color: var(--jkt-text); border: 1px solid var(--jkt-border); }
     .drill-btn {
@@ -31,8 +31,8 @@
     </div>
 
     <div class="origin-card">
-        <div class="origin-header" style="background:var(--jkt-red-light);">
-            <span class="text-lg font-bold" style="color:var(--jkt-red);">Treemap — {{ $totalSongs }} Lagu</span>
+        <div class="origin-header">
+            <span class="text-lg font-bold" style="color:var(--jkt-text);">Treemap · {{ $totalSongs }} Lagu</span>
         </div>
         <div class="p-4" style="height:400px;">
             <canvas id="treemapChart"></canvas>
@@ -40,8 +40,8 @@
     </div>
 
     <div class="origin-card">
-        <div class="origin-header" style="background:#FEF3C7;">
-            <span class="text-lg font-bold" style="color:#92400E;">Proporsi</span>
+        <div class="origin-header">
+            <span class="text-lg font-bold" style="color:var(--jkt-text);">Proporsi</span>
         </div>
         <div class="p-4 flex justify-center" style="height:350px;">
             <canvas id="donutChart"></canvas>

@@ -31,9 +31,9 @@
         <button class="filter-btn no-neo" onclick="filterType('ep', this)">EP ({{ $releases->where('type','ep')->count() }})</button>
     </div>
 
-    <div class="rounded-xl border border-slate-200 bg-white shadow-sm mb-6 overflow-hidden">
-        <div class="p-4" style="border-bottom:1px solid var(--jkt-border);background:var(--jkt-red-light);">
-            <span class="text-lg font-bold" style="color:var(--jkt-red);">Timeline</span>
+    <div class="rounded-xl border border-slate-200 bg-white mb-6 overflow-hidden" style="box-shadow:var(--jkt-shadow);">
+        <div class="p-4" style="border-bottom:1px solid var(--jkt-border);">
+            <span class="text-lg font-bold" style="color:var(--jkt-text);">Timeline</span>
         </div>
         <div class="p-4" style="height:300px;">
             <canvas id="timelineChart"></canvas>
@@ -43,12 +43,12 @@
     <div id="releaseGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         @foreach ($releases as $release)
         <a href="{{ $release['url'] }}" class="release-card group" data-type="{{ $release['type'] }}"
-           style="display:block;text-decoration:none;color:var(--jkt-text);background:var(--jkt-white);border:1px solid var(--jkt-border);border-radius:12px;padding:12px;transition:box-shadow .15s, transform .15s;box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+           style="display:block;text-decoration:none;color:var(--jkt-text);background:var(--jkt-white);border:1px solid var(--jkt-border);border-radius:12px;padding:12px;transition:box-shadow .15s, transform .15s;box-shadow:var(--jkt-shadow);">
             <div style="position:relative;margin-bottom:8px;">
                 @if ($release['cover'])
                     <img src="{{ $release['cover'] }}" alt="{{ $release['title'] }}" loading="lazy" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;">
                 @else
-                    <div style="width:100%;aspect-ratio:1;background:var(--jkt-red-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;color:var(--jkt-red);">
+                    <div style="width:100%;aspect-ratio:1;background:var(--jkt-bg);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.5rem;color:var(--jkt-muted);">
                         {{ $release['sequence'] ?? '?' }}
                     </div>
                 @endif
