@@ -163,12 +163,6 @@
                            style="text-decoration:none;{{ request()->routeIs('dashboard') ? 'color:var(--jkt-red);background:var(--jkt-red-light);' : '' }}">
                             Beranda
                         </a>
-                        <a href="{{ route('members.index') }}"
-                           class="no-neo text-sm font-semibold px-3 py-2 rounded-lg transition-colors {{ request()->routeIs('members.*') ? 'text-red-600' : 'text-slate-500 hover:text-red-600' }}"
-                           style="text-decoration:none;{{ request()->routeIs('members.*') ? 'color:var(--jkt-red);background:var(--jkt-red-light);' : '' }}">
-                            Member
-                        </a>
-
                         <div class="nav-dropdown" data-dropdown>
                             <button class="nav-dropdown-btn no-neo {{ request()->routeIs('singles.*') || request()->routeIs('albums.*') || request()->routeIs('setlists.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
@@ -183,12 +177,13 @@
                         </div>
 
                         <div class="nav-dropdown" data-dropdown>
-                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('captains.*') || request()->routeIs('statistik.*') || request()->routeIs('restrukturisasi.*') || request()->routeIs('calendar.*') || request()->routeIs('on-this-day.*') || request()->routeIs('birthday-countdown.*') ? 'is-active' : '' }}"
+                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('members.*') || request()->routeIs('captains.*') || request()->routeIs('statistik.*') || request()->routeIs('restrukturisasi.*') || request()->routeIs('calendar.*') || request()->routeIs('on-this-day.*') || request()->routeIs('birthday-countdown.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
                                 Data
                                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
                             </button>
                             <div class="nav-dropdown-menu" role="menu">
+                                <a href="{{ route('members.index') }}" role="menuitem" class="{{ request()->routeIs('members.*') ? 'is-active' : '' }}">Member</a>
                                 <a href="{{ route('captains.index') }}" role="menuitem" class="{{ request()->routeIs('captains.*') ? 'is-active' : '' }}">Kapten</a>
                                 <a href="{{ route('statistik.index') }}" role="menuitem" class="{{ request()->routeIs('statistik.*') ? 'is-active' : '' }}">Statistik</a>
                                 <a href="{{ route('restrukturisasi.index') }}" role="menuitem" class="{{ request()->routeIs('restrukturisasi.*') ? 'is-active' : '' }}">Restrukturisasi</a>
@@ -199,7 +194,7 @@
                         </div>
 
                         <div class="nav-dropdown" data-dropdown>
-                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('team-timeline.*') || request()->routeIs('generation-survival.*') || request()->routeIs('song-origin.*') || request()->routeIs('discography-timeline.*') || request()->routeIs('network-graph.*') ? 'is-active' : '' }}"
+                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('peta.*') || request()->routeIs('team-timeline.*') || request()->routeIs('generation-survival.*') || request()->routeIs('song-origin.*') || request()->routeIs('discography-timeline.*') || request()->routeIs('network-graph.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
                                 Visualisasi
                                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
@@ -210,27 +205,18 @@
                                 <a href="{{ route('song-origin.index') }}" role="menuitem" class="{{ request()->routeIs('song-origin.*') ? 'is-active' : '' }}">Song Origin</a>
                                 <a href="{{ route('discography-timeline.index') }}" role="menuitem" class="{{ request()->routeIs('discography-timeline.*') ? 'is-active' : '' }}">Timeline Diskografi</a>
                                 <a href="{{ route('network-graph.index') }}" role="menuitem" class="{{ request()->routeIs('network-graph.*') ? 'is-active' : '' }}">Network Graph</a>
+                                <a href="{{ route('peta.default') }}" role="menuitem" class="{{ request()->routeIs('peta.*') ? 'is-active' : '' }}">Peta</a>
                             </div>
                         </div>
 
-                        <a href="{{ route('peta.default') }}"
-                           class="no-neo text-sm font-semibold px-3 py-2 rounded-lg transition-colors {{ request()->routeIs('peta.*') ? 'text-red-600' : 'text-slate-500 hover:text-red-600' }}"
-                           style="text-decoration:none;{{ request()->routeIs('peta.*') ? 'color:var(--jkt-red);background:var(--jkt-red-light);' : '' }}">
-                            Peta
-                        </a>
-                        <a href="{{ route('sorter.index') }}"
-                           class="no-neo text-sm font-semibold px-3 py-2 rounded-lg transition-colors {{ request()->routeIs('sorter.*') ? 'text-red-600' : 'text-slate-500 hover:text-red-600' }}"
-                           style="text-decoration:none;{{ request()->routeIs('sorter.*') ? 'color:var(--jkt-red);background:var(--jkt-red-light);' : '' }}">
-                            Sorter
-                        </a>
-
                         <div class="nav-dropdown" data-dropdown>
-                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('gacha.*') || request()->routeIs('tradelist.*') ? 'is-active' : '' }}"
+                            <button class="nav-dropdown-btn no-neo {{ request()->routeIs('sorter.*') || request()->routeIs('gacha.*') || request()->routeIs('tradelist.*') ? 'is-active' : '' }}"
                                     aria-expanded="false" aria-haspopup="true">
                                 Tools
                                 <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 4.5L6 7.5L9 4.5"/></svg>
                             </button>
                             <div class="nav-dropdown-menu" role="menu">
+                                <a href="{{ route('sorter.index') }}" role="menuitem" class="{{ request()->routeIs('sorter.*') ? 'is-active' : '' }}">Sorter</a>
                                 <a href="{{ route('gacha.index') }}" role="menuitem" class="{{ request()->routeIs('gacha.*') ? 'is-active' : '' }}">Gacha Simulator</a>
                                 <a href="{{ route('tradelist.index') }}" role="menuitem" class="{{ request()->routeIs('tradelist.*') ? 'is-active' : '' }}">Tradelist</a>
                             </div>
@@ -264,7 +250,6 @@
         </div>
         <div class="mobile-nav-section">
             <a href="{{ route('dashboard') }}" class="mobile-nav-link {{ request()->routeIs('dashboard') ? 'is-active' : '' }}">Beranda</a>
-            <a href="{{ route('members.index') }}" class="mobile-nav-link {{ request()->routeIs('members.*') ? 'is-active' : '' }}">Member</a>
         </div>
         <div class="mobile-nav-section">
             <span class="mobile-nav-label">Diskografi</span>
@@ -274,6 +259,7 @@
         </div>
         <div class="mobile-nav-section">
             <span class="mobile-nav-label">Data</span>
+            <a href="{{ route('members.index') }}" class="mobile-nav-link {{ request()->routeIs('members.*') ? 'is-active' : '' }}">Member</a>
             <a href="{{ route('captains.index') }}" class="mobile-nav-link {{ request()->routeIs('captains.*') ? 'is-active' : '' }}">Kapten</a>
             <a href="{{ route('statistik.index') }}" class="mobile-nav-link {{ request()->routeIs('statistik.*') ? 'is-active' : '' }}">Statistik</a>
             <a href="{{ route('restrukturisasi.index') }}" class="mobile-nav-link {{ request()->routeIs('restrukturisasi.*') ? 'is-active' : '' }}">Restrukturisasi</a>
@@ -288,9 +274,10 @@
             <a href="{{ route('song-origin.index') }}" class="mobile-nav-link {{ request()->routeIs('song-origin.*') ? 'is-active' : '' }}">Song Origin</a>
             <a href="{{ route('discography-timeline.index') }}" class="mobile-nav-link {{ request()->routeIs('discography-timeline.*') ? 'is-active' : '' }}">Timeline Diskografi</a>
             <a href="{{ route('network-graph.index') }}" class="mobile-nav-link {{ request()->routeIs('network-graph.*') ? 'is-active' : '' }}">Network Graph</a>
+            <a href="{{ route('peta.default') }}" class="mobile-nav-link {{ request()->routeIs('peta.*') ? 'is-active' : '' }}">Peta</a>
         </div>
         <div class="mobile-nav-section">
-            <a href="{{ route('peta.default') }}" class="mobile-nav-link {{ request()->routeIs('peta.*') ? 'is-active' : '' }}">Peta</a>
+            <span class="mobile-nav-label">Tools</span>
             <a href="{{ route('sorter.index') }}" class="mobile-nav-link {{ request()->routeIs('sorter.*') ? 'is-active' : '' }}">Sorter</a>
             <a href="{{ route('gacha.index') }}" class="mobile-nav-link {{ request()->routeIs('gacha.*') ? 'is-active' : '' }}">Gacha Simulator</a>
             <a href="{{ route('tradelist.index') }}" class="mobile-nav-link {{ request()->routeIs('tradelist.*') ? 'is-active' : '' }}">Tradelist</a>
