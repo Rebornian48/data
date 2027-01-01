@@ -209,6 +209,28 @@ button.icon-btn:hover {
     outline-offset: 2px !important;
 }
 
+/* Footer links */
+.footer-link:hover { color: var(--jkt-text) !important; text-decoration: underline; }
+
+/* Skip-to-content link: visible only when focused by keyboard */
+.skip-link {
+    position: absolute; left: 12px; top: -48px; z-index: 200;
+    background: var(--jkt-red); color: #fff; font-weight: 700; font-size: .85rem;
+    padding: 10px 16px; border-radius: 0 0 8px 8px; text-decoration: none;
+    transition: top .15s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
 /* Pagination */
 nav[aria-label="Pagination"] span, nav[aria-label="Pagination"] a {
     border: 1px solid var(--jkt-border) !important;

@@ -62,6 +62,7 @@
     <script>if(localStorage.getItem('jkt48-dark')==='1')document.documentElement.classList.add('dark');</script>
 </head>
 <body class="neo-body min-h-screen">
+    <a href="#main-content" class="skip-link">Langsung ke konten</a>
     <style>
         .nav-dropdown { position: relative; }
         .nav-dropdown-btn {
@@ -336,19 +337,29 @@
     });
     </script>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         @yield('content')
     </main>
 
     <footer class="mt-16" style="border-top: 1px solid var(--jkt-border, #E2E8F0); background:var(--jkt-white);">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
-            <div style="font-weight:800;font-size:.9rem;color:var(--jkt-text);margin-bottom:4px;">JKT48 Database</div>
-            <div style="font-size:.8rem;color:var(--jkt-muted, #64748B);margin-bottom:8px;">&copy; {{ date('Y') }} &middot; Data-driven fan project</div>
-            <div style="font-size:.8rem;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;">
-                <a href="{{ route('about') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="hover:underline">About</a>
-                <a href="{{ url('/about#contact') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="hover:underline">Contact</a>
-                <a href="mailto:jkt48newfans@gmail.com" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="hover:underline">Email</a>
-                <a href="{{ url('/api/docs') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="hover:underline">API</a>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div class="flex items-center gap-3">
+                    <div style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-weight:800;border-radius:8px;background:var(--jkt-red, #E20514);color:#fff;font-size:.95rem;">48</div>
+                    <div>
+                        <div style="font-weight:800;font-size:.95rem;color:var(--jkt-text);line-height:1.15;">JKT48 Database</div>
+                        <div style="font-size:.8rem;color:var(--jkt-muted, #64748B);">Katalog member &amp; diskografi sejak 2011</div>
+                    </div>
+                </div>
+                <nav aria-label="Tautan footer" style="font-size:.85rem;font-weight:600;display:flex;gap:20px;flex-wrap:wrap;">
+                    <a href="{{ route('about') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">About</a>
+                    <a href="{{ url('/about#contact') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">Contact</a>
+                    <a href="mailto:jkt48newfans@gmail.com" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">Email</a>
+                    <a href="{{ url('/api/docs') }}" style="color:var(--jkt-muted, #64748B);text-decoration:none;" class="footer-link">API</a>
+                </nav>
+            </div>
+            <div style="border-top:1px solid var(--jkt-border, #E2E8F0);margin-top:24px;padding-top:16px;font-size:.78rem;color:var(--jkt-muted, #64748B);">
+                &copy; {{ date('Y') }} JKT48 Database &middot; Data-driven fan project. Proyek penggemar, tidak berafiliasi resmi dengan JKT48.
             </div>
         </div>
     </footer>
