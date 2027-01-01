@@ -13,20 +13,20 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         @forelse ($singles as $single)
             <a href="{{ route('singles.show', $single) }}"
-               class="block bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-lg hover:-translate-y-0.5 transition">
+               class="group block bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-lg hover:-translate-y-0.5 transition">
                 <div class="flex items-center justify-between mb-3">
-                    <span class="text-xs font-bold bg-brand text-white px-2.5 py-1 rounded-full">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:var(--jkt-red-light);color:var(--jkt-red);">
                         {{ $single->code }}
                     </span>
-                    <span class="text-xs text-slate-500 dark:text-slate-400">
+                    <span class="text-xs text-slate-400 dark:text-slate-500">
                         {{ $single->release_date?->format('d M Y') ?? ($single->notes ?? 'TBD') }}
                     </span>
                 </div>
-                <h3 class="font-bold text-slate-900 dark:text-slate-100 text-lg leading-tight mb-3">
+                <h3 class="font-bold tracking-tight text-slate-900 dark:text-slate-100 text-lg leading-tight mb-4">
                     {{ $single->title }}
                 </h3>
                 <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-700">
-                    <div class="text-sm text-slate-500 dark:text-slate-400">
+                    <div class="text-sm font-medium text-slate-600 dark:text-slate-300">
                         {{ $single->members_count }} member
                     </div>
                     <div class="text-xs text-slate-400 dark:text-slate-500">
