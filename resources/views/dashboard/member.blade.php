@@ -64,15 +64,15 @@
         <div class="md:col-span-2 space-y-6">
             <div class="grid grid-cols-3 gap-3">
                 <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 text-center">
-                    <div class="text-3xl font-bold text-brand">{{ $member->days_in_jkt48 !== null ? number_format($member->days_in_jkt48, 0, ',', '.') : '-' }}</div>
+                    <div class="text-3xl font-bold" style="color:var(--jkt-text);">{{ $member->days_in_jkt48 !== null ? number_format($member->days_in_jkt48, 0, ',', '.') : '-' }}</div>
                     <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Hari di JKT48</div>
                 </div>
                 <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 text-center">
-                    <div class="text-3xl font-bold text-amber-600 dark:text-amber-400">{{ $member->totalSenbatsu() }}</div>
+                    <div class="text-3xl font-bold" style="color:var(--jkt-text);">{{ $member->totalSenbatsu() }}</div>
                     <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Senbatsu</div>
                 </div>
                 <div class="bg-white dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 text-center">
-                    <div class="text-3xl font-bold text-purple-600 dark:text-purple-400">{{ $member->totalCenter() }}</div>
+                    <div class="text-3xl font-bold" style="color:var(--jkt-text);">{{ $member->totalCenter() }}</div>
                     <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Center</div>
                 </div>
             </div>

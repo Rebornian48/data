@@ -74,11 +74,12 @@
                         </td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="6" class="px-4 py-12 text-center text-slate-500">
-                            Tidak ada data member.
-                        </td>
-                    </tr>
+                    @include('admin.partials.empty-row', [
+                        'colspan' => 6,
+                        'title' => 'Tidak ada data member',
+                        'subtitle' => 'Ubah kata kunci pencarian, atau tambah member baru lewat tombol di atas.',
+                        'icon' => '<path d="M17 20h5v-2a3 3 0 0 0-5.4-1.8M17 20H7m10 0v-2M7 20H2v-2a3 3 0 0 1 5.4-1.8M7 20v-2m0 0a5 5 0 0 1 10 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/>',
+                    ])
                 @endforelse
             </tbody>
         </table>

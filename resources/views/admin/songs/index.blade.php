@@ -66,7 +66,12 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="7" class="px-4 py-12 text-center text-slate-500">Tidak ada lagu.</td></tr>
+                    @include('admin.partials.empty-row', [
+                        'colspan' => 7,
+                        'title' => 'Tidak ada lagu',
+                        'subtitle' => 'Tambah lagu baru untuk mengisi katalog diskografi.',
+                        'icon' => '<path d="M9 18V5l12-3v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="15" r="3"/>',
+                    ])
                 @endforelse
             </tbody>
         </table>

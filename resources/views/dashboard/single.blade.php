@@ -20,7 +20,7 @@
 
             <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-3 mb-3 flex-wrap">
-                    <span class="text-xs font-bold bg-brand text-white px-2.5 py-1 rounded-full">
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background:var(--jkt-red-light);color:var(--jkt-red);">
                         {{ $single->code }}
                     </span>
                     <span class="text-xs text-slate-400 dark:text-slate-500">#{{ $single->sequence }}</span>
@@ -197,9 +197,11 @@
     @endif
 
     @if ($centers->isEmpty() && $senbatsu->isEmpty() && $single->songs->isEmpty() && $single->couplingSongs->isEmpty())
-        <div class="bg-white dark:bg-slate-800 rounded-xl p-12 text-center border border-slate-200 dark:border-slate-700">
-            <div class="text-slate-400 text-lg">Belum ada data untuk single ini.</div>
-        </div>
+        @include('dashboard.partials.empty-state', [
+            'title' => 'Belum ada data single',
+            'subtitle' => 'Senbatsu, daftar lagu, dan coupling song untuk single ini akan muncul di sini setelah ditambahkan.',
+            'icon' => '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>',
+        ])
     @endif
 </div>
 @endsection

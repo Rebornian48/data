@@ -53,7 +53,12 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="8" class="px-4 py-6 text-center text-slate-500">Belum ada peta. Jalankan <code>php artisan db:seed --class=Database\\Seeders\\JKT48MapSeeder</code> atau tambah manual.</td></tr>
+                    @include('admin.partials.empty-row', [
+                        'colspan' => 8,
+                        'title' => 'Belum ada peta',
+                        'subtitle' => 'Jalankan php artisan db:seed --class=Database\\Seeders\\JKT48MapSeeder, atau tambah manual lewat tombol di atas.',
+                        'icon' => '<path d="M9 20l-6-3V4l6 3 6-3 6 3v13l-6-3-6 3z"/><path d="M9 7v13M15 4v13"/>',
+                    ])
                 @endforelse
             </tbody>
         </table>

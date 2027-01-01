@@ -60,9 +60,12 @@
                         </td>
                     </tr>
                 @empty
-                    <tr>
-                        <td colspan="6" class="px-4 py-12 text-center text-slate-500">Belum ada data single.</td>
-                    </tr>
+                    @include('admin.partials.empty-row', [
+                        'colspan' => 6,
+                        'title' => 'Belum ada data single',
+                        'subtitle' => 'Tambah single baru lewat tombol di atas untuk mulai mengisi diskografi.',
+                        'icon' => '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>',
+                    ])
                 @endforelse
             </tbody>
         </table>
