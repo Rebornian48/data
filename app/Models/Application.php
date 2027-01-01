@@ -21,22 +21,37 @@ class Application extends Model
         'Lainnya',
     ];
 
+    public const STATUSES = [
+        'active' => 'Aktif',
+        'maintenance' => 'Pemeliharaan',
+        'archived' => 'Diarsipkan',
+        'discontinued' => 'Dihentikan',
+    ];
+
     protected $fillable = [
         'type',
         'category',
         'name',
         'developer',
         'url',
+        'status',
+        'last_updated',
         'notes',
         'position',
     ];
 
     protected $casts = [
         'position' => 'integer',
+        'last_updated' => 'date',
     ];
 
     public function getTypeLabelAttribute(): string
     {
         return self::TYPES[$this->type] ?? $this->type;
+    }
+
+    public function getStatusLabelAttribute(): string
+    {
+        return self::STATUSES[$this->status] ?? $this->status;
     }
 }

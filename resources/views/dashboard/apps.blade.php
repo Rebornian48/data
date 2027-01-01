@@ -70,6 +70,20 @@
                                     @if ($app->developer)
                                         <p class="text-sm text-slate-500 dark:text-slate-400">oleh {{ $app->developer }}</p>
                                     @endif
+                                    @php
+                                        $statusStyle = [
+                                            'active' => 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300',
+                                            'maintenance' => 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300',
+                                            'archived' => 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300',
+                                            'discontinued' => 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
+                                        ][$app->status] ?? 'bg-slate-100 text-slate-600';
+                                    @endphp
+                                    <div class="flex flex-wrap items-center gap-2 mt-2">
+                                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $statusStyle }}">{{ $app->status_label }}</span>
+                                        @if ($app->last_updated)
+                                            <span class="text-xs text-slate-400 dark:text-slate-500">Update: {{ $app->last_updated->translatedFormat('d M Y') }}</span>
+                                        @endif
+                                    </div>
                                     @if ($app->notes)
                                         <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">{{ $app->notes }}</p>
                                     @endif

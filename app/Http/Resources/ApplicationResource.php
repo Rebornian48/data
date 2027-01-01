@@ -21,6 +21,9 @@ class ApplicationResource extends JsonResource
             'name' => $this->name,
             'developer' => $this->developer,
             'url' => $this->url,
+            'status' => $this->status,
+            'status_label' => $this->status_label,
+            'last_updated' => optional($this->last_updated)->format('Y-m-d'),
             'notes' => $this->notes,
             'position' => $this->position,
         ];

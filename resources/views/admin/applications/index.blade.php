@@ -16,6 +16,12 @@
             <option value="{{ $cat }}" @selected(request('category') === $cat)>{{ $cat }}</option>
         @endforeach
     </select>
+    <select name="status" class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
+        <option value="">Semua Status</option>
+        @foreach ($statuses as $value => $label)
+            <option value="{{ $value }}" @selected(request('status') === $value)>{{ $label }}</option>
+        @endforeach
+    </select>
     <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari nama / pengembang..."
            class="px-3 py-2 border border-slate-300 rounded-lg text-sm">
     <button class="admin-filter-btn px-4 py-2 text-sm">Filter</button>
@@ -33,6 +39,8 @@
                 <th class="px-3 py-2 text-left">Kategori</th>
                 <th class="px-3 py-2 text-left">Nama</th>
                 <th class="px-3 py-2 text-left">Pengembang</th>
+                <th class="px-3 py-2 text-left">Status</th>
+                <th class="px-3 py-2 text-left">Update</th>
                 <th class="px-3 py-2 text-left">URL</th>
                 <th class="px-3 py-2 text-right" data-nosort>Aksi</th>
             </tr>
@@ -54,6 +62,20 @@
                     </td>
                     <td class="px-3 py-2 text-slate-500">{{ $row->developer ?? '—' }}</td>
                     <td class="px-3 py-2">
+                        @php
+                            $statusStyle = [
+                                'active' => 'bg-green-100 text-green-700',
+                                'maintenance' => 'bg-blue-100 text-blue-700',
+                                'archived' => 'bg-slate-200 text-slate-600',
+                                'discontinued' => 'bg-red-100 text-red-700',
+                            ][$row->status] ?? 'bg-slate-100 text-slate-600';
+                        @endphp
+                        <span class="text-xs font-semibold px-2 py-0.5 rounded-full {{ $statusStyle }}">{{ $row->status_label }}</span>
+                    </td>
+                    <td class="px-3 py-2 text-xs text-slate-500" data-sort="{{ optional($row->last_updated)->format('Y-m-d') }}">
+                        {{ optional($row->last_updated)->translatedFormat('d M Y') ?? '—' }}
+                    </td>
+                    <td class="px-3 py-2">
                         <a href="{{ $row->url }}" target="_blank" rel="noopener noreferrer"
                            class="text-xs text-blue-600 hover:underline break-all">{{ $row->url }}</a>
                     </td>
@@ -68,7 +90,7 @@
                     </td>
                 </tr>
             @empty
-                @include('admin.partials.empty-row', ['colspan' => 6, 'title' => 'Belum ada aplikasi', 'subtitle' => 'Tambahkan aplikasi buatan fans atau aplikasi resmi JKT48.'])
+                @include('admin.partials.empty-row', ['colspan' => 8, 'title' => 'Belum ada aplikasi', 'subtitle' => 'Tambahkan aplikasi buatan fans atau aplikasi resmi JKT48.'])
             @endforelse
         </tbody>
     </table>

@@ -45,7 +45,21 @@
         <input type="url" name="url" value="{{ old('url', $row->url ?? '') }}" required
                placeholder="https://..." class="w-full px-3 py-2 border border-slate-300 rounded-lg">
     </div>
-    <div class="grid grid-cols-4 gap-3">
+    <div class="grid grid-cols-3 gap-3">
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Status Pengembangan <span class="text-red-500">*</span></label>
+            <select name="status" required class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+                @foreach ($statuses as $value => $label)
+                    <option value="{{ $value }}" @selected(old('status', $row->status ?? 'active') === $value)>{{ $label }}</option>
+                @endforeach
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Terakhir Update</label>
+            <input type="date" name="last_updated"
+                   value="{{ old('last_updated', optional($row->last_updated ?? null)->format('Y-m-d')) }}"
+                   class="w-full px-3 py-2 border border-slate-300 rounded-lg">
+        </div>
         <div>
             <label class="block text-sm font-medium text-slate-700 mb-1">Urutan</label>
             <input type="number" name="position" value="{{ old('position', $row->position ?? 0) }}" min="0"

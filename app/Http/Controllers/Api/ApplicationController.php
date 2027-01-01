@@ -14,6 +14,7 @@ class ApplicationController extends Controller
         $validated = $request->validate([
             'type' => ['nullable', 'string', 'max:20'],
             'category' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'string', 'max:20'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:200'],
         ]);
 
@@ -28,6 +29,9 @@ class ApplicationController extends Controller
         }
         if (! empty($validated['category'])) {
             $query->where('category', $validated['category']);
+        }
+        if (! empty($validated['status'])) {
+            $query->where('status', $validated['status']);
         }
 
         $perPage = (int) ($validated['per_page'] ?? 100);

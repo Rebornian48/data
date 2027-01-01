@@ -15,12 +15,15 @@ return new class extends Migration
             $table->string('name');
             $table->string('developer')->nullable()->comment('Pengembang aplikasi');
             $table->string('url');
-            $table->text('notes')->nullable()->comment('Status tambahan: archived, last updated, dsb.');
+            $table->string('status')->default('active')->comment('active / maintenance / archived / discontinued');
+            $table->date('last_updated')->nullable()->comment('Tanggal terakhir update');
+            $table->text('notes')->nullable()->comment('Catatan tambahan');
             $table->integer('position')->default(0);
             $table->timestamps();
 
             $table->index('type');
             $table->index('category');
+            $table->index('status');
             $table->index(['type', 'category', 'position']);
         });
     }
