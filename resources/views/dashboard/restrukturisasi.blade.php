@@ -84,7 +84,7 @@
         border: none; cursor: pointer; z-index: 3;
         display: flex; align-items: center; justify-content: center;
         font-size: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        transition: all .15s;
+        transition: background .15s, color .15s;
     }
     .carousel-btn:hover { background: var(--jkt-red, #E20514); color: #fff; }
     .carousel-btn.prev { left: 1rem; }
@@ -96,7 +96,7 @@
     .carousel-dot {
         width: 12px; height: 12px; border-radius: 9999px;
         background: rgba(255,255,255,.5); border: none; cursor: pointer;
-        transition: all .15s;
+        transition: background .15s;
     }
     .carousel-dot.active { background: var(--jkt-red, #E20514); }
 </style>

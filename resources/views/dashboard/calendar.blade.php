@@ -12,7 +12,7 @@
         background: var(--jkt-white); border: 1px solid var(--jkt-border, #E2E8F0); border-radius: 8px;
         padding: .5rem .9rem; font-weight: 600; font-size: .875rem;
         text-decoration: none; color: var(--jkt-text, #020817);
-        box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: all .15s;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: background .15s, color .15s, border-color .15s;
     }
     .cal-btn:hover { background: var(--jkt-red-light, #FCE6E8); color: var(--jkt-red, #E20514); border-color: var(--jkt-red, #E20514); }
     .cal-select {
@@ -57,9 +57,9 @@
     @media (max-width: 768px) {
         .cal-title { font-size: 1.5rem; }
         .cal-grid td { height: 6rem; padding: .2rem .25rem; }
-        .cal-grid th { font-size: .65rem; padding: .35rem .2rem; }
+        .cal-grid th { font-size: .72rem; padding: .35rem .2rem; }
         .day-num { font-size: .8rem; }
-        .ev { font-size: .6rem; padding: 1px 3px; }
+        .ev { font-size: .72rem; padding: 1px 3px; }
     }
 </style>
 

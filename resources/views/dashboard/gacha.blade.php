@@ -42,11 +42,11 @@
     .gc-card.r   { border-color: #93C5FD; }
     .gc-card-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; background: var(--jkt-red-light,#FCE6E8); display: block; }
     .gc-card-fallback { width: 100%; aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; color: var(--jkt-red,#E20514); background: var(--jkt-red-light,#FCE6E8); }
-    .gc-badge { position: absolute; top: .5rem; left: .5rem; font-size: .68rem; font-weight: 800; padding: .15rem .5rem; border-radius: 6px; color: #fff; }
+    .gc-badge { position: absolute; top: .5rem; left: .5rem; font-size: .72rem; font-weight: 800; padding: .15rem .5rem; border-radius: 6px; color: #fff; }
     .gc-badge.ssr { background: #D97706; } .gc-badge.sr { background: #7C3AED; } .gc-badge.r { background: #2563EB; }
     .gc-card-body { padding: .55rem .6rem; }
     .gc-card-name { font-size: .85rem; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .gc-card-gen { font-size: .68rem; color: var(--jkt-muted,#64748B); font-weight: 600; }
+    .gc-card-gen { font-size: .72rem; color: var(--jkt-muted,#64748B); font-weight: 600; }
     .gc-empty { grid-column: 1/-1; text-align: center; color: var(--jkt-muted,#64748B); font-weight: 500; padding: 1.5rem 0; }
 
     .gc-section-title { font-size: 1.1rem; font-weight: 800; margin: 0 0 .85rem; color: var(--jkt-text,#020817); }

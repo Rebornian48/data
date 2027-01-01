@@ -33,13 +33,13 @@
     .tl-card.trade { border-color: #2563EB; box-shadow: 0 0 0 2px #DBEAFE; }
     .tl-img { width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: top; display: block; background: var(--jkt-red-light,#FCE6E8); }
     .tl-fallback { width: 100%; aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; font-weight: 800; color: var(--jkt-red,#E20514); background: var(--jkt-red-light,#FCE6E8); }
-    .tl-status { position: absolute; top: .4rem; right: .4rem; font-size: .64rem; font-weight: 800; color: #fff; padding: .12rem .45rem; border-radius: 5px; display: none; }
+    .tl-status { position: absolute; top: .4rem; right: .4rem; font-size: .72rem; font-weight: 800; color: #fff; padding: .12rem .45rem; border-radius: 5px; display: none; }
     .tl-card.have .tl-status.s-have { display: block; background: #16A34A; }
     .tl-card.want .tl-status.s-want { display: block; background: #D97706; }
     .tl-card.trade .tl-status.s-trade { display: block; background: #2563EB; }
     .tl-body { padding: .45rem .55rem; }
     .tl-name { font-size: .8rem; font-weight: 700; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .tl-gen { font-size: .65rem; color: var(--jkt-muted,#64748B); font-weight: 600; }
+    .tl-gen { font-size: .72rem; color: var(--jkt-muted,#64748B); font-weight: 600; }
     .tl-grad { opacity: .6; }
 
     .tl-empty { grid-column: 1/-1; text-align: center; color: var(--jkt-muted,#64748B); font-weight: 500; padding: 2rem 0; }

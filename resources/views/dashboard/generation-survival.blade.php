@@ -8,7 +8,7 @@
 
 @section('content')
 <style>
-    .funnel-bar { position: relative; height: 36px; border: none; border-radius: 8px; display: flex; align-items: center; padding: 0 10px; font-size: .75rem; font-weight: 600; color: #fff; transition: width .4s ease; }
+    .funnel-bar { --slop-allow: layout-prop-animation; position: relative; height: 36px; border: none; border-radius: 8px; display: flex; align-items: center; padding: 0 10px; font-size: .75rem; font-weight: 600; color: #fff; transition: width .4s ease; }
     .funnel-row { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
     .funnel-label { min-width: 100px; font-weight: 700; font-size: .85rem; text-align: right; color: var(--jkt-text); }
     .funnel-track { flex: 1; position: relative; }

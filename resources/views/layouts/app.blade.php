@@ -76,7 +76,7 @@
         .nav-dropdown.open .nav-dropdown-btn svg { transform: rotate(180deg); }
         .nav-dropdown-menu {
             display: none; position: absolute; top: calc(100% + 8px); left: -12px;
-            background: var(--jkt-white); border: 1px solid var(--jkt-border, #E2E8F0);
+            background: var(--jkt-white);
             border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
             min-width: 200px; z-index: 60; padding: 6px; overflow: hidden;
         }
@@ -111,7 +111,7 @@
             width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;
             background: var(--jkt-bg); border: none; border-radius: 50%; cursor: pointer;
             font-size: 18px; font-weight: 600; color: var(--jkt-muted, #64748B);
-            transition: all .15s;
+            transition: background .15s, color .15s;
         }
         .mobile-drawer-close:hover { background: var(--jkt-red-light, #FCE6E8); color: var(--jkt-red, #E20514); }
         .mobile-nav-section { padding: 8px 12px; }
@@ -131,7 +131,7 @@
         .hamburger-btn {
             display: none; width: 40px; height: 40px; align-items: center; justify-content: center;
             background: none; border: 1px solid var(--jkt-border, #E2E8F0); border-radius: 10px;
-            cursor: pointer; transition: all .15s;
+            cursor: pointer; transition: background .15s, border-color .15s;
         }
         .hamburger-btn:hover { background: var(--jkt-red-light, #FCE6E8); border-color: var(--jkt-red, #E20514); }
         .hamburger-bar { display: block; width: 18px; height: 2px; background: var(--jkt-text, #020817); margin: 3px auto; border-radius: 2px; }
@@ -239,11 +239,11 @@
                 </div>
                 <div class="flex items-center gap-3">
                     <button id="darkToggle" class="no-neo" onclick="toggleDark()" aria-label="Toggle dark mode"
-                            style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--jkt-border);border-radius:10px;cursor:pointer;font-size:18px;transition:all .15s;">
+                            style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:none;border:1px solid var(--jkt-border);border-radius:10px;cursor:pointer;font-size:18px;transition:background .15s,border-color .15s;">
                         <span id="darkIcon">🌙</span>
                     </button>
                     <a href="{{ route('admin.home') }}"
-                       class="no-neo text-sm px-4 py-2 font-semibold rounded-full transition-all"
+                       class="no-neo text-sm px-4 py-2 font-semibold rounded-full transition-colors"
                        style="background:var(--jkt-red, #E20514);color:#fff;text-decoration:none;box-shadow:0 1px 3px rgba(226,5,20,0.3);">
                         Admin
                     </a>

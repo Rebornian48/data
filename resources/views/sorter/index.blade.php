@@ -6,7 +6,7 @@
 <style>
     .sorter-tile {
         display: block; background: var(--jkt-white); border: 1px solid var(--jkt-border); border-radius: 16px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: all .2s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: transform .2s ease, box-shadow .2s ease;
         text-decoration: none; color: var(--jkt-text);
     }
     .sorter-tile:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }

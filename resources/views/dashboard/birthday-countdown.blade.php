@@ -14,9 +14,9 @@
 
     /* Oshi hero card */
     .oshi-card {
-        background: linear-gradient(135deg, var(--jkt-red, #E20514) 0%, #b30410 100%);
+        background: var(--jkt-red, #E20514);
         color: #fff; border-radius: 20px; padding: 1.75rem; margin-bottom: 2rem;
-        box-shadow: 0 10px 30px rgba(226,5,20,0.25); position: relative; overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.12); position: relative; overflow: hidden;
     }
     .oshi-card::after {
         content: ''; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px;
@@ -69,7 +69,7 @@
         font-size: 1.15rem; font-weight: 800; color: var(--jkt-text, #020817); margin: 0 0 1rem;
         display: flex; align-items: center; gap: .5rem;
     }
-    .bd-section-title .count { font-size: .78rem; font-weight: 700; color: var(--jkt-red, #E20514); background: var(--jkt-red-light, #FCE6E8); padding: .15rem .6rem; border-radius: 999px; }
+    .bd-section-title .count { font-size: .78rem; font-weight: 700; color: var(--jkt-text, #020817); background: var(--jkt-red-light, #FCE6E8); padding: .15rem .6rem; border-radius: 999px; }
 
     .bd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
     .bd-card {
